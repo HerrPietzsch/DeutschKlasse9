@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffce00">
   <meta name="description" content="Präsentation zur Einstiegsstunde von Max Frischs Andorra.">
   <title>Andorra · Erste Stunde · Deutsch Klasse 9</title>
-  <link rel="stylesheet" href="site.css?v=20261201d">
+  <link rel="stylesheet" href="site.css?v=20261201e">
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -131,14 +131,14 @@
   <style>
     .cover-trigger { display:block; width:100%; margin:0; padding:0; border:0; background:transparent; cursor:zoom-in; }
     .cover-trigger:focus-visible { outline:5px solid var(--yellow); outline-offset:5px; }
-    .cover-dialog { position:fixed; width:min(88vw,1000px); height:min(92vh,1100px); max-width:none; max-height:none; margin:auto; padding:clamp(24px,4vw,48px); border:0; background:#fff; color:#111; box-shadow:0 20px 70px rgba(0,0,0,.5); text-align:center; }
+    .cover-dialog { position:fixed; box-sizing:border-box; width:min(88vw,1000px); height:min(92vh,1100px); max-width:none; max-height:none; margin:auto; padding:clamp(24px,4vw,48px); border:0; background:#fff; color:#111; box-shadow:0 20px 70px rgba(0,0,0,.5); text-align:center; }
     .cover-dialog[open] { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; }
     .cover-dialog::backdrop { background:rgba(0,0,0,.88); }
-    .cover-dialog > img { display:block; width:auto; height:auto; max-width:100%; max-height:calc(92vh - 120px); object-fit:contain; }
+    .cover-dialog > img { display:block; width:auto; height:auto; max-width:100%; max-height:calc(92vh - 200px); object-fit:contain; }
     .cover-dialog > p { margin:0; font-size:clamp(1rem,1.5vw,1.3rem); font-weight:700; }
     .cover-dialog > p span { display:block; margin-top:5px; color:#555; font-size:.8em; font-weight:500; }
     .cover-dialog-close { position:absolute; top:10px; right:14px; width:48px; height:48px; border:0; background:#111; color:#fff; font:inherit; font-size:2rem; line-height:1; cursor:pointer; }
-    @media (max-width:760px) { .cover-dialog { width:92vw; height:90vh; padding:42px 18px 22px; } .cover-dialog > img { max-height:calc(90vh - 115px); } }
+    @media (max-width:760px) { .cover-dialog { width:92vw; height:90vh; padding:42px 18px 22px; } .cover-dialog > img { max-height:calc(90vh - 180px); } }
   </style>
 
   <dialog class="cover-dialog" data-cover-dialog aria-label="Buchcover vergrößert">
