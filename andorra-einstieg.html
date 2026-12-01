@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffcf00">
-  <meta name="description" content="Erste Begegnung mit Max Frischs Andorra: Erwartungen, Lesehypothesen und Leseauftrag.">
-  <title>Erste Begegnung mit Andorra · Deutsch Klasse 9</title>
+  <meta name="theme-color" content="#ffce00">
+  <meta name="description" content="Präsentation und Unterrichtsverlauf zur ersten Stunde von Max Frischs Andorra.">
+  <title>Andorra · Erste Begegnung · Deutsch Klasse 9</title>
   <link rel="stylesheet" href="site.css">
   <script src="site.js" defer></script>
 </head>
@@ -13,7 +13,8 @@
   <div class="topbar">
     <button class="menu-button" type="button" data-menu-toggle aria-controls="siteNav" aria-expanded="false">Menü</button>
     <a class="topbar-title" href="index.html">Deutsch Klasse 9</a>
-    <span class="topbar-spacer"></span><span class="topbar-crumb">Andorra · Einstieg</span>
+    <span class="topbar-spacer"></span><span class="topbar-crumb">Andorra · Erste Stunde</span>
+    <button class="present-button" type="button" data-start>Präsentation starten</button>
   </div>
   <nav class="sidebar" id="siteNav" aria-label="Hauptnavigation" hidden>
     <p class="sidebar-title">Kursnavigation</p>
@@ -22,103 +23,198 @@
     <a href="einzelstunden.html" aria-current="page">Einzelstunden</a><a href="lexikon.html">Lexikon</a>
   </nav>
 
-  <main class="page page-narrow">
+  <main class="page page-narrow lesson-page">
     <nav class="crumbs" aria-label="Brotkrumennavigation">
-      <a href="lerngebiet.html">Andorra</a><span>›</span><a href="einzelstunden.html">Einzelstunden</a><span>›</span><span>Einstieg</span>
+      <a href="lerngebiet.html">Andorra</a><span>›</span><a href="einzelstunden.html">Einzelstunden</a><span>›</span><span>Erste Begegnung</span>
     </nav>
+    <div class="lesson-toolbar">
+      <div><span class="lesson-tag">Montag · 07.12.2026</span><span class="lesson-tag lesson-tag-dark">45 Minuten</span></div>
+      <button class="present-button present-button-large" type="button" data-start>Präsentationsmodus starten <span aria-hidden="true">⛶</span></button>
+    </div>
 
-    <header class="hero lesson-hero">
-      <div class="hero-copy">
-        <p class="eyebrow">Montag · 07.12.2026 · Drama lesen</p>
-        <h1>Erste Begegnung mit <em>Andorra</em></h1>
-        <p class="hero-question">Welche Erwartungen weckt der Titel – und was verrät der Textanfang tatsächlich?</p>
-      </div>
-      <div class="hero-mark" aria-hidden="true"><span>AN</span><span>DOR</span><span>RA</span></div>
-    </header>
-
-    <section class="goal-band" aria-labelledby="ziel-heading">
-      <div class="goal-title">
-        <p class="eyebrow">Dein Ziel</p>
-        <h2 id="ziel-heading">Mit offenen Augen lesen</h2>
-      </div>
-      <div class="goal-items">
-        <p><strong>Wissen</strong><br>Du unterscheidest eine erste Vermutung von einem Textbeleg.</p>
-        <p><strong>Kompetenz</strong><br>Du formulierst eine vorläufige Lesehypothese und stützt sie mit einem Hinweis.</p>
-        <p><strong>Werte</strong><br>Du hältst dein erstes Urteil offen und überprüfst es beim Weiterlesen.</p>
-      </div>
-    </section>
-
-    <section aria-labelledby="aufgaben-heading">
-      <div class="section-heading">
-        <h2 id="aufgaben-heading">Deine Aufgaben</h2>
-        <p>Arbeite zunächst mit dem Titelbild und dem Textanfang aus <em>Einfach Deutsch</em>.</p>
-      </div>
-
-      <article class="task-card">
-        <div class="task-number">01</div>
-        <div class="task-copy">
-          <h3>Erste Eindrücke sammeln</h3>
-          <p>Betrachte Titel und Umschlagbild. Notiere drei Beobachtungen und formuliere zwei Fragen, die du vor dem Lesen hast. Trenne dabei Beobachtungen von Vermutungen.</p>
-          <span class="task-meta">EA · 3 Min.</span>
+    <div class="lesson-deck" id="lessonDeck" aria-live="polite">
+      <section class="slide slide-cover is-active" data-slide aria-labelledby="slide-title">
+        <div class="slide-main">
+          <p class="slide-kicker">Max Frisch · Drama</p>
+          <h1 id="slide-title">Erste Begegnung mit <em>Andorra</em></h1>
+          <p class="slide-lead">Welche Erwartungen weckt der Titel – und was verrät der Textanfang tatsächlich?</p>
+          <div class="cover-route"><span>ERWARTUNG</span><b>→</b><span>TEXTANFANG</span><b>→</b><span>LESEHYPOTHESE</span></div>
         </div>
-      </article>
+        <div class="cover-mark" aria-hidden="true"><span>AN</span><span>DOR</span><span>RA</span></div>
+        <p class="slide-footer">Einführung · Montag, 07.12.2026</p>
+      </section>
 
-      <article class="task-card">
-        <div class="task-number">02</div>
-        <div class="task-copy">
-          <h3>Den Textanfang untersuchen</h3>
-          <p>Höre den Anfang von Bild 1. Markiere Hinweise zu Ort, Figuren und einem möglichen Konflikt. Kennzeichne außerdem, was gesprochen wird und was als Regieanweisung erscheint.</p>
-          <span class="task-meta">EA · 7 Min.</span>
+      <section class="slide slide-yellow" data-slide aria-labelledby="slide-hinfuehrung">
+        <div class="slide-head"><span class="phase-number">01</span><span class="phase-label">Hinführung · 0–5 Min.</span></div>
+        <div class="slide-content">
+          <p class="slide-kicker">Ein Titel öffnet einen Deutungsraum</p>
+          <h2 id="slide-hinfuehrung">Welche Bilder entstehen in deinem Kopf?</h2>
+          <p class="slide-lead">Sieh dir Titel und Umschlagbild in <em>Einfach Deutsch</em> an. Noch kennst du das Drama nicht: Sammle erste Eindrücke, ohne sie schon für sicher zu halten.</p>
+          <div class="task-box">
+            <span class="task-label">Dein Auftrag</span>
+            <p>Notiere drei Beobachtungen zum Titelbild und ein Wort, das du mit <em>Andorra</em> verbindest. Teile dein Wort im kurzen Blitzlicht.</p>
+            <span class="task-meta">EA, anschließend UG · 5 Min. · iPad: Notizen</span>
+          </div>
         </div>
-      </article>
-
-      <article class="task-card">
-        <div class="task-number">03</div>
-        <div class="task-copy">
-          <h3>Erwartungen überprüfen</h3>
-          <p>Vergleiche deine Erwartungen mit dem gehörten Textanfang. Ordne jede Erwartung einer Kategorie zu: <strong>bestätigt</strong>, <strong>noch offen</strong> oder <strong>nicht belegt</strong>. Ergänze zu deiner Entscheidung einen Hinweis aus dem Text.</p>
-          <span class="task-meta">PA · 8 Min.</span>
+        <div class="slide-aside">
+          <span class="aside-word">ERSTER<br>EINDRUCK</span>
+          <span class="aside-note">Was siehst du?<br>Was vermutest du?</span>
         </div>
-      </article>
+      </section>
 
-      <article class="task-card">
-        <div class="task-number">04</div>
-        <div class="task-copy">
-          <h3>Eine Lesehypothese formulieren</h3>
-          <p>Formuliere eine vorläufige Hypothese dazu, worauf der Titel oder der Textanfang hinweisen könnte. Stütze sie mit mindestens einem Text- oder Bildhinweis und ergänze eine offene Frage.</p>
-          <span class="task-meta">PA · 8 Min.</span>
+      <section class="slide slide-white" data-slide aria-labelledby="slide-ziel">
+        <div class="slide-head"><span class="phase-number">02</span><span class="phase-label">Zielorientierung · 5–8 Min.</span></div>
+        <div class="slide-content">
+          <p class="slide-kicker">Unsere Stundenfrage</p>
+          <h2 id="slide-ziel">Welche Erwartungen weckt der Titel – und was verrät der Textanfang tatsächlich?</h2>
+          <div class="goal-grid">
+            <div><b>WISSEN</b><p>Du unterscheidest Beobachtung, Textbeleg und Vermutung.</p></div>
+            <div><b>KOMPETENZ</b><p>Du formulierst eine vorläufige Lesehypothese und stützt sie mit einem Hinweis.</p></div>
+            <div><b>WERTE</b><p>Du hältst dein erstes Urteil offen und prüfst es im weiteren Lesen.</p></div>
+          </div>
+          <div class="route-strip"><strong>Unser Weg:</strong> Titelbild erkunden <span>→</span> Textanfang untersuchen <span>→</span> Hypothese mit Beleg formulieren</div>
         </div>
-      </article>
+      </section>
 
-      <article class="task-card">
-        <div class="task-number">05</div>
-        <div class="task-copy">
-          <h3>Hypothesen teilen und sichern</h3>
-          <p>Teile deine Hypothese und offene Frage auf der digitalen Hypothesenwand. Übernimm anschließend eine Hypothese und eine Frage in dein digitales Lesetagebuch, die du beim Weiterlesen überprüfen möchtest.</p>
-          <span class="task-meta">UG / EA · 8 Min.</span>
+      <section class="slide slide-black" data-slide aria-labelledby="slide-vermittlung">
+        <div class="slide-head"><span class="phase-number">03</span><span class="phase-label">Vermittlung · 8–18 Min.</span></div>
+        <div class="slide-content">
+          <p class="slide-kicker">Wissen aufbauen · genau hinschauen und zuhören</p>
+          <h2 id="slide-vermittlung">Wie erzählt ein Drama?</h2>
+          <p class="slide-lead">Im Drama erfährst du etwas durch das, was Figuren sagen, und durch Regieanweisungen. Eine Deutungshypothese geht darüber hinaus: Sie erklärt vorläufig, was ein Hinweis bedeuten könnte.</p>
+          <div class="task-box task-box-light">
+            <span class="task-label">Lies und markiere</span>
+            <p>Folge dem kurzen Anfang von Bild 1, den deine Lehrkraft vorliest. Markiere Hinweise zu Ort, Figuren und möglichem Konflikt. Kennzeichne gesprochene Rede und Regieanweisungen unterschiedlich.</p>
+            <span class="task-meta">EA · 7 Min. · Buch + digitale Markierung</span>
+          </div>
+          <div class="contrast-pair">
+            <div><strong>TEXTBELEG</strong><span>Was steht oder geschieht tatsächlich?</span></div>
+            <div><strong>VERMUTUNG</strong><span>Was könnte dieser Hinweis bedeuten?</span></div>
+          </div>
         </div>
-      </article>
-    </section>
+      </section>
 
-    <section class="panel check-panel" aria-labelledby="check-heading">
-      <p class="eyebrow">Das sollte am Ende feststehen</p>
-      <h2 id="check-heading">Dein Hypothesen-Check</h2>
-      <ul>
-        <li>Eine Vermutung ist noch keine gesicherte Aussage.</li>
-        <li>Ein Text- oder Bildhinweis macht nachvollziehbar, wie du zu deiner Vermutung kommst.</li>
-        <li>Beim Lesen darfst du eine Hypothese verändern oder verwerfen.</li>
-      </ul>
-    </section>
+      <section class="slide slide-yellow" data-slide aria-labelledby="slide-verarbeitung1">
+        <div class="slide-head"><span class="phase-number">04</span><span class="phase-label">Verarbeitung 1 · 18–30 Min.</span></div>
+        <div class="slide-content">
+          <p class="slide-kicker">Dein Wissen anwenden</p>
+          <h2 id="slide-verarbeitung1">Was bestätigt der Textanfang – und was bleibt offen?</h2>
+          <div class="task-box">
+            <span class="task-label">Vergleicht eure Eindrücke</span>
+            <p>Vergleicht zu zweit eure Vermutungen mit dem Textanfang. Ordnet jede Vermutung zu: <strong>bestätigt</strong>, <strong>noch offen</strong> oder <strong>nicht belegt</strong>. Notiert zu mindestens zwei Entscheidungen den passenden Hinweis aus dem Text.</p>
+            <span class="task-meta">PA · 12 Min. · iPad: Tabelle im digitalen Heft</span>
+          </div>
+          <div class="three-status"><span>BESTÄTIGT</span><span>NOCH OFFEN</span><span>NICHT BELEGT</span></div>
+        </div>
+        <div class="slide-aside slide-aside-note"><span>Erst prüfen.<br>Dann deuten.</span></div>
+      </section>
 
-    <section class="homework" aria-labelledby="hausaufgabe-heading">
-      <div class="homework-label">Für die nächste Stunde</div>
-      <div>
-        <h2 id="hausaufgabe-heading">Leseauftrag: Bilder 1 und 2</h2>
-        <p>Lies die Bilder 1 und 2 in <em>Andorra</em>. Notiere zu jedem Bild eine Textstelle, die Fragen aufwirft, und schreibe deine Frage dazu in dein digitales Lesetagebuch. Plane dafür etwa 20–30 Minuten ein.</p>
-      </div>
-    </section>
+      <section class="slide slide-white" data-slide aria-labelledby="slide-anwendung">
+        <div class="slide-head"><span class="phase-number">05</span><span class="phase-label">Verarbeitung 2 · Anwendung · 30–40 Min.</span></div>
+        <div class="slide-content">
+          <p class="slide-kicker">Vom Hinweis zur eigenen Deutung</p>
+          <h2 id="slide-anwendung">Formuliere eine vorläufige Lesehypothese.</h2>
+          <div class="task-box">
+            <span class="task-label">Deute und begründe</span>
+            <p>Formuliere eine Hypothese dazu, worauf Titel oder Textanfang hinweisen könnten. Stütze sie mit einem konkreten Bild- oder Textbeleg und ergänze eine Frage, die du beim Weiterlesen klären möchtest.</p>
+            <span class="task-meta">PA · 7 Min. · anschließend Austausch im Plenum · 3 Min.</span>
+          </div>
+          <div class="sentence-starter">
+            <span>„Der Titel/Textanfang deutet möglicherweise darauf hin, dass …“</span>
+            <span>„Das vermute ich, weil …“</span>
+            <span>„Beim Weiterlesen möchte ich herausfinden, ob …“</span>
+          </div>
+        </div>
+      </section>
 
+      <section class="slide slide-black slide-close" data-slide aria-labelledby="slide-sicherung">
+        <div class="slide-head"><span class="phase-number">06</span><span class="phase-label">Sicherung und Ausblick · 40–45 Min.</span></div>
+        <div class="slide-content">
+          <p class="slide-kicker">Das nehmen wir mit</p>
+          <h2 id="slide-sicherung">Eine gute Hypothese bleibt überprüfbar.</h2>
+          <div class="check-list">
+            <p><b>1.</b> Sie ist als Vermutung erkennbar.</p>
+            <p><b>2.</b> Sie stützt sich auf einen konkreten Hinweis.</p>
+            <p><b>3.</b> Sie lässt eine Frage offen, die das Weiterlesen klärt.</p>
+          </div>
+          <div class="task-box task-box-light">
+            <span class="task-label">Leseauftrag bis zur nächsten Stunde</span>
+            <p>Lies die Bilder 1 und 2. Notiere zu jedem Bild eine Textstelle, die Fragen aufwirft, und schreibe deine Frage dazu in dein digitales Lesetagebuch. Plane etwa 20–30 Minuten ein.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="deck-controls" data-controls hidden aria-label="Präsentationssteuerung">
+      <button type="button" data-prev aria-label="Vorherige Folie">← Zurück</button>
+      <span class="deck-count" data-count aria-live="polite">1 / 7</span>
+      <button type="button" data-next aria-label="Nächste Folie">Weiter →</button>
+      <button type="button" data-exit>Präsentation beenden</button>
+    </div>
+    <p class="keyboard-hint">Präsentationsmodus: mit ←/→ oder Leertaste wechseln, mit Esc beenden.</p>
     <footer><a href="einzelstunden.html">Zur Stundenübersicht</a> · <a href="lerngebiet.html">Zum Lernbereich Andorra</a></footer>
   </main>
+
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll("[data-slide]"));
+      const controls = document.querySelector("[data-controls]");
+      const count = document.querySelector("[data-count]");
+      let current = 0;
+      let active = false;
+      const paint = () => {
+        slides.forEach((slide, index) => {
+          slide.classList.toggle("is-active", index === current);
+          slide.setAttribute("aria-hidden", String(active && index !== current));
+        });
+        if (count) count.textContent = (current + 1) + " / " + slides.length;
+      };
+      const start = () => {
+        active = true;
+        current = 0;
+        document.body.classList.add("presentation-active");
+        if (controls) controls.hidden = false;
+        paint();
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      };
+      const stop = () => {
+        active = false;
+        document.body.classList.remove("presentation-active");
+        if (controls) controls.hidden = true;
+        slides.forEach(slide => slide.setAttribute("aria-hidden", "false"));
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      };
+      const move = direction => {
+        if (!active) return;
+        current = Math.max(0, Math.min(slides.length - 1, current + direction));
+        paint();
+      };
+      document.querySelectorAll("[data-start]").forEach(button => button.addEventListener("click", start));
+      document.querySelector("[data-prev]").addEventListener("click", () => move(-1));
+      document.querySelector("[data-next]").addEventListener("click", () => move(1));
+      document.querySelector("[data-exit]").addEventListener("click", stop);
+      document.addEventListener("keydown", event => {
+        if (!active) return;
+        if (event.key === "ArrowRight" || event.key === " " || event.key === "PageDown") {
+          event.preventDefault(); move(1);
+        } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+          event.preventDefault(); move(-1);
+        } else if (event.key === "Escape") {
+          stop();
+        }
+      });
+      document.addEventListener("fullscreenchange", () => {
+        if (!document.fullscreenElement && active) {
+          active = false;
+          document.body.classList.remove("presentation-active");
+          if (controls) controls.hidden = true;
+          slides.forEach(slide => slide.setAttribute("aria-hidden", "false"));
+        }
+      });
+      paint();
+    })();
+  </script>
 </body>
 </html>
