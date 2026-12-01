@@ -222,3 +222,60 @@ footer a { color: var(--black); font-weight: 700; }
   .presentation-active .slide-head { margin-bottom:14px; }
   .presentation-active .slide-footer { display:none; }
 }
+
+.clean-deck { display:grid; gap:24px; }
+.clean-slide { position:relative; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr); align-items:center; gap:clamp(24px,4vw,60px); min-height:min(74vh,760px); margin:0; padding:clamp(36px,6vw,88px); overflow:hidden; background:var(--white); border-bottom:6px solid var(--yellow); }
+.clean-yellow { background:var(--yellow); color:var(--black); border-bottom-color:var(--black); }
+.clean-white { background:var(--white); color:var(--black); }
+.clean-black { background:var(--black); color:var(--white); border-bottom-color:var(--yellow); }
+.clean-cover { grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr); background:linear-gradient(90deg,var(--yellow) 0 64%,var(--black) 64% 100%); border:0; }
+.clean-main { max-width:1100px; }
+.clean-label { margin:0 0 22px; color:var(--black); font-size:clamp(1.05rem,1.4vw,1.35rem); font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+.clean-black .clean-label { color:var(--yellow); }
+.clean-slide h1, .clean-slide h2 { margin:0 0 28px; color:var(--black); font-size:clamp(2.8rem,5.6vw,6rem); font-weight:850; letter-spacing:-.06em; line-height:1.04; }
+.clean-black h2 { color:var(--white); }
+.clean-slide h1 em, .clean-slide h2 em { font-style:normal; font-weight:500; }
+.clean-subtitle { max-width:900px; margin:0; font-size:clamp(1.45rem,2.4vw,2.5rem); font-weight:600; line-height:1.35; }
+.cover-frame { width:min(100%,390px); justify-self:center; margin:0; padding:16px; background:var(--white); box-shadow:12px 12px 0 rgba(255,255,255,.15); }
+.book-cover { display:block; width:100%; max-height:72vh; object-fit:contain; }
+.cover-frame figcaption { margin-top:10px; color:var(--muted); font-size:1rem; text-align:center; }
+.small-cover-frame { align-self:center; justify-self:center; width:min(100%,270px); margin:0; padding:12px; background:var(--white); }
+.small-book-cover { display:block; width:100%; max-height:62vh; object-fit:contain; }
+.task-format { max-width:1100px; margin:0; color:var(--black); font-size:clamp(1.5rem,2.8vw,2.6rem); font-weight:600; line-height:1.4; }
+.clean-black .task-format { color:var(--white); }
+.clean-goals { display:grid; gap:18px; max-width:1100px; margin:28px 0 0; }
+.clean-goals p { margin:0; font-size:clamp(1.2rem,1.8vw,1.7rem); line-height:1.4; }
+.clean-goals strong { display:inline-block; min-width:155px; color:var(--black); font-weight:900; text-transform:uppercase; }
+.clean-route { margin:30px 0 0; font-size:clamp(1rem,1.4vw,1.3rem); font-weight:800; }
+.clean-route span { padding:0 9px; }
+.clean-note-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:30px 0 0; }
+.clean-note-grid p { margin:0; padding:18px 20px; border-top:5px solid var(--yellow); background:#202020; color:var(--white); font-size:clamp(1rem,1.3vw,1.25rem); line-height:1.4; }
+.clean-note-grid strong { color:var(--yellow); }
+.clean-statuses { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.clean-statuses span { padding:12px 15px; background:var(--black); color:var(--yellow); font-size:clamp(.95rem,1.2vw,1.2rem); font-weight:900; }
+.clean-starter { display:inline-block; margin:28px 0 0; padding:14px 18px; border-left:7px solid var(--yellow); background:#f3f3ef; color:var(--black); font-size:clamp(1.1rem,1.6vw,1.5rem); font-weight:600; }
+.clean-reminder { margin:30px 0 0; color:var(--yellow); font-size:clamp(1.2rem,1.8vw,1.7rem); font-weight:700; }
+.homework-mark { justify-self:center; color:var(--black); font-size:clamp(7rem,18vw,17rem); font-weight:900; line-height:.62; letter-spacing:-.1em; }
+.presentation-active .clean-deck { display:block; }
+.presentation-active .clean-slide { display:none; width:100%; height:100vh; min-height:100vh; max-height:100vh; margin:0; padding:7vh 8vw 12vh; overflow-y:auto; }
+.presentation-active .clean-slide.is-active { display:grid; }
+.presentation-active .deck-controls button { padding:12px 16px; font-size:1rem; }
+.presentation-active .deck-count { font-size:1rem; }
+@media (max-width:760px) {
+  .clean-slide, .clean-cover { grid-template-columns:1fr; align-content:start; min-height:0; padding:30px 22px; }
+  .clean-slide h1, .clean-slide h2 { font-size:clamp(2.4rem,9vw,4rem); }
+  .clean-label { margin-bottom:16px; }
+  .clean-subtitle { font-size:1.25rem; }
+  .cover-frame { width:min(70%,250px); }
+  .book-cover { max-height:40vh; }
+  .small-cover-frame { display:none; }
+  .task-format { font-size:clamp(1.4rem,5.2vw,1.9rem); }
+  .clean-goals { gap:14px; }
+  .clean-goals p { font-size:1.08rem; }
+  .clean-goals strong { min-width:120px; }
+  .clean-route { line-height:1.8; }
+  .clean-note-grid { grid-template-columns:1fr; }
+  .clean-statuses span { font-size:.88rem; }
+  .homework-mark { font-size:7rem; }
+  .presentation-active .clean-slide { padding:28px 22px 100px; align-content:start; }
+}
