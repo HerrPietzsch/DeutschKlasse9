@@ -59,20 +59,16 @@
 
       <section class="clean-slide clean-white" data-slide aria-labelledby="slide-ziel">
         <div class="clean-main">
-          <p class="clean-label">Zielorientierung</p>
-          <h2 id="slide-ziel">Welche Erwartungen weckt der Titel – und was verrät der Textanfang?</h2>
-          <div class="clean-goals">
-            <p><strong>Wissen</strong> Du unterscheidest Beobachtung, Textbeleg und Vermutung.</p>
-            <p><strong>Kompetenz</strong> Du formulierst eine vorläufige Deutungshypothese mit einem passenden Hinweis.</p>
-            <p><strong>Werte</strong> Du hältst dein erstes Urteil offen und prüfst es beim Weiterlesen.</p>
-          </div>
-          <p class="clean-route">Cover ansehen <span>→</span> Textanfang untersuchen <span>→</span> Hypothese begründen</p>
+          
+          <h2 id="slide-ziel">Wie prüfen wir unsere ersten Vermutungen?</h2>
+          <p class="goal-statement">Du untersuchst den Anfang von Bild 1, belegst deine Beobachtungen mit dem Text und formulierst daraus eine vorläufige Deutungshypothese.</p>
+          <p class="clean-route">Erwartung formulieren <span>→</span> am Text überprüfen <span>→</span> begründet deuten</p>
         </div>
       </section>
 
       <section class="clean-slide clean-black" data-slide aria-labelledby="slide-vermittlung">
         <div class="clean-main">
-          <p class="clean-label">Vermittlung</p>
+          
           <h2 id="slide-vermittlung">Wie erzählt ein Drama?</h2>
           <p class="task-format">2. Höre den Anfang von Bild 1. Markiere Hinweise zu Ort, Figuren und möglichem Konflikt. Kennzeichne Figurenrede und Regieanweisungen unterschiedlich. (EA. 10 Min.)</p>
           <div class="clean-note-grid">
@@ -84,7 +80,7 @@
 
       <section class="clean-slide clean-yellow" data-slide aria-labelledby="slide-verarbeitung">
         <div class="clean-main">
-          <p class="clean-label">Verarbeitung 1</p>
+          
           <h2 id="slide-verarbeitung">Welche Vermutungen hält der Textanfang aus?</h2>
           <p class="task-format">3. Vergleicht eure Vermutungen mit dem Textanfang. Ordnet sie ein: bestätigt, noch offen oder nicht belegt. Notiert zu zwei Einordnungen den passenden Textbeleg. (PA. 12 Min.)</p>
           <div class="clean-statuses"><span>BESTÄTIGT</span><span>NOCH OFFEN</span><span>NICHT BELEGT</span></div>
@@ -93,7 +89,7 @@
 
       <section class="clean-slide clean-white" data-slide aria-labelledby="slide-anwendung">
         <div class="clean-main">
-          <p class="clean-label">Verarbeitung 2 · Anwendung</p>
+          
           <h2 id="slide-anwendung">Vom Textbeleg zur Deutung</h2>
           <p class="task-format">4. Formuliert eine vorläufige Deutungshypothese zum Titel oder Textanfang. Stützt sie mit einem konkreten Hinweis und ergänzt eine offene Frage. (PA. 10 Min.)</p>
           <p class="clean-starter">„Der Titel/Textanfang deutet möglicherweise darauf hin, dass …“</p>
@@ -102,7 +98,7 @@
 
       <section class="clean-slide clean-black" data-slide aria-labelledby="slide-sicherung">
         <div class="clean-main">
-          <p class="clean-label">Sicherung</p>
+          
           <h2 id="slide-sicherung">Was nimmst du aus der Stunde mit?</h2>
           <p class="task-format">5. Notiere eine Hypothese mit Textbeleg und eine Frage, die du beim Weiterlesen prüfen möchtest, in deinem digitalen Lesetagebuch. (EA. 3 Min.)</p>
           <p class="clean-reminder">Eine Hypothese bleibt vorläufig – sie muss sich am Drama bewähren.</p>
@@ -139,6 +135,54 @@
     .cover-dialog > p span { display:block; margin-top:5px; color:#555; font-size:.8em; font-weight:500; }
     .cover-dialog-close { position:absolute; top:10px; right:14px; width:48px; height:48px; border:0; background:#111; color:#fff; font:inherit; font-size:2rem; line-height:1; cursor:pointer; }
     @media (max-width:760px) { .cover-dialog { width:92vw; height:90vh; padding:42px 18px 22px; } .cover-dialog > img { max-height:calc(90vh - 180px); } }
+    /* Kompakte Ansicht im normalen Seitenmodus; die Präsentation bleibt groß. */
+    .clean-deck { gap:16px; }
+    .clean-slide { grid-template-columns:minmax(0,1fr) minmax(150px,210px); gap:26px; min-height:320px; padding:32px 38px; border-bottom-width:4px; }
+    .clean-slide h1, .clean-slide h2 { margin-bottom:16px; font-size:clamp(1.8rem,2.5vw,3rem); letter-spacing:-.04em; line-height:1.08; }
+    .clean-label { margin-bottom:12px; font-size:.85rem; }
+    .clean-subtitle { font-size:clamp(1.05rem,1.5vw,1.35rem); }
+    .cover-frame { width:min(100%,210px); padding:10px; }
+    .book-cover { max-height:310px; }
+    .cover-frame figcaption { margin-top:7px; font-size:.78rem; }
+    .small-cover-frame { width:min(100%,150px); padding:8px; }
+    .small-book-cover { max-height:200px; }
+    .task-format { font-size:clamp(1.05rem,1.45vw,1.4rem); line-height:1.45; }
+    .goal-statement { max-width:900px; margin:4px 0 0; padding:16px 18px; border-left:5px solid var(--yellow); background:#f3f3ef; color:var(--black); font-size:clamp(1.08rem,1.5vw,1.35rem); line-height:1.5; }
+    .clean-route { margin-top:16px; font-size:clamp(.85rem,1vw,1rem); line-height:1.5; }
+    .clean-note-grid { gap:12px; margin-top:18px; }
+    .clean-note-grid p { padding:12px 14px; font-size:clamp(.9rem,1vw,1rem); }
+    .clean-statuses { gap:8px; margin-top:16px; }
+    .clean-statuses span { padding:8px 10px; font-size:.8rem; }
+    .clean-starter, .clean-reminder { margin-top:16px; font-size:clamp(1rem,1.2vw,1.2rem); }
+    .presentation-active .clean-slide h1, .presentation-active .clean-slide h2 { margin-bottom:28px; font-size:clamp(2.8rem,5.6vw,6rem); letter-spacing:-.06em; line-height:1.04; }
+    .presentation-active .clean-subtitle { font-size:clamp(1.45rem,2.4vw,2.5rem); }
+    .presentation-active .task-format { font-size:clamp(1.5rem,2.8vw,2.6rem); line-height:1.4; }
+    .presentation-active .goal-statement { font-size:clamp(1.4rem,2vw,2rem); }
+    .presentation-active .clean-route { font-size:clamp(1rem,1.4vw,1.3rem); }
+    .presentation-active .small-cover-frame { width:min(100%,270px); padding:12px; }
+    .presentation-active .small-book-cover { max-height:62vh; }
+    @media (max-width:760px) {
+      .clean-slide, .clean-cover { grid-template-columns:minmax(0,1fr) 90px; min-height:auto; padding:22px 18px; gap:14px; align-items:center; }
+      .clean-slide h1, .clean-slide h2 { font-size:clamp(1.5rem,5vw,2.2rem); }
+      .clean-main { max-width:none; }
+      .clean-subtitle { font-size:1rem; }
+      .cover-frame { width:min(100%,100px); padding:6px; }
+      .book-cover { max-height:150px; }
+      .cover-frame figcaption { font-size:.65rem; }
+      .small-cover-frame { display:block; width:min(100%,82px); padding:5px; }
+      .small-book-cover { max-height:140px; }
+      .task-format { font-size:1rem; }
+      .goal-statement { padding:12px; font-size:1rem; }
+      .clean-route { font-size:.8rem; }
+      .clean-note-grid { grid-template-columns:1fr; }
+      .clean-statuses span { font-size:.7rem; }
+      .presentation-active .clean-slide { padding:28px 22px 100px; align-content:start; }
+      .presentation-active .clean-slide h1, .presentation-active .clean-slide h2 { font-size:clamp(2.4rem,9vw,4rem); }
+      .presentation-active .task-format { font-size:clamp(1.4rem,5.2vw,1.9rem); }
+      .presentation-active .cover-frame { width:min(70%,250px); padding:16px; }
+      .presentation-active .book-cover { max-height:40vh; }
+      .presentation-active .small-cover-frame { display:none; }
+    }
   </style>
 
   <dialog class="cover-dialog" data-cover-dialog aria-label="Buchcover vergrößert">
