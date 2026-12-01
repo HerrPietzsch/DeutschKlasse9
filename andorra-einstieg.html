@@ -36,8 +36,8 @@
     <div class="clean-deck" id="lessonDeck" aria-live="polite">
       <section class="clean-slide clean-cover is-active" data-slide aria-labelledby="slide-title">
         <div class="clean-main">
-          <p class="clean-label">Max Frisch · Drama</p>
-          <h1 id="slide-title">Erste Begegnung mit <em>Andorra</em></h1>
+          <h1 id="slide-title">III. Max Frisch – Andorra</h1>
+          <h2 class="clean-lesson-title">1. Erste Begegnungen mit Andorra</h2>
           <p class="clean-subtitle">Welche Erwartungen weckt der Titel – und was verrät der Textanfang?</p>
         </div>
         <figure class="cover-frame">
@@ -141,6 +141,10 @@
     .cover-dialog > p { margin:0; font-size:clamp(1rem,1.5vw,1.3rem); font-weight:700; }
     .cover-dialog > p span { display:block; margin-top:5px; color:#555; font-size:.8em; font-weight:500; }
     .cover-dialog-close { position:absolute; top:10px; right:14px; width:48px; height:48px; border:0; background:#111; color:#fff; font:inherit; font-size:2rem; line-height:1; cursor:pointer; }
+    .clean-cover h1 { margin-bottom:10px; font-size:clamp(2rem,3.8vw,4.6rem); font-weight:900; }
+    .clean-lesson-title { margin:0 0 18px; font-size:clamp(1.45rem,2.1vw,2.4rem); font-weight:750; letter-spacing:-.04em; line-height:1.15; }
+    .presentation-active .clean-cover h1 { margin-bottom:12px; font-size:clamp(2.4rem,4.6vw,5.2rem); }
+    .presentation-active .clean-cover .clean-lesson-title { margin:0 0 24px; font-size:clamp(1.8rem,3vw,3.4rem); }
     @media (max-width:760px) { .cover-dialog { width:92vw; height:90vh; padding:42px 18px 22px; } .cover-dialog > img { max-height:calc(90vh - 180px); } }
     /* Kompakte Ansicht im normalen Seitenmodus; die Präsentation bleibt groß. */
     .clean-deck { gap:16px; }
@@ -171,6 +175,10 @@
     @media (max-width:760px) {
       .clean-slide, .clean-cover { grid-template-columns:minmax(0,1fr) 90px; min-height:auto; padding:22px 18px; gap:14px; align-items:center; }
       .clean-slide h1, .clean-slide h2 { font-size:clamp(1.5rem,5vw,2.2rem); }
+      .clean-cover h1 { margin-bottom:8px; font-size:clamp(1.65rem,6.3vw,2.45rem); }
+      .clean-cover .clean-lesson-title { margin-bottom:12px; font-size:clamp(1.15rem,4.6vw,1.7rem); }
+      .presentation-active .clean-cover h1 { font-size:clamp(2rem,7.5vw,3.1rem); }
+      .presentation-active .clean-cover .clean-lesson-title { font-size:clamp(1.4rem,5.5vw,2rem); }
       .clean-main { max-width:none; }
       .clean-subtitle { font-size:1rem; }
       .cover-frame { width:min(100%,100px); padding:6px; }
