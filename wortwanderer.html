@@ -259,7 +259,7 @@ const questions = [
       const player={x:W/2,y:H-118,speed:370,weaponLevel:0,damage:1,shields:0,drone:false,hull:5,maxHull:5,invulnerable:0,fireCooldown:0,move:{left:false,right:false,up:false,down:false,fire:false}};
       let wave=0,buildPoints=4,kills=0,enemies=[],shots=[],enemyShots=[],effects=[],stars=[],quizDeck=[],quizIndex=0,questionNo=0,researchPool=[];
       let phase="hangar",paused=false,gameOver=false,spawnLeft=0,spawnTimer=0,enemySerial=0,lastTime=0,scroll=0,answerLocked=false;
-      let touchPointer=false,gamepadFire=false,sectorFlash=0;
+      let touchPointer=false,gamepadFire=false,gamepadMove={left:false,right:false,up:false,down:false},sectorFlash=0;
 
       function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
       function refillQuestions(){const g=gradeFilter.value;quizDeck=shuffle(questions.filter(q=>g==="all"||String(q.grade)===g));quizIndex=0;}
@@ -353,15 +353,16 @@ const questions = [
         }
       }
       function updateGamepad(){
+        gamepadFire=false;gamepadMove={left:false,right:false,up:false,down:false};
         if(!navigator.getGamepads)return;
         const pads=navigator.getGamepads();let pad=null;
         for(const p of pads)if(p&&p.connected){pad=p;break;}
-        gamepadFire=false;if(!pad)return;
+        if(!pad)return;
         const ax=pad.axes[0]||0,ay=pad.axes[1]||0;
-        player.move.left=player.move.left||ax<-.25||pad.buttons[14]?.pressed;
-        player.move.right=player.move.right||ax>.25||pad.buttons[15]?.pressed;
-        player.move.up=player.move.up||ay<-.25||pad.buttons[12]?.pressed;
-        player.move.down=player.move.down||ay>.25||pad.buttons[13]?.pressed;
+        gamepadMove.left=ax<-.25||!!pad.buttons[14]?.pressed;
+        gamepadMove.right=ax>.25||!!pad.buttons[15]?.pressed;
+        gamepadMove.up=ay<-.25||!!pad.buttons[12]?.pressed;
+        gamepadMove.down=ay>.25||!!pad.buttons[13]?.pressed;
         gamepadFire=!!(pad.buttons[0]?.pressed||pad.buttons[7]?.pressed);
       }
       function update(dt,time){
@@ -371,7 +372,7 @@ const questions = [
         player.invulnerable=Math.max(0,player.invulnerable-dt);
         player.fireCooldown-=dt;
         const m=player.move;
-        let dx=(m.right?1:0)-(m.left?1:0),dy=(m.down?1:0)-(m.up?1:0);
+        let dx=(m.right||gamepadMove.right?1:0)-(m.left||gamepadMove.left?1:0),dy=(m.down||gamepadMove.down?1:0)-(m.up||gamepadMove.up?1:0);
         const norm=Math.hypot(dx,dy)||1;player.x+=dx/norm*player.speed*dt;player.y+=dy/norm*player.speed*dt;
         player.x=Math.max(48,Math.min(W-48,player.x));player.y=Math.max(H*.56,Math.min(H-54,player.y));
         if((m.fire||gamepadFire||m.space)&&player.fireCooldown<=0){firePlayer();player.fireCooldown=player.weaponLevel>=3?.19:.27;}
@@ -417,43 +418,6 @@ const questions = [
         if(player.shields>0){player.shields--;player.invulnerable=1.1;addExplosion(player.x,player.y,"#67eaff",18);setStatus("Schildzelle verbraucht. Noch "+player.shields+" Schild(e) aktiv.");}
         else{player.hull=Math.max(0,player.hull-damage);player.invulnerable=1.15;addExplosion(player.x,player.y,"#ff725f",18);setStatus("Treffer! Schiffshülle: "+player.hull+" von "+player.maxHull+".");}
         updateHud();
-      }
-      function beginResearch(){
-        phase="research";paused=false;questionNo=0;answerLocked=false;researchPool=[];
-        for(let i=0;i<3;i++)researchPool.push(nextQuiz());
-        researchPanel.classList.add("visible");updatePhase();showQuestion();
-        setStatus("Staffel "+wave+" abgewehrt. Beantworte drei Fragen und sammle Punkte für den Hangar.");
-      }
-      function showQuestion(){
-        researchNext.classList.remove("visible");
-        if(questionNo>=3){
-          researchTitle.textContent="Drei Fragen geschafft";
-          researchSub.textContent="Deine Upgrade-Punkte bleiben erhalten.";
-          gradeBadge.textContent="Staffel "+wave+" gesichert";
-          questionText.textContent="Öffne den Hangar, rüste deinen Starfighter aus und starte danach die nächste Staffel.";
-          answers.innerHTML="";feedback.textContent="";
-          researchNext.textContent="Zum Hangar →";researchNext.classList.add("visible");return;
-        }
-        answerLocked=false;
-        const q=researchPool[questionNo];
-        gradeBadge.textContent="Klasse "+q.grade+" · "+q.topic;
-        researchTitle.textContent="Zwischen den Staffeln · Frage "+(questionNo+1)+" von 3";
-        researchSub.textContent="Eine richtige Antwort bringt 2 Upgrade-Punkte.";
-        questionText.textContent=q.q;feedback.textContent="Wähle die beste Antwort.";answers.innerHTML="";
-        q.a.forEach((text,i)=>{
-          const b=document.createElement("button");b.type="button";b.className="answer";
-          b.textContent=String.fromCharCode(65+i)+") "+text;b.addEventListener("click",()=>answerQuestion(i,b));answers.append(b);
-        });
-      }
-      function answerQuestion(index,button){
-        if(answerLocked)return;
-        const q=researchPool[questionNo];
-        if(index!==q.correct){button.classList.add("wrong");button.disabled=true;feedback.textContent="Noch nicht. "+q.why;return;}
-        answerLocked=true;buildPoints+=2;
-        answers.querySelectorAll("button").forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add("correct");});
-        updateHud();feedback.textContent="Richtig! +2 Upgrade-Punkte. Sammle weitere Punkte für stärkere Waffen oder investiere in günstige Extras.";
-        researchNext.textContent=questionNo<2?"Nächste Frage →":"Ergebnisse ansehen →";
-        researchNext.classList.add("visible");
       }
       function endGame(){
         gameOver=true;phase="gameover";paused=false;updatePhase();
