@@ -63,4 +63,143 @@
     area.focus();
   });
 
+
+  const deckControls = document.querySelector("[data-controls]");
+  if (deckControls) {
+    const toolboxButton = document.createElement("button");
+    toolboxButton.type = "button";
+    toolboxButton.className = "toolbox-toggle";
+    toolboxButton.textContent = "🧰 Toolbox";
+    toolboxButton.setAttribute("aria-expanded", "false");
+    toolboxButton.setAttribute("aria-controls", "presentationToolbox");
+    deckControls.insertBefore(toolboxButton, deckControls.querySelector("[data-exit]"));
+
+    const toolbox = document.createElement("section");
+    toolbox.className = "presentation-toolbox";
+    toolbox.id = "presentationToolbox";
+    toolbox.hidden = true;
+    toolbox.setAttribute("aria-label", "Präsentationstoolbox");
+    toolbox.innerHTML = '<header class="toolbox-head"><strong>Präsentationstoolbox</strong><button type="button" data-tool-close aria-label="Toolbox schließen">×</button></header>' +
+      '<section class="toolbox-section"><h3>Uhr</h3><output class="toolbox-clock" data-live-clock>--:--:--</output></section>' +
+      '<section class="toolbox-section"><h3>Timer</h3><div class="toolbox-row"><label for="toolTimerMinutes">Minuten</label><input id="toolTimerMinutes" data-timer-minutes type="number" min="1" max="120" value="5"></div><output class="toolbox-timer" data-timer-display>05:00</output><div class="toolbox-row"><button type="button" data-timer-start>Start</button><button type="button" data-timer-pause>Pause</button><button type="button" data-timer-reset>Zurücksetzen</button></div></section>' +
+      '<section class="toolbox-section"><h3>Notizen</h3><p>Notizen werden der aktuellen Folie zugeordnet und in diesem Browser gespeichert.</p><button type="button" data-tool-notes>Notizen zur Folie öffnen</button></section>' +
+      '<section class="toolbox-section"><h3>Glücksrad</h3><label for="toolWheelNames">Namenliste · ein Name pro Zeile</label><textarea id="toolWheelNames" data-wheel-names rows="4" placeholder="Namen hier eintragen"></textarea><div class="wheel-wrap"><canvas data-wheel-canvas width="300" height="300" aria-label="Glücksrad"></canvas><span class="wheel-pointer" aria-hidden="true">▼</span></div><button type="button" data-wheel-spin>Glücksrad drehen</button><output class="wheel-result" data-wheel-result aria-live="polite"></output><small>Zum Start und beim Ergebnis erklingt ein kurzer, spielerischer Ton.</small></section>';
+    document.body.append(toolbox);
+
+    const closeToolbox = () => { toolbox.hidden = true; toolboxButton.setAttribute("aria-expanded", "false"); };
+    toolboxButton.addEventListener("click", () => {
+      const open = toolbox.hidden;
+      toolbox.hidden = !open;
+      toolboxButton.setAttribute("aria-expanded", String(open));
+    });
+    toolbox.querySelector("[data-tool-close]").addEventListener("click", closeToolbox);
+    toolbox.querySelector("[data-tool-notes]").addEventListener("click", () => {
+      const activeSlide = slides.find(slide => slide.classList.contains("is-active")) || slides[0];
+      const trigger = activeSlide && activeSlide.querySelector(".slide-notepad-trigger");
+      if (trigger) trigger.click();
+      else noteDialog.showModal();
+    });
+
+    const clock = toolbox.querySelector("[data-live-clock]");
+    const clockTick = () => { clock.textContent = new Intl.DateTimeFormat("de-DE", { hour:"2-digit", minute:"2-digit", second:"2-digit" }).format(new Date()); };
+    clockTick(); window.setInterval(clockTick, 1000);
+
+    const minutesInput = toolbox.querySelector("[data-timer-minutes]");
+    const timerDisplay = toolbox.querySelector("[data-timer-display]");
+    let timerRemaining = 300;
+    let timerInterval = null;
+    const paintTimer = () => {
+      const mm = String(Math.floor(timerRemaining / 60)).padStart(2, "0");
+      const ss = String(timerRemaining % 60).padStart(2, "0");
+      timerDisplay.textContent = mm + ":" + ss;
+      timerDisplay.classList.toggle("is-finished", timerRemaining === 0);
+    };
+    const resetTimer = () => {
+      window.clearInterval(timerInterval);
+      timerInterval = null;
+      timerRemaining = Math.max(1, Math.min(120, Number(minutesInput.value) || 5)) * 60;
+      paintTimer();
+    };
+    minutesInput.addEventListener("change", resetTimer);
+    toolbox.querySelector("[data-timer-start]").addEventListener("click", () => {
+      if (timerInterval || timerRemaining <= 0) return;
+      timerInterval = window.setInterval(() => {
+        timerRemaining = Math.max(0, timerRemaining - 1);
+        paintTimer();
+        if (timerRemaining === 0) { window.clearInterval(timerInterval); timerInterval = null; playToolTone("finish"); }
+      }, 1000);
+    });
+    toolbox.querySelector("[data-timer-pause]").addEventListener("click", () => { window.clearInterval(timerInterval); timerInterval = null; });
+    toolbox.querySelector("[data-timer-reset]").addEventListener("click", resetTimer);
+    paintTimer();
+
+    const namesField = toolbox.querySelector("[data-wheel-names]");
+    const canvas = toolbox.querySelector("[data-wheel-canvas]");
+    const ctx = canvas.getContext("2d");
+    const result = toolbox.querySelector("[data-wheel-result]");
+    const spinButton = toolbox.querySelector("[data-wheel-spin]");
+    const palette = ["#ffce00","#111111","#2bb9c2","#e9a23b","#7c62a3","#e66b6b","#5b8c5a","#4b78a8"];
+    let wheelAngle = 0;
+    let wheelBusy = false;
+    const wheelNames = () => namesField.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    const drawWheel = () => {
+      const list = wheelNames();
+      ctx.clearRect(0,0,300,300);
+      if (!list.length) {
+        ctx.beginPath(); ctx.arc(150,150,144,0,Math.PI*2); ctx.fillStyle="#eee"; ctx.fill();
+        ctx.fillStyle="#111"; ctx.font="800 18px Montserrat, sans-serif"; ctx.textAlign="center"; ctx.fillText("Namen eintragen",150,156); return;
+      }
+      const arc = Math.PI*2/list.length;
+      list.forEach((name,i) => {
+        const start = -Math.PI/2 + i*arc;
+        ctx.beginPath(); ctx.moveTo(150,150); ctx.arc(150,150,144,start,start+arc); ctx.closePath();
+        ctx.fillStyle = palette[i%palette.length]; ctx.fill();
+        ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.stroke();
+        ctx.save(); ctx.translate(150,150); ctx.rotate(start+arc/2);
+        ctx.textAlign="right"; ctx.textBaseline="middle";
+        ctx.fillStyle = palette[i%palette.length]==="#111111" ? "#fff" : "#111";
+        ctx.font = "800 " + Math.max(9,Math.min(15,150/list.length)) + "px Montserrat, sans-serif";
+        ctx.fillText(name.slice(0,20),130,0); ctx.restore();
+      });
+      ctx.beginPath(); ctx.arc(150,150,19,0,Math.PI*2); ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle="#111"; ctx.lineWidth=3; ctx.stroke();
+    };
+    namesField.addEventListener("input", drawWheel);
+    drawWheel();
+    spinButton.addEventListener("click", () => {
+      const list = wheelNames();
+      if (wheelBusy || !list.length) { if (!list.length) { result.textContent = "Trage zuerst Namen ein."; namesField.focus(); } return; }
+      wheelBusy = true; result.textContent = ""; playToolTone("spin");
+      const picked = Math.floor(Math.random()*list.length);
+      const arc = Math.PI*2/list.length;
+      const desired = -((picked+.5)*arc);
+      const normalized = ((desired % (Math.PI*2)) + Math.PI*2) % (Math.PI*2);
+      wheelAngle += Math.PI*2*6 + ((normalized - (wheelAngle % (Math.PI*2)) + Math.PI*2) % (Math.PI*2));
+      canvas.style.transform = "rotate(" + wheelAngle + "rad)";
+      canvas.style.transition = "transform 4.2s cubic-bezier(.12,.72,.15,1)";
+      window.setTimeout(() => { result.textContent = "Ausgewählt: " + list[picked]; wheelBusy = false; playToolTone("winner"); }, 4300);
+    });
+  }
+
+  function playToolTone(kind) {
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      const audio = new AudioContext();
+      const notes = kind === "spin" ? [523,659,784] : kind === "finish" ? [784,659] : [659,784,1047,1318];
+      notes.forEach((frequency,index) => {
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+        const start = audio.currentTime + index*(kind==="spin"?.12:.15);
+        gain.gain.setValueAtTime(.0001,start);
+        gain.gain.exponentialRampToValueAtTime(.13,start+.025);
+        gain.gain.exponentialRampToValueAtTime(.0001,start+.16);
+        oscillator.connect(gain); gain.connect(audio.destination);
+        oscillator.start(start); oscillator.stop(start+.17);
+      });
+      window.setTimeout(() => audio.close(), 1100);
+    } catch (error) {}
+  }
+
 })();
