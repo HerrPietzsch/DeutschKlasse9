@@ -19,7 +19,9 @@
     .lesson-deck .slide{min-height:410px;border-radius:0}
     .lesson-deck .slide-aside{grid-row:1;align-self:center}
     .presentation-active .lesson-deck .slide{align-content:start;overflow-y:auto;padding-bottom:170px!important}
-    .presentation-active .lesson-deck .slide-aside{align-self:center}
+    .presentation-active .lesson-deck .slide{grid-template-columns:minmax(0,1fr)}
+    .presentation-active .lesson-deck .slide-content{grid-column:1/-1;max-width:1450px}
+    .presentation-active .lesson-deck .slide-aside{display:none!important}
     .presentation-active .lesson-deck .slide-footer{display:none!important}
     .lesson-deck .slide-cover{min-height:480px}
     .lesson-deck .slide h1,.lesson-deck .slide h2{max-width:1000px}
