@@ -334,6 +334,83 @@
       .presentation-active .solution-compare { gap:10px; }
       .weather-mark { display:none; }
     }
+  
+    /* Das Hefterschema nutzt im Präsentationsmodus die gesamte Folienfläche. */
+    .presentation-active .schema-slide {
+      grid-template-columns:1fr;
+      align-content:center;
+      padding:4vh 5vw 11vh;
+    }
+    .presentation-active .schema-slide .clean-main {
+      width:100%;
+      max-width:none;
+    }
+    .presentation-active .schema-slide h2 {
+      max-width:none;
+      margin-bottom:1.8vh;
+      font-size:clamp(3rem,4.25vw,5.25rem);
+      line-height:1.02;
+    }
+    .presentation-active .schema-slide .schema-intro {
+      margin-bottom:2vh;
+      font-size:clamp(1.1rem,1.55vw,1.6rem);
+    }
+    .presentation-active .schema-slide .board-schema {
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:1.2vw;
+    }
+    .presentation-active .schema-slide .board-schema > div {
+      min-height:34vh;
+      justify-content:center;
+      padding:2.2vw;
+    }
+    .presentation-active .schema-slide .board-schema b {
+      font-size:clamp(2rem,3vw,3rem);
+    }
+    .presentation-active .schema-slide .board-schema strong {
+      margin-bottom:1vh;
+      font-size:clamp(1.4rem,1.8vw,1.9rem);
+    }
+    .presentation-active .schema-slide .board-schema span {
+      font-size:clamp(1.1rem,1.55vw,1.65rem);
+      line-height:1.36;
+    }
+    .presentation-active .schema-slide .evidence-model {
+      grid-template-columns:1fr 1fr;
+      gap:1vh 2vw;
+      margin-top:1.5vh;
+      padding:1.5vh 1.6vw;
+      font-size:clamp(1rem,1.3vw,1.4rem);
+      line-height:1.35;
+    }
+    .presentation-active .schema-slide .evidence-model small {
+      font-size:clamp(.85rem,1vw,1.05rem);
+    }
+    @media (max-width:760px) {
+      .presentation-active .schema-slide {
+        padding:24px 18px 90px;
+        align-content:start;
+      }
+      .presentation-active .schema-slide h2 {
+        font-size:clamp(2rem,7.5vw,3.3rem);
+      }
+      .presentation-active .schema-slide .board-schema {
+        grid-template-columns:1fr;
+        gap:8px;
+      }
+      .presentation-active .schema-slide .board-schema > div {
+        min-height:0;
+        padding:12px;
+      }
+      .presentation-active .schema-slide .board-schema span {
+        font-size:1rem;
+      }
+      .presentation-active .schema-slide .evidence-model {
+        grid-template-columns:1fr;
+        font-size:.9rem;
+      }
+    }
+
   </style>
 
   <script>
