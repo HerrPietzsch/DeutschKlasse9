@@ -168,10 +168,9 @@
         <div class="clean-main">
           <p class="clean-label">Falls noch Zeit bleibt · Pädagogischer Puffer</p>
           <h2 id="slide-puffer">Andorra-Wetterdienst: Weißelalarm?</h2>
-          <p class="task-format">8. Gestalte eine Mini-Wettergrafik für den Pater: „Weißelwetter oder Platzregen?“ Zeige in drei kleinen Bildern, was er befürchtet, und ergänze eine passende Textstelle. (EA. 5 Min.)</p>
-          <p class="clean-starter">Schlagzeile: „Sankt-Georg-Spezial: Weißelalarm bei … % Regen!“</p>
+          <p class="task-format">8. Entwickle für Andris Äußerung „Meinesgleichen, sagen sie, hat kein Gefühl“ eine alternative Regieanweisung – etwa zu Pause, Blick oder Abstand zu Barblin. Begründe deine Entscheidung mit einem Textbeleg aus dem Dialog und erkläre, wie sie Andris Selbstbild und die Wirkung der Szene verändert. (EA. 5 Min.)</p>
         </div>
-        <div class="weather-mark" aria-hidden="true"><span>☀</span><b>☂</b><span>☁</span></div>
+        <div class="stage-prompt" aria-label="Regieimpulse: Pause, Blick oder Abstand"><span>REGIEIMPULS</span><div class="stage-line"><b>ANDRI</b><i></i><b>BARBLIN</b></div><small>Pause · Blick · Abstand</small></div>
       </section>
 
       <section class="clean-slide clean-yellow" data-slide aria-labelledby="slide-hausaufgabe">
@@ -410,6 +409,22 @@
         font-size:.9rem;
       }
     }
+
+
+    /* Pädagogischer Puffer: szenische Deutung mit Textbeleg. */
+    .stage-prompt { align-self:center; justify-self:center; width:min(100%,360px); padding:22px 18px; border:2px solid #111; background:#fff1a8; color:#111; text-align:center; }
+    .stage-prompt > span { font-size:.78rem; font-weight:900; letter-spacing:.12em; }
+    .stage-line { display:flex; align-items:center; justify-content:center; gap:9px; margin:22px 0 14px; }
+    .stage-line b { padding:10px 12px; background:#111; color:#ffce00; font-size:clamp(.85rem,1.15vw,1.1rem); }
+    .stage-line i { width:52px; border-top:3px dashed #111; }
+    .stage-prompt small { font-size:clamp(.85rem,1vw,1rem); font-weight:700; }
+    .presentation-active .stage-prompt { width:min(100%,440px); padding:clamp(20px,2.4vw,36px); }
+    .presentation-active .stage-prompt > span { font-size:clamp(.9rem,1.1vw,1.1rem); }
+    .presentation-active .stage-line { gap:14px; margin:30px 0 20px; }
+    .presentation-active .stage-line b { padding:14px 18px; font-size:clamp(1rem,1.35vw,1.4rem); }
+    .presentation-active .stage-line i { width:clamp(45px,5vw,85px); }
+    .presentation-active .stage-prompt small { font-size:clamp(1rem,1.2vw,1.2rem); }
+    @media (max-width:760px) { .stage-prompt { display:none; } }
 
   </style>
 
