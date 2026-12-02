@@ -306,29 +306,36 @@ footer a { color: var(--black); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .slide-notepad-trigger, .slide-notepad-trigger.is-hefter-task { animation:none; } }
 @media (max-width:760px) { .slide-notepad-trigger { top:8px; right:8px; width:34px; height:34px; } .slide-notepad-trigger img { width:22px; height:18px; } .slide-notepad textarea { min-height:180px; } .slide-notepad-foot { align-items:flex-start; flex-direction:column; } }
 
-/* Gemeinsame Präsentationstoolbox für alle Unterrichtsdecks. */
-.toolbox-toggle { border:1px solid var(--yellow); padding:9px 12px; background:#242424; color:var(--yellow); font:inherit; font-size:.78rem; font-weight:900; cursor:pointer; }
-.toolbox-toggle:hover, .toolbox-toggle[aria-expanded="true"] { background:var(--yellow); color:var(--black); }
-.presentation-toolbox { position:fixed; z-index:120; right:18px; bottom:84px; width:min(430px,calc(100vw - 28px)); max-height:min(76vh,760px); overflow:auto; padding:0 16px 16px; border:2px solid var(--yellow); background:#fff; color:#111; box-shadow:0 16px 50px rgba(0,0,0,.4); }
-.presentation-toolbox[hidden] { display:none !important; }
-.toolbox-head { position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; align-items:center; margin:0 -16px 12px; padding:12px 16px; background:#111; color:var(--yellow); }
-.toolbox-head button { width:32px; height:32px; border:0; background:var(--yellow); color:#111; font-size:1.3rem; font-weight:900; cursor:pointer; }
-.toolbox-section { padding:12px 0; border-bottom:1px solid #ddd; }
-.toolbox-section:last-child { border-bottom:0; }
-.toolbox-section h3 { margin:0 0 8px; font-size:1rem; }
-.toolbox-section p, .toolbox-section small, .toolbox-section label { font-size:.78rem; line-height:1.45; }
-.toolbox-section p { margin:0 0 8px; color:#555; }
-.toolbox-clock { display:block; font-size:2rem; font-weight:900; letter-spacing:.04em; font-variant-numeric:tabular-nums; }
-.toolbox-timer { display:block; margin:7px 0; font-size:2.5rem; font-weight:900; font-variant-numeric:tabular-nums; }
+
+/* Gemeinsame Präsentationswerkzeuge: einzeln über die Navigationsleiste erreichbar. */
+.phase-label, .phase-number, .slide-head { display:none !important; }
+.tool-launch { display:inline-flex; align-items:center; justify-content:center; gap:7px; border:1px solid var(--yellow); padding:9px 11px; background:#242424; color:var(--yellow); font:inherit; font-size:.78rem; font-weight:900; white-space:nowrap; cursor:pointer; }
+.tool-launch:hover, .tool-launch[aria-expanded="true"] { background:var(--yellow); color:var(--black); }
+.presentation-tool-panel { position:fixed; z-index:120; right:18px; bottom:84px; width:min(420px,calc(100vw - 28px)); max-height:min(76vh,760px); overflow:auto; padding:0 18px 18px; border:2px solid var(--yellow); background:#fff; color:#111; box-shadow:0 16px 50px rgba(0,0,0,.4); }
+.presentation-tool-panel[hidden], .tool-panel-content[hidden] { display:none !important; }
+.tool-panel-head { position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; align-items:center; margin:0 -18px 12px; padding:12px 18px; background:#111; color:var(--yellow); font-size:1rem; }
+.tool-panel-head button { width:34px; height:34px; border:0; background:var(--yellow); color:#111; font-size:1.35rem; font-weight:900; cursor:pointer; }
+.tool-panel-content { padding:8px 0; }
+.tool-panel-content p, .tool-panel-content small, .tool-panel-content label { font-size:.9rem; line-height:1.5; }
+.tool-panel-content p { margin:6px 0; color:#555; }
+.tool-panel-content button { border:1px solid #111; padding:9px 12px; background:#111; color:#fff; font:inherit; font-size:.85rem; font-weight:800; cursor:pointer; }
+.tool-panel-content button:hover { background:var(--yellow); color:#111; }
+.toolbox-clock { display:block; font-size:clamp(2.2rem,4vw,3rem); font-weight:900; letter-spacing:.04em; font-variant-numeric:tabular-nums; }
+.toolbox-timer { display:block; margin:12px 0; font-size:clamp(3rem,5vw,4rem); font-weight:900; font-variant-numeric:tabular-nums; }
 .toolbox-timer.is-finished { color:#b00020; }
-.toolbox-row { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:7px; }
+.toolbox-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px; }
 .toolbox-row label { font-weight:800; }
-.toolbox-row input { width:76px; padding:7px; border:1px solid #999; font:inherit; }
-.toolbox-section button { border:1px solid #111; padding:7px 10px; background:#111; color:#fff; font:inherit; font-size:.75rem; font-weight:800; cursor:pointer; }
-.toolbox-section button:hover { background:var(--yellow); color:#111; }
-.toolbox-section textarea { display:block; box-sizing:border-box; width:100%; margin:7px 0 9px; padding:9px; border:1px solid #888; font:inherit; font-size:.85rem; resize:vertical; }
-.wheel-wrap { position:relative; width:220px; max-width:100%; margin:12px auto; }
+.toolbox-row input { width:84px; padding:8px; border:1px solid #888; font:inherit; font-size:1rem; }
+.tool-panel-content textarea { display:block; box-sizing:border-box; width:100%; margin:8px 0 10px; padding:10px; border:1px solid #888; font:inherit; font-size:1rem; resize:vertical; }
+.wheel-wrap { position:relative; width:260px; max-width:100%; margin:12px auto; }
 .wheel-wrap canvas { display:block; width:100%; height:auto; border:2px solid #111; border-radius:50%; }
-.wheel-pointer { position:absolute; top:-7px; left:50%; transform:translateX(-50%); color:#b00020; font-size:1.4rem; line-height:1; }
-.wheel-result { display:block; min-height:1.7em; margin:9px 0 2px; color:#111; font-size:1rem; font-weight:900; text-align:center; }
-@media(max-width:760px) { .presentation-toolbox { right:10px; bottom:78px; max-height:72vh; } }
+.wheel-pointer { position:absolute; top:-8px; left:50%; transform:translateX(-50%); color:#b00020; font-size:1.5rem; line-height:1; }
+.wheel-result { display:block; min-height:1.7em; margin:10px 0 2px; color:#111; font-size:1.15rem; font-weight:900; text-align:center; }
+@media(max-width:900px) {
+  .deck-controls { flex-wrap:wrap; width:min(900px,calc(100vw - 20px)); justify-content:center; gap:6px; }
+  .deck-controls button, .tool-launch { padding:8px 9px; font-size:.72rem; }
+}
+@media(max-width:760px) {
+  .presentation-tool-panel { right:10px; bottom:122px; max-height:64vh; }
+  .presentation-active .slide { padding-bottom:150px; }
+}
