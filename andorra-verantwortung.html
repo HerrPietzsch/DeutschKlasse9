@@ -4,58 +4,58 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffce00">
-  <meta name="description" content="Unterrichtsmaterial zu Verantwortung, Mitläufertum und Schuld in Max Frischs Andorra.">
+  <meta name="description" content="Unterrichtsstunde zu Verantwortung, Mitläufertum und Schuld in Max Frischs Andorra.">
   <title>Wer trägt Verantwortung für Andris Schicksal? · Deutsch Klasse 9</title>
-  <link rel="stylesheet" href="site.css?v=20261202b">
-  <script src="site.js?v=20261202b" defer></script>
+  <link rel="stylesheet" href="site.css?v=20261202c">
+  <script src="site.js?v=20261202c" defer></script>
   <style>
-    .lesson-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 18px; }
-    .lesson-tag { display:inline-block; padding:8px 12px; margin:0 8px 0 0; border-radius:999px; background:#ffce00; color:#111; font-weight:800; }
-    .lesson-tag-dark { background:#111; color:#fff; }
-    .lesson-hero { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(210px,.7fr); gap:28px; align-items:center; padding:clamp(24px,5vw,56px); background:#111; color:#fff; border-bottom:6px solid #ffce00; }
-    .lesson-hero .eyebrow { color:#ffce00; }
-    .lesson-hero h1 { max-width:860px; margin:8px 0 18px; font-size:clamp(2.2rem,5vw,5.5rem); line-height:1.02; letter-spacing:-.05em; }
-    .lesson-hero p { font-size:clamp(1.05rem,1.5vw,1.35rem); line-height:1.5; }
-    .question-panel { margin:22px 0; padding:clamp(22px,4vw,36px); background:#ffce00; color:#111; }
-    .question-panel span { display:block; margin-bottom:10px; font-size:.8rem; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
-    .question-panel h2 { margin:0; max-width:1000px; font-size:clamp(1.5rem,3vw,2.7rem); line-height:1.2; }
-    .lesson-block { margin:22px 0; padding:clamp(20px,3vw,30px); background:#fff; border:1px solid #d8d8d2; border-radius:18px; box-shadow:0 10px 24px rgba(0,0,0,.05); }
-    .lesson-block h2 { margin:0 0 12px; font-size:clamp(1.35rem,2.2vw,2rem); line-height:1.2; }
-    .lesson-block p, .lesson-block li { font-size:1.05rem; line-height:1.55; }
-    .blooket-card { display:grid; grid-template-columns:minmax(160px,.55fr) minmax(0,1fr); align-items:center; gap:24px; padding:22px; background:#e9fbfc; border:2px solid #2bb9c2; border-radius:16px; }
-    .blooket-card img { display:block; width:100%; max-width:300px; height:auto; margin:auto; }
-    .blooket-card h2 { margin-top:0; }
-    .blooket-button { display:inline-block; margin-top:8px; padding:14px 20px; border-radius:999px; background:#087e86; color:#fff; font-size:1rem; font-weight:900; text-decoration:none; }
-    .blooket-button:hover, .blooket-button:focus-visible { background:#075c63; outline:3px solid #111; outline-offset:3px; }
-    .task-number { display:inline-grid; place-items:center; width:36px; height:36px; margin-right:8px; border-radius:50%; background:#111; color:#ffce00; font-weight:900; }
-    .task-meta { color:#555; font-size:.95rem!important; font-weight:800; }
-    .route-prompt { padding:18px 20px; border-left:5px solid #ffce00; background:#f4f4f1; font-weight:750; }
-    .criteria-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:16px 0 0; }
-    .criteria-grid div { min-height:92px; padding:14px; background:#191919; color:#fff; border-radius:12px; }
-    .criteria-grid b { display:block; margin-bottom:5px; color:#ffce00; font-size:1rem; }
-    .criteria-grid span { display:block; font-size:.95rem; line-height:1.4; }
-    .table-wrap { overflow-x:auto; margin-top:16px; }
-    .comparison { width:100%; min-width:750px; border-collapse:collapse; }
-    .comparison th, .comparison td { padding:12px 13px; border-bottom:1px solid #d6d6d0; text-align:left; vertical-align:top; font-size:1rem; line-height:1.45; }
-    .comparison th { background:#111; color:#fff; }
-    .comparison td:first-child { font-weight:900; }
-    .comparison tbody tr:nth-child(even) { background:#f4f4f1; }
-    .judgement-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:14px 0; }
-    .judgement-grid div { padding:16px; border-radius:12px; background:#f3f3ef; }
-    .judgement-grid b { display:block; margin-bottom:6px; }
-    .success-box { padding:16px 18px; background:#f4f4f1; border-radius:12px; }
-    .success-box ul { margin-bottom:0; padding-left:22px; }
-    .exit-ticket { background:#111; color:#fff; border-color:#111; }
-    .exit-ticket h2 { color:#ffce00; }
-    .page-footer-links { display:flex; flex-wrap:wrap; gap:18px; }
-    @media (max-width:760px) {
-      .lesson-hero { grid-template-columns:1fr; }
-      .blooket-card { grid-template-columns:1fr; text-align:center; }
-      .blooket-card img { max-width:230px; }
-      .criteria-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .judgement-grid { grid-template-columns:1fr; }
-      .lesson-toolbar { align-items:flex-start; flex-direction:column; }
+    .lesson-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 18px}
+    .lesson-tags{display:flex;flex-wrap:wrap;gap:8px}
+    .lesson-tag{display:inline-block;padding:7px 12px;background:#ffce00;color:#111;font-size:.78rem;font-weight:900;text-transform:uppercase}
+    .lesson-tag-dark{background:#111;color:#ffce00}
+    .present-button{border:2px solid #111;padding:10px 15px;background:#111;color:#ffce00;font:inherit;font-size:.86rem;font-weight:900;cursor:pointer}
+    .present-button:hover{background:#ffce00;color:#111}
+    .lesson-deck{display:grid;gap:18px}
+    .lesson-deck .slide{min-height:410px;border-radius:0}
+    .lesson-deck .slide-cover{min-height:480px}
+    .lesson-deck .slide h1,.lesson-deck .slide h2{max-width:1000px}
+    .lesson-deck .slide-content{max-width:1200px}
+    .slide-aside .aside-word{font-size:clamp(1.3rem,2.7vw,2.8rem)}
+    .blooket-logo{display:block;width:min(100%,360px);height:auto;margin:8px auto 22px}
+    .task-box p:last-child{margin-bottom:0}
+    .route-question{margin:18px 0;padding:20px 22px;border-left:7px solid #ffce00;background:#f4f4f1;font-size:clamp(1.1rem,1.8vw,1.6rem);font-weight:750;line-height:1.45}
+    .open-prompts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .open-prompts span{padding:9px 12px;background:#111;color:#ffce00;font-size:.82rem;font-weight:900}
+    .criteria-hint{margin-top:20px;padding:12px 15px;background:#fff;border:1px solid #bbb}
+    .criteria-hint summary{font-weight:800;cursor:pointer}
+    .criteria-hint p{margin:10px 0 0;font-size:.92rem}
+    .figure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+    .figure-card{padding:17px;background:#111;color:#fff;border-top:7px solid #ffce00}
+    .figure-card h3{margin:0 0 8px;color:#ffce00;font-size:1.15rem}
+    .figure-card p{margin:0;font-size:.9rem;line-height:1.45}
+    .judgement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+    .judgement-grid div{padding:17px;background:#f3f3ef;border-top:5px solid #ffce00}
+    .judgement-grid b{display:block;margin-bottom:7px}
+    .slide .task-meta{display:inline-block;padding:4px 9px;background:#ffefad;color:#111;font-size:.8rem;font-weight:900}
+    .lesson-deck .slide-black .task-meta{background:#ffce00}
+    .lesson-deck .slide-black .task-box{background:#202020;border-left-color:#ffce00}
+    .lesson-deck .slide-black .task-box p{color:#fff}
+    .lesson-deck .slide-black .task-box .task-label{color:#ffce00}
+    .lesson-deck .slide-black .route-question{background:#222;color:#fff}
+    .lesson-deck .slide-black .figure-card{background:#fff;color:#111;border-top-color:#ffce00}
+    .lesson-deck .slide-black .figure-card h3{color:#111}
+    .lesson-deck .slide-black .judgement-grid div{background:#fff;color:#111}
+    .lesson-deck .slide-black .open-prompts span{background:#ffce00;color:#111}
+    @media(max-width:760px){
+      .lesson-toolbar{align-items:flex-start;flex-direction:column}
+      .lesson-deck .slide,.lesson-deck .slide-cover{grid-template-columns:1fr;min-height:440px;padding:24px 20px 70px}
+      .lesson-deck .slide-aside{grid-column:1;grid-row:auto;min-height:90px;margin:0;padding:16px}
+      .figure-grid,.judgement-grid{grid-template-columns:1fr}
+      .lesson-deck .slide h1,.lesson-deck .slide h2{font-size:clamp(1.8rem,8vw,2.8rem)}
+      .blooket-logo{max-width:250px}
+      .presentation-active .lesson-deck .slide{min-height:100vh;padding:28px 20px 100px}
     }
+    @media print{.lesson-toolbar,.deck-controls,.keyboard-hint{display:none!important}.lesson-deck .slide{break-inside:avoid}}
   </style>
 </head>
 <body>
@@ -73,81 +73,169 @@
 
   <main class="page page-narrow lesson-page">
     <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="lerngebiet.html">Andorra</a><span>›</span><a href="einzelstunden.html">Einzelstunden</a><span>›</span><span>Verantwortung für Andris Schicksal</span></nav>
-    <div class="lesson-toolbar"><div><span class="lesson-tag">Max Frisch · Andorra</span><span class="lesson-tag lesson-tag-dark">45 Minuten</span></div></div>
+    <div class="lesson-toolbar">
+      <div class="lesson-tags"><span class="lesson-tag">Max Frisch · Andorra</span><span class="lesson-tag lesson-tag-dark">45 Minuten</span></div>
+      <button class="present-button" type="button" data-start>▶ Präsentation starten</button>
+    </div>
 
-    <header class="lesson-hero">
-      <div>
-        <p class="eyebrow">Figuren vergleichen · Urteil begründen</p>
-        <h1>Wer trägt Verantwortung für Andris Schicksal?</h1>
-        <p>Untersuche, was die Figuren wussten, welche Möglichkeiten sie hatten und welche Folgen ihr Handeln oder Schweigen hatte.</p>
-      </div>
-      <div class="question-panel" style="margin:0">
-        <span>Stundenfrage</span>
-        <h2>Wer trägt die größte Verantwortung: der Lehrer, die Andorraner oder die Soldaten?</h2>
-      </div>
-    </header>
-
-    <section class="lesson-block" aria-labelledby="blooket-title">
-      <div class="blooket-card">
-        <img src="assets/blooket-logo.webp" alt="Blooket-Logo">
-        <div>
-          <h2 id="blooket-title"><span class="task-number">1</span>Dein Wissen zu Andorra</h2>
-          <p>Spiele das Blooket und beantworte die Fragen zu den Leseaufträgen.</p>
-          <p class="task-meta">(EA. 7 Min.)</p>
-          <a class="blooket-button" href="https://play.blooket.com/host?id=6b0ff94d8a5216aa5f8a0bbf" target="_blank" rel="noopener noreferrer">Blooket starten</a>
+    <div class="lesson-deck">
+      <section class="slide slide-cover" data-slide aria-labelledby="slide-title">
+        <div class="slide-content">
+          <p class="slide-kicker">Max Frisch · Andorra · Figuren vergleichen · Urteil begründen</p>
+          <h1 id="slide-title">Wer trägt Verantwortung für Andris Schicksal?</h1>
+          <p class="slide-lead">Untersuche, was die Figuren wussten, welche Möglichkeiten sie hatten und welche Folgen ihr Handeln oder Schweigen hatte.</p>
+          <div class="task-box"><span class="task-label">Stundenfrage</span><p>Wer trägt die größte Verantwortung: der Lehrer, die Andorraner oder die Soldaten?</p></div>
         </div>
-      </div>
-    </section>
+        <aside class="slide-aside"><span class="aside-word">ANDORRA</span><span class="aside-note">Verantwortung beurteilen<br>mit Textbelegen</span></aside>
+        <p class="slide-footer">Deutsch Klasse 9 · Stundenfrage</p>
+      </section>
 
-    <section class="lesson-block" aria-labelledby="route-title">
-      <h2 id="route-title"><span class="task-number">2</span>Wie kommen wir zu einem begründeten Urteil?</h2>
-      <p class="route-prompt">Schau dir die Stundenfrage an. Welche Schritte müssen wir absolvieren, damit wir sie am Ende richtig beantworten können? Schlage einen Arbeitsweg mit mindestens drei Schritten vor. (UG. 4 Min.)</p>
-      <p>Haltet die gemeinsam entwickelte Schrittfolge fest. Nutzt sie am Ende, um eure Antwort zu prüfen.</p>
-    </section>
+      <section class="slide slide-white" data-slide aria-labelledby="slide-blooket">
+        <header class="slide-head"><span class="phase-number">1</span><span class="phase-label">Einstieg · Vorwissen aktivieren</span></header>
+        <div class="slide-content">
+          <p class="slide-kicker">Dein Wissen zu Andorra</p>
+          <h2 id="slide-blooket">Leseaufträge im Schnellcheck</h2>
+          <p class="slide-lead">Spiele das Blooket und beantworte Fragen zu den Leseaufträgen.</p>
+          <div class="task-box"><span class="task-label">Aufgabe</span><p>Öffne das Blooket und beantworte die Fragen. (EA. 7 Min.)</p><a class="blooket-button" href="https://play.blooket.com/host?id=6b0ff94d8a5216aa5f8a0bbf" target="_blank" rel="noopener noreferrer">Blooket starten ↗</a></div>
+        </div>
+        <aside class="slide-aside slide-aside-note"><img class="blooket-logo" src="assets/blooket-logo.webp" alt="Blooket"></aside>
+        <p class="slide-footer">Einstieg · maximal 7 Minuten</p>
+      </section>
 
-    <section class="lesson-block" aria-labelledby="criteria-title">
-      <h2 id="criteria-title"><span class="task-number">3</span>Woran lässt sich Verantwortung beurteilen?</h2>
-      <p>Lies die Kriterien. Markiere, was du für ein begründetes Urteil über die Figuren berücksichtigen musst. (EA. 8 Min.)</p>
-      <div class="criteria-grid">
-        <div><b>Wissen</b><span>Was wusste die Figur über Andri und die Situation?</span></div>
-        <div><b>Spielraum</b><span>Welche anderen Handlungsmöglichkeiten hatte sie?</span></div>
-        <div><b>Verhalten</b><span>Was tat sie oder wogegen widersprach sie nicht?</span></div>
-        <div><b>Folgen</b><span>Welche Wirkung hatte ihr Verhalten auf Andri?</span></div>
-      </div>
-    </section>
+      <section class="slide slide-yellow" data-slide aria-labelledby="slide-route">
+        <header class="slide-head"><span class="phase-number">2</span><span class="phase-label">Zielorientierung · Arbeitsweg entwickeln</span></header>
+        <div class="slide-content">
+          <p class="slide-kicker">Wie kommen wir zu einem begründeten Urteil?</p>
+          <h2 id="slide-route">Unser Weg zur Antwort</h2>
+          <div class="route-question">Schau dir die Stundenfrage an. Welche Schritte müssen wir absolvieren, damit wir sie am Ende richtig beantworten können?</div>
+          <div class="task-box"><span class="task-label">Aufgabe</span><p>Schlage einen Arbeitsweg mit mindestens drei Schritten vor. Entwickelt daraus gemeinsam eine Schrittfolge und haltet sie fest. Nutzt sie am Ende, um eure Antwort zu prüfen. (UG. 4 Min.)</p></div>
+        </div>
+        <aside class="slide-aside"><span class="aside-word">FRAGE<br>→ WEG<br>→ URTEIL</span><span class="aside-note">Welche Zwischenschritte brauchen wir?</span></aside>
+        <p class="slide-footer">Zielorientierung · UG</p>
+      </section>
 
-    <section class="lesson-block" aria-labelledby="compare-title">
-      <h2 id="compare-title"><span class="task-number">4</span>Vergleiche die Verantwortung der Figuren</h2>
-      <p>Untersucht zu zweit den Lehrer, die Andorraner und die Soldaten. Nutzt passende Stellen aus dem fünften, achten und elften Bild. Füllt die Tabelle auf deinem iPad oder im Hefter aus und notiert zu jeder Figurengruppe einen Textbeleg. (PA. 12 Min.)</p>
-      <div class="table-wrap">
-        <table class="comparison">
-          <thead><tr><th>Figur oder Gruppe</th><th>Was wusste sie?</th><th>Welche Möglichkeiten hatte sie?</th><th>Was tat sie oder unterließ sie?</th><th>Textbeleg</th></tr></thead>
-          <tbody>
-            <tr><td>Lehrer<br><small>5. Bild</small></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>Andorraner<br><small>8. Bild und Zeugenschranken</small></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td>Soldaten<br><small>11. Bild</small></td><td></td><td></td><td></td><td></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <section class="slide slide-black" data-slide aria-labelledby="slide-criteria">
+        <header class="slide-head"><span class="phase-number">3</span><span class="phase-label">Vermittlung · Verantwortungskriterien erschließen</span></header>
+        <div class="slide-content">
+          <p class="slide-kicker">Offenes Unterrichtsgespräch</p>
+          <h2 id="slide-criteria">Woran lässt sich Verantwortung beurteilen?</h2>
+          <div class="route-question">Welche Fragen sollten wir an jede Figur stellen, bevor wir die Verantwortung gewichten?</div>
+          <div class="task-box"><span class="task-label">Aufgabe</span><p>Schlage Fragen und Kriterien vor. Vergleicht eure Vorschläge und einigt euch auf drei Kriterien, die wir bei allen Figuren anwenden können. (UG. 5 Min.)</p></div>
+          <div class="open-prompts"><span>Wissen?</span><span>Handlungsspielraum?</span><span>Handeln oder Schweigen?</span><span>Folgen?</span></div>
+          <details class="criteria-hint"><summary>Nur bei Bedarf: mögliche Denkimpulse</summary><p>Was wusste die Figur? Welche Alternativen hatte sie? Was tat oder unterließ sie? Welche Folgen hatte das für Andri?</p></details>
+        </div>
+        <aside class="slide-aside"><span class="aside-word">KRITERIEN<br>GEMEINSAM<br>ENTWICKELN</span><span class="aside-note">Erst Vorschläge sammeln, dann ordnen und festhalten.</span></aside>
+        <p class="slide-footer">UG · Ergebnisse als gemeinsame Prüfkriterien sichern</p>
+      </section>
 
-    <section class="lesson-block" aria-labelledby="judgement-title">
-      <h2 id="judgement-title"><span class="task-number">5</span>Formuliere und verteidige dein Urteil</h2>
-      <p>Entscheide, welche Figur oder Gruppe die größte Verantwortung trägt. Formuliere eine These, stütze sie mit einem Textbeleg und greife ein Gegenargument auf. Tauscht eure Urteile aus und prüft, ob die Belege eure Gewichtung tragen. (PA/UG. 10 Min.)</p>
-      <div class="judgement-grid">
-        <div><b>These</b>Wer trägt deiner Meinung nach den größten Anteil?</div>
-        <div><b>Beleg und Begründung</b>Welche Textstelle stützt dein Urteil, und warum?</div>
-        <div><b>Gegenargument</b>Welches andere Urteil ist plausibel? Wie wägt ihr es ab?</div>
-      </div>
-      <div class="success-box"><b>Ein überzeugendes Urteil</b><ul><li>unterscheidet Wissen, Handlungsspielraum und Folgen,</li><li>belegt Aussagen mit dem Drama,</li><li>berücksichtigt ein Gegenargument und wägt es ab.</li></ul></div>
-    </section>
+      <section class="slide slide-white" data-slide aria-labelledby="slide-compare">
+        <header class="slide-head"><span class="phase-number">4</span><span class="phase-label">Verarbeitung I · Belege untersuchen und vergleichen</span></header>
+        <div class="slide-content">
+          <p class="slide-kicker">Vergleiche die Verantwortung der Figuren</p>
+          <h2 id="slide-compare">Was wussten sie – was hätten sie tun können?</h2>
+          <div class="task-box"><span class="task-label">Aufgabe</span><p>Untersucht zu zweit den Lehrer, die Andorraner und die Soldaten. Nutzt passende Stellen aus dem fünften, achten und elften Bild. Füllt die Vergleichstabelle auf deinem iPad oder im Hefter aus und notiert für jede Gruppe mindestens einen Textbeleg. (PA. 12 Min.)</p></div>
+          <div class="figure-grid">
+            <div class="figure-card"><h3>Lehrer · 5. Bild</h3><p>Wissen · Handlungsspielraum · Handeln/Unterlassen · Beleg</p></div>
+            <div class="figure-card"><h3>Andorraner · 8. Bild</h3><p>Bezieht auch die Zeugenschranken ein. Wissen · Spielraum · Verhalten · Beleg</p></div>
+            <div class="figure-card"><h3>Soldaten · 11. Bild</h3><p>Prüft direkte Beteiligung, Befehle und Folgen für Andri.</p></div>
+          </div>
+        </div>
+        <aside class="slide-aside"><span class="aside-word">TEXTBELEG<br>+ KRITERIUM</span><span class="aside-note">Markiere eine Stelle im Text, die deine Deutung wirklich trägt.</span></aside>
+        <p class="slide-footer">Vergleich · fünftes, achtes und elftes Bild</p>
+      </section>
 
-    <section class="lesson-block exit-ticket" aria-labelledby="exit-title">
-      <h2 id="exit-title"><span class="task-number">6</span>Beantworte die Stundenfrage</h2>
-      <p>Schreibe eine kurze Antwort. Nenne dein Urteil, ein Kriterium, einen Textbeleg und ein Gegenargument. (EA. 5 Min.)</p>
-    </section>
+      <section class="slide slide-yellow" data-slide aria-labelledby="slide-judgement">
+        <header class="slide-head"><span class="phase-number">5</span><span class="phase-label">Verarbeitung II · Abwägen und urteilen</span></header>
+        <div class="slide-content">
+          <p class="slide-kicker">Formuliere und verteidige dein Urteil</p>
+          <h2 id="slide-judgement">Wer trägt den größten Anteil?</h2>
+          <div class="task-box"><span class="task-label">Aufgabe</span><p>Entscheide, welche Figur oder Gruppe die größte Verantwortung trägt. Formuliere eine These, stütze sie mit einem Textbeleg und greife ein Gegenargument auf. Tauscht eure Urteile aus und prüft, ob die Belege eure Gewichtung tragen. (PA/UG. 10 Min.)</p></div>
+          <div class="judgement-grid">
+            <div><b>These</b>Wer trägt deiner Meinung nach den größten Anteil?</div>
+            <div><b>Beleg + Begründung</b>Welche Textstelle stützt dein Urteil – und warum?</div>
+            <div><b>Gegenargument</b>Welches andere Urteil ist plausibel? Wie wägt ihr es ab?</div>
+          </div>
+        </div>
+        <aside class="slide-aside"><span class="aside-word">BEGRÜNDEN<br>UND<br>ABWÄGEN</span><span class="aside-note">Gewichte die Verantwortung anhand der vereinbarten Kriterien.</span></aside>
+        <p class="slide-footer">Urteil · Textbeleg · Gegenargument</p>
+      </section>
 
-    <footer class="page-footer-links"><a href="einzelstunden.html">Zur Stundenübersicht</a><a href="lerngebiet.html">Zum Lernbereich Andorra</a></footer>
+      <section class="slide slide-black" data-slide aria-labelledby="slide-exit">
+        <header class="slide-head"><span class="phase-number">6</span><span class="phase-label">Sicherung · Stundenfrage beantworten</span></header>
+        <div class="slide-content">
+          <p class="slide-kicker">Beantworte die Stundenfrage</p>
+          <h2 id="slide-exit">Welches Urteil trägt dein Beleg?</h2>
+          <div class="task-box"><span class="task-label">Aufgabe</span><p>Schreibe eine kurze Antwort. Nenne dein Urteil, ein Kriterium, einen Textbeleg und ein Gegenargument. (EA. 5 Min.)</p></div>
+          <div class="check-list"><p><b>✓</b> Ich gewichte die Verantwortung.</p><p><b>✓</b> Ich belege meine Deutung mit dem Drama.</p><p><b>✓</b> Ich berücksichtige ein Gegenargument.</p></div>
+        </div>
+        <aside class="slide-aside"><span class="aside-word">MEIN<br>URTEIL<br>IN 4 BAUSTEINEN</span><span class="aside-note">Urteil · Kriterium · Beleg · Gegenargument</span></aside>
+        <p class="slide-footer">Einzelarbeit · 5 Minuten</p>
+      </section>
+    </div>
+    <div class="deck-controls" data-controls hidden aria-label="Präsentationssteuerung">
+      <button type="button" data-prev aria-label="Vorherige Folie">← Zurück</button>
+      <span class="deck-count" data-count aria-live="polite">1 / 7</span>
+      <button type="button" data-next aria-label="Nächste Folie">Weiter →</button>
+      <button type="button" data-exit>Präsentation beenden</button>
+    </div>
+    <p class="keyboard-hint">Präsentationsmodus: mit ←/→ oder Leertaste wechseln, mit Esc beenden. Die Toolbox öffnet Timer, Uhr, Notizen und Glücksrad.</p>
+    <footer><a href="einzelstunden.html">Zur Stundenübersicht</a> · <a href="lerngebiet.html">Zum Lernbereich Andorra</a></footer>
   </main>
+
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll("[data-slide]"));
+      const controls = document.querySelector("[data-controls]");
+      const count = document.querySelector("[data-count]");
+      let current = 0;
+      let active = false;
+      const paint = () => {
+        slides.forEach((slide, index) => {
+          slide.classList.toggle("is-active", index === current);
+          slide.setAttribute("aria-hidden", String(active && index !== current));
+        });
+        if (count) count.textContent = (current + 1) + " / " + slides.length;
+      };
+      const start = () => {
+        active = true;
+        current = 0;
+        document.body.classList.add("presentation-active");
+        if (controls) controls.hidden = false;
+        paint();
+        if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+      };
+      const stop = () => {
+        active = false;
+        document.body.classList.remove("presentation-active");
+        if (controls) controls.hidden = true;
+        slides.forEach(slide => slide.setAttribute("aria-hidden", "false"));
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      };
+      const move = direction => {
+        if (!active) return;
+        current = Math.max(0, Math.min(slides.length - 1, current + direction));
+        paint();
+      };
+      document.querySelectorAll("[data-start]").forEach(button => button.addEventListener("click", start));
+      document.querySelector("[data-prev]").addEventListener("click", () => move(-1));
+      document.querySelector("[data-next]").addEventListener("click", () => move(1));
+      document.querySelector("[data-exit]").addEventListener("click", stop);
+      document.addEventListener("keydown", event => {
+        if (!active) return;
+        if (event.key === "ArrowRight" || event.key === " " || event.key === "PageDown") { event.preventDefault(); move(1); }
+        else if (event.key === "ArrowLeft" || event.key === "PageUp") { event.preventDefault(); move(-1); }
+        else if (event.key === "Escape" && !document.querySelector(".slide-notepad[open]")) { stop(); }
+      });
+      document.addEventListener("fullscreenchange", () => {
+        if (!document.fullscreenElement && active) {
+          active = false;
+          document.body.classList.remove("presentation-active");
+          if (controls) controls.hidden = true;
+          slides.forEach(slide => slide.setAttribute("aria-hidden", "false"));
+        }
+      });
+      paint();
+    })();
+  </script>
 </body>
 </html>
