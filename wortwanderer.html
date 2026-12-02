@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffce00">
+  <meta name="description" content="Ein kleines Lemmings-inspiriertes Deutschspiel für die Klassen 5 bis 12.">
+  <title>Wortwanderer · Deutsch 5–12</title>
+  <link rel="stylesheet" href="site.css?v=20261202g">
+  <script src="site.js?v=20261202g" defer></script>
+  <style>
+    .game-page{max-width:1600px}
+    .game-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 24px;padding:clamp(28px,5vw,58px);background:#ffce00;border-bottom:8px solid #111}
+    .game-hero h1{margin:0;font-size:clamp(2.6rem,6vw,5.8rem);line-height:.95;letter-spacing:-.07em}
+    .game-hero p{max-width:680px;margin:16px 0 0;font-size:clamp(1.05rem,1.7vw,1.4rem);line-height:1.45}
+    .game-mark{flex:none;padding:12px 16px;background:#111;color:#ffce00;font-size:.82rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+    .game-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin:0 0 22px}
+    .game-card{padding:20px 22px;background:#fff;border:1px solid #deded8;border-top:7px solid #ffce00;box-shadow:0 8px 22px rgba(0,0,0,.045)}
+    .game-card h2{margin:0 0 8px;font-size:1.25rem}
+    .game-card p{margin:0;color:#444;line-height:1.55}
+    .game-howto{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+    .game-howto div{padding:12px;background:#f4f4f1;font-size:.88rem;line-height:1.4}
+    .game-howto b{display:block;margin-bottom:4px;color:#111}
+    .game-controls{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
+    .game-controls label{display:grid;gap:5px;font-size:.76rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em}
+    .game-controls select,.game-controls button,.build-button,.answer-button,.game-action{min-height:44px;padding:10px 13px;border:2px solid #111;background:#fff;color:#111;font:inherit;font-weight:800}
+    .game-controls select{max-width:100%;font-size:.92rem}
+    .game-controls button,.game-action{background:#111;color:#ffce00;cursor:pointer}
+    .game-controls button:hover,.game-action:hover{background:#ffce00;color:#111}
+    .game-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,.75fr);gap:18px;align-items:start}
+    .stage-card,.quiz-card{background:#fff;border:1px solid #d6d6d0;box-shadow:0 8px 22px rgba(0,0,0,.06)}
+    .stage-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;background:#111;color:#fff}
+    .stage-head strong{color:#ffce00;font-size:1rem}
+    .stage-stats{display:flex;flex-wrap:wrap;gap:8px}
+    .stat-pill{padding:5px 9px;background:#272727;color:#fff;border:1px solid #555;font-size:.76rem;font-weight:800}
+    .stat-pill b{color:#ffce00}
+    .canvas-wrap{position:relative;padding:12px;background:#f8f6e8}
+    #gameCanvas{display:block;width:100%;height:auto;border:2px solid #111;background:#dff4f2;touch-action:manipulation;cursor:crosshair}
+    .canvas-hint{margin:0;padding:0 15px 14px;color:#4d4d4d;font-size:.82rem;line-height:1.4}
+    .build-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 14px 15px}
+    .build-button{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;cursor:pointer;font-size:.9rem}
+    .build-button span:last-child{padding:3px 7px;background:#ffce00;color:#111;font-size:.74rem;white-space:nowrap}
+    .build-button[disabled]{opacity:.42;cursor:not-allowed}
+    .build-button.is-selected{background:#ffce00;box-shadow:0 0 0 3px #111}
+    .quiz-card{padding:19px}
+    .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+    .grade-chip{padding:5px 9px;background:#111;color:#ffce00;font-size:.75rem;font-weight:900;text-transform:uppercase}
+    .q-progress{color:#555;font-size:.8rem;font-weight:800}
+    .quiz-card h2{margin:0 0 16px;font-size:clamp(1.2rem,1.8vw,1.55rem);line-height:1.35}
+    .answer-list{display:grid;gap:9px}
+    .answer-button{width:100%;text-align:left;line-height:1.35;cursor:pointer;font-size:.97rem}
+    .answer-button:hover:not(:disabled){background:#ffce00}
+    .answer-button:disabled{cursor:default}
+    .answer-button.is-correct{background:#d9f5df;border-color:#1d6c32}
+    .answer-button.is-wrong{background:#ffe0dc;border-color:#a42d1f}
+    .quiz-feedback{min-height:3em;margin:12px 0 0;padding:10px 12px;background:#f4f4f1;font-size:.88rem;line-height:1.45}
+    .quiz-feedback.good{background:#e3f7e7;border-left:5px solid #287b3b}
+    .quiz-feedback.try{background:#fff2cf;border-left:5px solid #d69c00}
+    .quiz-next{margin-top:9px;padding:8px 11px;border:0;background:#111;color:#ffce00;font:inherit;font-size:.84rem;font-weight:900;cursor:pointer}
+    .game-status{min-height:48px;margin-top:14px;padding:11px 13px;background:#fff2a8;border-left:6px solid #111;font-size:.9rem;font-weight:750;line-height:1.4}
+    .game-result{display:none;margin-top:14px;padding:16px;background:#111;color:#fff}
+    .game-result.is-visible{display:block}
+    .game-result strong{display:block;margin-bottom:4px;color:#ffce00;font-size:1.2rem}
+    .game-result p{margin:0;font-size:.9rem;line-height:1.5}
+    .game-footer{margin-top:24px;padding-top:16px;border-top:2px solid #111}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:980px){.game-layout{grid-template-columns:1fr}.quiz-card{order:-1}.game-intro{grid-template-columns:1fr}}
+    @media(max-width:620px){
+      .game-hero{align-items:flex-start;flex-direction:column}
+      .game-howto{grid-template-columns:1fr}
+      .stage-head{align-items:flex-start;flex-direction:column}
+      .build-tools{grid-template-columns:1fr}
+      .quiz-card,.game-card{padding:16px}
+      .game-page{width:calc(100% - 24px)}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <button class="menu-button" type="button" data-menu-toggle aria-controls="siteNav" aria-expanded="false">Menü</button>
+    <a class="topbar-title" href="index.html">Deutsch Klasse 9</a>
+    <span class="topbar-spacer"></span><span class="topbar-crumb">Lernspiel · Deutsch 5–12</span>
+  </div>
+  <nav class="sidebar" id="siteNav" aria-label="Hauptnavigation" hidden>
+    <p class="sidebar-title">Kursnavigation</p>
+    <a href="index.html">Kursübersicht</a>
+    <a href="lern.html">Lernbereiche</a>
+    <a href="lerngebiet.html">Andorra</a>
+    <a href="sequenzplan.html">Sequenzplan</a>
+    <a href="einzelstunden.html">Einzelstunden</a>
+    <a href="wortwanderer.html" aria-current="page">Wortwanderer · Lernspiel</a>
+    <a href="lexikon.html">Lexikon</a>
+  </nav>
+
+  <main class="page game-page">
+    <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="index.html">Kursübersicht</a><span>›</span><span>Wortwanderer</span></nav>
+    <header class="game-hero">
+      <div>
+        <p class="eyebrow">Deutschfragen · Bauaufträge · Rettungsmission</p>
+        <h1>Wortwanderer</h1>
+        <p>Eine Gruppe kleiner Wortwanderer ist auf dem Weg zum Bücherportal. Beantworte Deutschfragen, sammle Baupunkte und gib ihnen den richtigen Weg.</p>
+      </div>
+      <span class="game-mark">Deutsch · Klassen 5–12</span>
+    </header>
+
+    <section class="game-intro" aria-label="Spielanleitung">
+      <div class="game-card">
+        <h2>So funktioniert die Rettungsmission</h2>
+        <p>Jede richtige Antwort gibt dir einen Baupunkt. Eine Brücke und eine Leiter kosten jeweils zwei Punkte. Wähle einen Baubefehl und tippe anschließend im Level auf die passende Stelle.</p>
+        <div class="game-howto">
+          <div><b>1 · Wissen aktivieren</b>Wähle einen Fragenmix oder eine Klassenstufe.</div>
+          <div><b>2 · Baupunkte sammeln</b>Beantworte Fragen aus Deutsch, Klasse 5 bis 12.</div>
+          <div><b>3 · Weg sichern</b>Baue Brücke und Leiter. Starte die Gruppe auch vorher: Sie wartet an Hindernissen.</div>
+        </div>
+      </div>
+      <div class="game-card">
+        <div class="game-controls">
+          <label for="gradeFilter">Fragen aus
+            <select id="gradeFilter">
+              <option value="all">allen Klassen · 5–12</option>
+              <option value="5">Klasse 5</option><option value="6">Klasse 6</option>
+              <option value="7">Klasse 7</option><option value="8">Klasse 8</option>
+              <option value="9">Klasse 9</option><option value="10">Klasse 10</option>
+              <option value="11">Klasse 11</option><option value="12">Klasse 12</option>
+            </select>
+          </label>
+          <button type="button" id="startButton">▶ Wortwanderer losschicken</button>
+          <button type="button" id="resetButton">↻ Neu starten</button>
+        </div>
+        <p style="margin:14px 0 0;color:#555;font-size:.88rem;line-height:1.45">Tipp: Du kannst auch erst starten und die Gruppe an der Lücke oder Mauer warten lassen, während du Baupunkte sammelst.</p>
+      </div>
+    </section>
+
+    <section class="game-layout" aria-label="Spielbereich">
+      <div class="stage-card">
+        <div class="stage-head">
+          <strong>LEVEL 1 · DER WEG ZUM BÜCHERPORTAL</strong>
+          <div class="stage-stats">
+            <span class="stat-pill">Baupunkte <b id="pointsValue">0</b></span>
+            <span class="stat-pill">Gerettet <b id="savedValue">0/6</b></span>
+            <span class="stat-pill">Punkte <b id="scoreValue">0</b></span>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="960" height="420" tabindex="0" role="img" aria-label="Spiellevel mit Lücke, Mauer und Bücherportal. Wähle einen Baubefehl und tippe auf die passende Stelle."></canvas>
+        </div>
+        <p class="canvas-hint" id="canvasHint">Beantworte Fragen, um Baupunkte zu sammeln. Brücke: auf die Lücke tippen. Leiter: auf die Mauer tippen.</p>
+        <div class="build-tools" aria-label="Baubefehle">
+          <button class="build-button" id="bridgeButton" type="button" disabled><span>▰ Brücke bauen</span><span>2 Baupunkte</span></button>
+          <button class="build-button" id="ladderButton" type="button" disabled><span>↟ Leiter bauen</span><span>2 Baupunkte</span></button>
+        </div>
+      </div>
+
+      <aside class="quiz-card" aria-labelledby="questionTitle">
+        <div class="quiz-top"><span class="grade-chip" id="gradeChip">Klasse 5</span><span class="q-progress" id="questionProgress">Frage 1</span></div>
+        <h2 id="questionTitle"></h2>
+        <div class="answer-list" id="answerList"></div>
+        <div class="quiz-feedback" id="feedback" aria-live="polite">Wähle eine Antwort. Für jede richtige Antwort erhältst du einen Baupunkt.</div>
+        <button class="quiz-next" id="nextQuestion" type="button" hidden>Nächste Frage →</button>
+        <div class="game-status" id="gameStatus" aria-live="polite">Beantworte eine Frage, sammle Baupunkte und wähle dann deinen Baubefehl.</div>
+        <div class="game-result" id="gameResult" role="status"><strong id="resultTitle"></strong><p id="resultText"></p></div>
+      </aside>
+    </section>
+
+    <footer class="game-footer"><a href="index.html">Zur Kursübersicht</a> · Eigene Spielfiguren und Levelgrafik</footer>
+  </main>
+
+  <script>
+    (() => {
+      const questions = [
+        {grade:5,topic:"Wortarten",q:"Welches Wort ist ein Nomen?",a:["laufen","freundlich","Abenteuer"],correct:2,why:"„Abenteuer“ bezeichnet etwas und wird als Nomen großgeschrieben."},
+        {grade:5,topic:"Satzglieder",q:"Wer ist das Subjekt im Satz: „Der kleine Hund jagt den Ball“?",a:["der kleine Hund","jagt","den Ball"],correct:0,why:"Das Subjekt antwortet auf die Frage „Wer oder was jagt?“."},
+        {grade:5,topic:"Märchen",q:"Welcher Satz klingt typisch für ein Märchen?",a:["Am nächsten Dienstag beginnt der Unterricht.","Es war einmal ein König.","Laut Wetterbericht regnet es."],correct:1,why:"„Es war einmal“ ist eine typische Märcheneinleitung."},
+        {grade:5,topic:"Rechtschreibung",q:"Welches Wort ist richtig geschrieben?",a:["Fahrrad","Farrad","Fahrradt"],correct:0,why:"Das Wort wird mit h und doppeltem r geschrieben: Fahrrad."},
+        {grade:6,topic:"Wortarten",q:"Welches Wort ist ein Adjektiv?",a:["springen","leuchtend","Laterne"],correct:1,why:"„Leuchtend“ beschreibt eine Eigenschaft."},
+        {grade:6,topic:"Zeitformen",q:"In welcher Zeitform steht „Wir lasen ein spannendes Buch“?",a:["Präsens","Präteritum","Futur I"],correct:1,why:"„L asen“ ist die Präteritumform von „lesen“."},
+        {grade:6,topic:"Direkte Rede",q:"Welche Zeichensetzung ist richtig?",a:["Mila sagt: „Ich komme später.“","Mila sagt „Ich komme später“.","Mila sagt, „Ich komme später.“"],correct:0,why:"Vor der wörtlichen Rede steht hier ein Doppelpunkt; der Satzpunkt steht in den Anführungszeichen."},
+        {grade:6,topic:"Zusammenfassen",q:"Was gehört in eine sachliche Inhaltsangabe?",a:["Die wichtigsten Ereignisse in eigenen Worten","Jede Einzelheit und jede wörtliche Rede","Die persönliche Bewertung aller Figuren"],correct:0,why:"Eine Inhaltsangabe fasst die wesentlichen Ereignisse knapp und sachlich zusammen."},
+        {grade:7,topic:"Satzgefüge",q:"Wo muss ein Komma stehen?",a:["Ich hoffe dass du kommst.","Ich hoffe, dass du kommst.","Ich, hoffe dass du kommst."],correct:1,why:"Nebensätze werden mit Komma vom Hauptsatz abgetrennt."},
+        {grade:7,topic:"Wortarten",q:"Welches Wort ist ein Pronomen?",a:["sie","schön","gestern"],correct:0,why:"„Sie“ kann als Pronomen ein Nomen ersetzen."},
+        {grade:7,topic:"Ballade",q:"Was ist typisch für eine Ballade?",a:["Sie verbindet erzählende, lyrische und dramatische Elemente.","Sie besteht ausschließlich aus Regieanweisungen.","Sie enthält immer nur einen einzigen Reim."],correct:0,why:"Die Ballade verbindet Merkmale der Epik, Lyrik und Dramatik."},
+        {grade:7,topic:"Sprachbilder",q:"Welches Beispiel ist eine Personifikation?",a:["Der Wind flüstert durch die Bäume.","Der Wind ist stark.","Ein starker Wind weht."],correct:0,why:"Dem Wind wird menschliches Sprechen zugeschrieben."},
+        {grade:8,topic:"Satzglieder",q:"Welches Satzglied ist „wegen des Sturms“ in „Wegen des Sturms blieb die Fähre im Hafen“?",a:["Temporaladverbial","Kausaladverbial","Lokaladverbial"],correct:1,why:"Die Wortgruppe nennt den Grund: Warum blieb die Fähre im Hafen?"}, 
+        {grade:8,topic:"Erzählperspektive",q:"Woran erkennst du eine Ich-Erzählung?",a:["Die erzählende Figur spricht von sich mit „ich“.","Jede Figur wird von außen beschrieben.","Der Text enthält keine Gedanken."],correct:0,why:"In der Ich-Erzählung ist die Erzählinstanz selbst als „ich“ im Text präsent."},
+        {grade:8,topic:"Berichten",q:"Was ist für einen sachlichen Bericht besonders wichtig?",a:["Eine klare Reihenfolge und genaue Informationen","Viele persönliche Gefühle","Ein überraschendes Ende"],correct:0,why:"Ein Bericht informiert sachlich und geordnet über ein Ereignis."},
+        {grade:8,topic:"Rhetorik",q:"Was ist eine Metapher?",a:["Ein bildhafter Ausdruck ohne „wie“","Ein Vergleich mit „wie“","Eine Frage, die keine Antwort erwartet"],correct:0,why:"Die Metapher überträgt eine Bedeutung bildhaft, zum Beispiel „ein Meer aus Lichtern“."},
+        {grade:9,topic:"Drama",q:"Wie heißt die Regieanweisung in einem Drama?",a:["Eine Anweisung zum Spiel oder zur Bühne","Eine Zusammenfassung des letzten Kapitels","Ein Reim am Ende des Auftritts"],correct:0,why:"Regieanweisungen beschreiben beispielsweise Bewegungen, Gesten oder Bühnenbild."},
+        {grade:9,topic:"Figurencharakterisierung",q:"Was ist ein indirekter Hinweis auf eine Figur?",a:["Der Erzähler nennt ausdrücklich ihre Eigenschaften.","Du erschließt ihre Eigenschaft aus ihren Handlungen.","Eine Überschrift nennt ihren Namen."],correct:1,why:"Bei der indirekten Charakterisierung leitest du Eigenschaften aus Verhalten, Sprache oder Wirkung ab."},
+        {grade:9,topic:"Argumentation",q:"Welche Reihenfolge ist für ein begründetes Argument überzeugend?",a:["Behauptung – Begründung – Beispiel","Beispiel – Schluss – Behauptung","Gefühl – Behauptung – Wiederholung"],correct:0,why:"Ein Argument wird durch Begründung und Beispiel nachvollziehbar gestützt."},
+        {grade:9,topic:"Satzgefüge",q:"Welcher Satz enthält einen Relativsatz?",a:["Das Buch, das du mir empfohlen hast, ist spannend.","Ich lese heute, weil es regnet.","Morgen fahre ich nach Leipzig."],correct:0,why:"„das du mir empfohlen hast“ bezieht sich auf das Nomen „Buch“."},
+        {grade:10,topic:"Gedichtanalyse",q:"Was bezeichnet das lyrische Ich?",a:["Die sprechende Stimme im Gedicht","Immer die Autorin oder den Autor persönlich","Die Hauptfigur eines Dramas"],correct:0,why:"Das lyrische Ich ist die Stimme des Gedichts; es darf nicht automatisch mit der Autorperson gleichgesetzt werden."},
+        {grade:10,topic:"Dramenanalyse",q:"Was zeigt ein Konflikt im Drama?",a:["Unterschiedliche Interessen oder Ziele, die aufeinandertreffen","Die Zahl der Aufzüge","Nur den Ort der Handlung"],correct:0,why:"Dramatische Konflikte entstehen, wenn Interessen, Werte oder Ziele kollidieren."},
+        {grade:10,topic:"Stilmittel",q:"Welches Beispiel ist eine rhetorische Frage?",a:["Wer möchte nicht in Frieden leben?","Wann beginnt die Pause?","Wie spät ist es?"],correct:0,why:"Die rhetorische Frage erwartet keine echte Antwort; sie verstärkt eine Aussage."},
+        {grade:10,topic:"Erörterung",q:"Was leistet ein Gegenargument in einer Erörterung?",a:["Es zeigt eine andere Position, die geprüft und abgewogen wird.","Es ersetzt die eigene These.","Es wiederholt nur den Schluss."],correct:0,why:"Ein Gegenargument macht die Abwägung differenzierter."},
+        {grade:11,topic:"Sprachgebrauch",q:"Was bewirkt eine Antithese?",a:["Sie stellt gegensätzliche Gedanken gegenüber.","Sie reiht mehrere gleichartige Begriffe aneinander.","Sie lässt ein Satzglied aus."],correct:0,why:"Die Antithese schärft einen Gegensatz, etwa „arm und reich“."},
+        {grade:11,topic:"Erzähltheorie",q:"Was bedeutet „unzuverlässiges Erzählen“?",a:["Die Darstellung lässt Zweifel an der Deutung oder Glaubwürdigkeit der Erzählinstanz entstehen.","Der Text hat keine Erzählinstanz.","Die Handlung wird ausschließlich rückwärts erzählt."],correct:0,why:"Lesende müssen Aussagen der Erzählinstanz kritisch prüfen."},
+        {grade:11,topic:"Gedichtanalyse",q:"Was ist ein Enjambement?",a:["Ein Satz läuft über das Versende hinaus weiter.","Ein Gedicht hat keinen Titel.","Zwei Wörter reimen sich am Zeilenende."],correct:0,why:"Beim Enjambement wird der Satz über die Versgrenze hinweg fortgeführt."},
+        {grade:11,topic:"Interpretation",q:"Welche Aussage ist eine tragfähige Deutungshypothese?",a:["Sie formuliert eine überprüfbare Gesamtdeutung, die am Text belegt wird.","Sie nennt nur das Thema in einem Wort.","Sie fasst den Schluss des Textes nach."],correct:0,why:"Eine Deutungshypothese gibt eine begründbare Lesart vor, die du im Text überprüfst."},
+        {grade:12,topic:"Rhetorik",q:"Was ist eine Klimax?",a:["Eine stufenweise Steigerung","Eine Gegenüberstellung von Gegensätzen","Eine Wiederholung am Satzanfang"],correct:0,why:"Die Klimax steigert Ausdrücke oder Gedanken, zum Beispiel „gut, besser, am besten“."},
+        {grade:12,topic:"Textanalyse",q:"Was bedeutet es, eine Deutung am Text zu plausibilisieren?",a:["Sie mit passenden Textbelegen und nachvollziehbaren Schlussfolgerungen zu stützen.","Sie möglichst originell zu formulieren.","Sie durch eine Inhaltsangabe zu ersetzen."],correct:0,why:"Eine plausible Interpretation verbindet Textbelege mit nachvollziehbarer Analyse."},
+        {grade:12,topic:"Literaturgeschichte",q:"Was bezeichnet eine Literaturepoche?",a:["Einen Zeitraum mit typischen literarischen und kulturellen Merkmalen","Die Lebenszeit einer einzelnen Figur","Die Reihenfolge der Kapitel eines Romans"],correct:0,why:"Epochen fassen wiederkehrende Merkmale einer historischen Zeit zusammen."},
+        {grade:12,topic:"Argumentation",q:"Was ist bei einer materialgestützten Erörterung zentral?",a:["Materialien gezielt auszuwerten und in die eigene Argumentation einzubauen.","Alle Materialien nacheinander vollständig abzuschreiben.","Nur die eigene Meinung ohne Belege zu formulieren."],correct:0,why:"Die Materialien liefern Informationen und Perspektiven, die du für deine eigene Argumentation nutzt."}
+      ];
+
+      const canvas=document.getElementById("gameCanvas");
+      const ctx=canvas.getContext("2d");
+      const gradeFilter=document.getElementById("gradeFilter");
+      const questionTitle=document.getElementById("questionTitle");
+      const answerList=document.getElementById("answerList");
+      const gradeChip=document.getElementById("gradeChip");
+      const questionProgress=document.getElementById("questionProgress");
+      const feedback=document.getElementById("feedback");
+      const nextQuestion=document.getElementById("nextQuestion");
+      const pointsValue=document.getElementById("pointsValue");
+      const savedValue=document.getElementById("savedValue");
+      const scoreValue=document.getElementById("scoreValue");
+      const bridgeButton=document.getElementById("bridgeButton");
+      const ladderButton=document.getElementById("ladderButton");
+      const startButton=document.getElementById("startButton");
+      const resetButton=document.getElementById("resetButton");
+      const canvasHint=document.getElementById("canvasHint");
+      const gameStatus=document.getElementById("gameStatus");
+      const gameResult=document.getElementById("gameResult");
+      const resultTitle=document.getElementById("resultTitle");
+      const resultText=document.getElementById("resultText");
+
+      const W=960,H=420,FLOOR=310,GAP_A=320,GAP_B=480,WALL_A=660,WALL_B=715;
+      const TOTAL=6;
+      let points=0,score=0,saved=0,lost=0,correctCount=0,questionIndex=0;
+      let bridgeBuilt=false,ladderBuilt=false,selectedTool=null;
+      let running=false,finished=false,lastTime=0,spawnClock=0,spawned=0;
+      let walkers=[],deck=[],currentQuestion=null,feedbackTimer=null;
+
+      function shuffle(list){const out=list.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
+      function filteredQuestions(){const g=gradeFilter.value;return questions.filter(item=>g==="all"||String(item.grade)===g);}
+      function refillDeck(){deck=shuffle(filteredQuestions());questionIndex=0;}
+      function getQuestion(){
+        if(!deck.length)refillDeck();
+        if(questionIndex>=deck.length)refillDeck();
+        const q=deck[questionIndex++];
+        return q;
+      }
+      function showQuestion(){
+        currentQuestion=getQuestion();
+        gradeChip.textContent="Klasse "+currentQuestion.grade+" · "+currentQuestion.topic;
+        questionProgress.textContent="Frage "+questionIndex+" / "+deck.length;
+        questionTitle.textContent=currentQuestion.q;
+        answerList.innerHTML="";
+        currentQuestion.a.forEach((text,index)=>{
+          const button=document.createElement("button");
+          button.type="button";button.className="answer-button";button.textContent=String.fromCharCode(65+index)+") "+text;
+          button.addEventListener("click",()=>answer(index,button));
+          answerList.append(button);
+        });
+        feedback.className="quiz-feedback";
+        feedback.textContent="Wähle eine Antwort. Für jede richtige Antwort erhältst du einen Baupunkt.";
+        nextQuestion.hidden=true;
+      }
+      function answer(index,button){
+        if(!currentQuestion||button.disabled)return;
+        if(index===currentQuestion.correct){
+          answerList.querySelectorAll("button").forEach((item,i)=>{item.disabled=true;if(i===currentQuestion.correct)item.classList.add("is-correct");});
+          points++;score+=100;correctCount++;
+          feedback.className="quiz-feedback good";
+          feedback.textContent="Richtig! +1 Baupunkt. "+currentQuestion.why;
+          updateStats();
+          if(points>=2&&!bridgeBuilt)gameStatus.textContent="Du hast genug Baupunkte für eine Brücke oder Leiter. Wähle einen Baubefehl und tippe auf die gelbe Stelle.";
+          window.clearTimeout(feedbackTimer);
+          feedbackTimer=window.setTimeout(showQuestion,1500);
+        }else{
+          button.disabled=true;button.classList.add("is-wrong");
+          feedback.className="quiz-feedback try";
+          feedback.textContent="Noch nicht. Lies die Antwortmöglichkeiten genau und versuche es erneut.";
+        }
+      }
+      function updateStats(){
+        pointsValue.textContent=points;savedValue.textContent=saved+"/"+TOTAL;scoreValue.textContent=score;
+        bridgeButton.disabled=points<2||bridgeBuilt;
+        ladderButton.disabled=points<2||ladderBuilt;
+        bridgeButton.classList.toggle("is-selected",selectedTool==="bridge");
+        ladderButton.classList.toggle("is-selected",selectedTool==="ladder");
+      }
+      function selectTool(tool){
+        if(tool==="bridge"&&(points<2||bridgeBuilt))return;
+        if(tool==="ladder"&&(points<2||ladderBuilt))return;
+        selectedTool=selectedTool===tool?null:tool;
+        updateStats();
+        if(selectedTool==="bridge"){canvasHint.textContent="Brücke ausgewählt: Tippe im Level auf die Lücke zwischen den beiden Ufern.";gameStatus.textContent="Setze die Brücke in die gelb markierte Lücke.";}
+        else if(selectedTool==="ladder"){canvasHint.textContent="Leiter ausgewählt: Tippe im Level auf die Mauer.";gameStatus.textContent="Setze die Leiter an die Mauer.";}
+        else{canvasHint.textContent="Beantworte Fragen, um Baupunkte zu sammeln. Brücke: auf die Lücke tippen. Leiter: auf die Mauer tippen.";gameStatus.textContent="Baubefehl abgebrochen.";}
+      }
+      bridgeButton.addEventListener("click",()=>selectTool("bridge"));
+      ladderButton.addEventListener("click",()=>selectTool("ladder"));
+      canvas.addEventListener("click",event=>{
+        if(!selectedTool)return;
+        const rect=canvas.getBoundingClientRect();
+        const x=(event.clientX-rect.left)/rect.width*W;
+        const y=(event.clientY-rect.top)/rect.height*H;
+        if(selectedTool==="bridge"){
+          if(x<GAP_A-70||x>GAP_B+70||y<FLOOR-95){gameStatus.textContent="Tippe auf die Lücke, damit die Brücke dort ankommt.";return;}
+          if(points<2)return;
+          points-=2;bridgeBuilt=true;selectedTool=null;
+          gameStatus.textContent="Brücke gebaut! Die Wortwanderer können die Lücke überqueren.";
+          canvasHint.textContent="Brücke steht. Sammle zwei weitere Baupunkte und setze eine Leiter an die Mauer.";
+        }else if(selectedTool==="ladder"){
+          if(x<WALL_A-100||x>WALL_B+100||y<FLOOR-160){gameStatus.textContent="Tippe auf die Mauer, um die Leiter dort zu setzen.";return;}
+          if(points<2)return;
+          points-=2;ladderBuilt=true;selectedTool=null;
+          gameStatus.textContent="Leiter gebaut! Die Wortwanderer können über die Mauer klettern.";
+          canvasHint.textContent="Leiter steht. Starte die Gruppe und bringe alle sechs zum Bücherportal.";
+        }
+        updateStats();draw();
+      });
+      startButton.addEventListener("click",()=>{
+        if(finished)return;
+        running=true;startButton.disabled=true;startButton.textContent="● Gruppe unterwegs";
+        gameStatus.textContent="Die Wortwanderer sind unterwegs. Fehlt noch ein Weg, warten sie am Hindernis.";
+        lastTime=0;
+      });
+      resetButton.addEventListener("click",resetGame);
+      nextQuestion.addEventListener("click",showQuestion);
+      gradeFilter.addEventListener("change",()=>{refillDeck();showQuestion();});
+
+      function resetGame(){
+        points=0;score=0;saved=0;lost=0;correctCount=0;questionIndex=0;
+        bridgeBuilt=false;ladderBuilt=false;selectedTool=null;running=false;finished=false;lastTime=0;spawnClock=0;spawned=0;walkers=[];
+        startButton.disabled=false;startButton.textContent="▶ Wortwanderer losschicken";
+        gameResult.classList.remove("is-visible");
+        canvasHint.textContent="Beantworte Fragen, um Baupunkte zu sammeln. Brücke: auf die Lücke tippen. Leiter: auf die Mauer tippen.";
+        gameStatus.textContent="Beantworte eine Frage, sammle Baupunkte und wähle dann deinen Baubefehl.";
+        refillDeck();showQuestion();updateStats();draw();
+      }
+
+      function update(dt){
+        if(!running||finished)return;
+        spawnClock+=dt;
+        if(spawned<TOTAL&&spawnClock>=0.95){spawnClock=0;walkers.push({x:62-spawned*27,y:FLOOR,wait:"",fall:0,done:false,id:spawned});spawned++;}
+        walkers.forEach(w=>{
+          if(w.done)return;
+          if(w.fall>0){w.fall+=dt*125;if(w.fall>95){w.done=true;lost++;}return;}
+          if(w.x>=GAP_A-12&&w.x<GAP_B){
+            if(!bridgeBuilt){w.x=GAP_A-13;w.wait="Lücke";return;}
+            w.wait="";
+          }
+          if(w.x>=WALL_A-14&&w.x<WALL_B){
+            if(!ladderBuilt){w.x=WALL_A-15;w.wait="Mauer";return;}
+            w.wait="";
+          }
+          w.x+=dt*55;
+          if(w.x>=GAP_A-12&&w.x<GAP_B&&!bridgeBuilt){w.x=GAP_A-13;w.wait="Lücke";}
+          if(w.x>=WALL_A-14&&w.x<WALL_B&&!ladderBuilt){w.x=WALL_A-15;w.wait="Mauer";}
+          if(w.x>835){w.done=true;saved++;score+=250;updateStats();}
+        });
+        if(spawned>=TOTAL&&walkers.every(w=>w.done)){
+          finished=true;running=false;startButton.disabled=false;startButton.textContent="▶ Noch eine Runde";
+          const won=saved===TOTAL;
+          resultTitle.textContent=won?"Alle Wortwanderer sind gerettet!":"Runde beendet";
+          resultText.textContent=won?"Stark gebaut und klug kombiniert: "+correctCount+" richtige Antworten, "+score+" Punkte.":"Du hast "+saved+" von "+TOTAL+" Wortwanderern zum Bücherportal gebracht. Passe deine Baupläne an und starte eine neue Runde.";
+          gameResult.classList.add("is-visible");
+          gameStatus.textContent=won?"Mission geschafft.":"Schau, an welchem Hindernis noch ein Bauauftrag fehlt.";
+        }
+      }
+
+      function drawBackground(){
+        ctx.clearRect(0,0,W,H);
+        const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#d7f0f3");sky.addColorStop(1,"#fff8d9");ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+        ctx.fillStyle="#c7e4dc";ctx.beginPath();ctx.moveTo(0,258);ctx.lineTo(140,184);ctx.lineTo(270,258);ctx.lineTo(410,170);ctx.lineTo(560,258);ctx.lineTo(710,174);ctx.lineTo(870,258);ctx.lineTo(W,205);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+        ctx.fillStyle="#fff";for(let i=0;i<5;i++){const x=85+i*205;ctx.beginPath();ctx.ellipse(x,70+(i%2)*18,38,12,0,0,Math.PI*2);ctx.ellipse(x+25,66+(i%2)*18,28,15,0,0,Math.PI*2);ctx.fill();}
+        ctx.fillStyle="#27313a";ctx.font="900 12px Montserrat, sans-serif";ctx.textAlign="center";
+        ctx.fillText("START",72,284);ctx.fillText("LÜCKE",400,284);ctx.fillText("MAUER",687,161);ctx.fillText("ZIEL",875,284);
+      }
+      function drawGround(){
+        ctx.fillStyle="#2e3b32";
+        ctx.fillRect(0,FLOOR,W,H-FLOOR);
+        ctx.fillStyle="#829047";
+        ctx.fillRect(0,FLOOR-8,GAP_A,FLOOR?8:8);
+        ctx.fillRect(GAP_B,FLOOR-8,W-GAP_B,8);
+        ctx.fillStyle="#556847";
+        for(let x=0;x<W;x+=24){if((x<GAP_A||x>GAP_B)&&!(x>WALL_A-2&&x<WALL_B+2))ctx.fillRect(x,FLOOR+7,13,5);}
+      }
+      function drawBridge(){
+        if(!bridgeBuilt)return;
+        for(let x=GAP_A-5;x<GAP_B+7;x+=28){
+          ctx.fillStyle="#6a4124";ctx.fillRect(x,FLOOR-15,25,15);
+          ctx.fillStyle="#d39a45";ctx.fillRect(x+1,FLOOR-18,23,5);
+        }
+        ctx.fillStyle="#111";ctx.fillRect(GAP_A-12,FLOOR-24,5,21);ctx.fillRect(GAP_B+4,FLOOR-24,5,21);
+      }
+      function drawWall(){
+        ctx.fillStyle="#767e87";ctx.fillRect(WALL_A,FLOOR-95,WALL_B-WALL_A,95);
+        ctx.fillStyle="#cbd2d6";
+        for(let y=FLOOR-88;y<FLOOR;y+=24){ctx.fillRect(WALL_A+3,y,WALL_B-WALL_A-6,3);}
+        for(let x=WALL_A+8;x<WALL_B;x+=26){ctx.fillRect(x,FLOOR-95,3,95);}
+        if(ladderBuilt){
+          ctx.fillStyle="#8a5129";ctx.fillRect(WALL_A-12,FLOOR-105,7,110);ctx.fillRect(WALL_A+8,FLOOR-105,7,110);
+          ctx.fillStyle="#e1ae62";for(let y=FLOOR-100;y<FLOOR;y+=16)ctx.fillRect(WALL_A-12,y,27,4);
+          ctx.fillStyle="#ffce00";ctx.fillRect(WALL_A-18,FLOOR-112,42,5);
+        }
+      }
+      function drawPortal(){
+        ctx.fillStyle="#111";ctx.fillRect(835,FLOOR-95,86,95);
+        ctx.fillStyle="#ffce00";ctx.fillRect(843,FLOOR-86,70,83);
+        ctx.fillStyle="#111";ctx.fillRect(851,FLOOR-76,54,66);
+        ctx.fillStyle="#fff";ctx.fillRect(858,FLOOR-69,40,52);
+        ctx.fillStyle="#2bb9c2";ctx.fillRect(866,FLOOR-60,24,7);ctx.fillRect(866,FLOOR-45,24,7);ctx.fillRect(866,FLOOR-30,18,7);
+        ctx.fillStyle="#111";ctx.font="800 10px Montserrat, sans-serif";ctx.textAlign="center";ctx.fillText("BÜCHER",878,FLOOR+18);
+      }
+      function drawWalker(w){
+        if(w.done||w.fall>0)return;
+        let y=FLOOR;
+        if(ladderBuilt&&w.x>=WALL_A-14&&w.x<=WALL_B+5)y=FLOOR-100;
+        const bob=Math.sin(performance.now()/90+w.id)*2;
+        const x=w.x;
+        ctx.save();ctx.translate(x,y+bob);
+        // Original pixel-style Wortwanderer, drawn from simple shapes.
+        ctx.fillStyle="#173a55";ctx.fillRect(-10,-27,20,20);
+        ctx.fillStyle=["#e76f51","#5b8c5a","#8b6fb1","#2b9aaa","#d79a2b","#d9638c"][w.id%6];ctx.fillRect(-8,-25,16,15);
+        ctx.fillStyle="#ffce00";ctx.fillRect(-10,-31,20,6);ctx.fillRect(-6,-37,12,7);
+        ctx.fillStyle="#fff";ctx.fillRect(1,-21,4,4);
+        ctx.fillStyle="#111";ctx.fillRect(3,-21,2,2);
+        ctx.fillStyle="#111";ctx.fillRect(-8,-7,6,6);ctx.fillRect(3,-7,6,6);
+        ctx.fillStyle="#ffce00";ctx.fillRect(-9,-1,7,3);ctx.fillRect(3,-1,7,3);
+        ctx.restore();
+      }
+      function draw(){
+        drawBackground();drawGround();drawBridge();drawWall();drawPortal();
+        // Wanderschilder
+        ctx.fillStyle="#111";ctx.fillRect(28,FLOOR-82,52,36);ctx.fillStyle="#ffce00";ctx.font="800 10px Montserrat, sans-serif";ctx.textAlign="center";ctx.fillText("LOS!",54,FLOOR-60);
+        ctx.fillStyle="#ffce00";
+        if(!bridgeBuilt){ctx.beginPath();ctx.moveTo(GAP_A+50,FLOOR-62);ctx.lineTo(GAP_A+67,FLOOR-34);ctx.lineTo(GAP_A+33,FLOOR-34);ctx.closePath();ctx.fill();}
+        if(!ladderBuilt){ctx.beginPath();ctx.moveTo(WALL_A+15,FLOOR-148);ctx.lineTo(WALL_A+32,FLOOR-120);ctx.lineTo(WALL_A-2,FLOOR-120);ctx.closePath();ctx.fill();}
+        walkers.forEach(drawWalker);
+        ctx.fillStyle="#111";ctx.font="700 12px Montserrat, sans-serif";ctx.textAlign="left";
+        if(!running&&!finished){ctx.fillText("Baue den Weg, dann schicke die Gruppe los.",25,28);}
+        else if(walkers.some(w=>w.wait==="Lücke"))ctx.fillText("Die Gruppe wartet an der Lücke.",25,28);
+        else if(walkers.some(w=>w.wait==="Mauer"))ctx.fillText("Die Gruppe wartet an der Mauer.",25,28);
+        else if(running)ctx.fillText("Unterwegs zum Bücherportal …",25,28);
+      }
+
+      function frame(time){
+        if(!lastTime)lastTime=time;
+        const dt=Math.min(.05,(time-lastTime)/1000);lastTime=time;
+        update(dt);draw();
+        requestAnimationFrame(frame);
+      }
+      gradeFilter.value="all";refillDeck();showQuestion();updateStats();draw();requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
