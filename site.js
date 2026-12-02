@@ -191,7 +191,7 @@
         const gain = audio.createGain();
         oscillator.type = "sine";
         oscillator.frequency.value = frequency;
-        const start = audio.currentTime + index*(kind==="spin"?.12:.15);
+        const start = audio.currentTime + index * (kind === "spin" ? 0.12 : 0.15);
         gain.gain.setValueAtTime(.0001,start);
         gain.gain.exponentialRampToValueAtTime(.13,start+.025);
         gain.gain.exponentialRampToValueAtTime(.0001,start+.16);
