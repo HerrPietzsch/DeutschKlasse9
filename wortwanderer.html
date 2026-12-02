@@ -3,102 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d18">
-  <meta name="description" content="Wortwanderer: galaktisches Tower Defense mit Deutschfragen, Baupunkten und wachsenden Gegnerwellen.">
-  <title>Wortwanderer · Galaktische Verteidigung</title>
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="Starfighter: ein galaktischer Deutsch-Lernshooter mit Fragen, Gegnerwellen und Raumschiff-Upgrades.">
+  <title>Starfighter · Deutsch 5–12</title>
   <link rel="stylesheet" href="site.css?v=20261202g">
   <script src="site.js?v=20261202g" defer></script>
   <style>
-    :root{--ink:#111;--yellow:#ffce00;--cyan:#6de7ff;--red:#ff5b56;--panel:#fff;--line:#deded8}
+    :root{--ink:#111;--yellow:#ffce00;--cyan:#62e8ff;--red:#ff5269;--panel:#fff;--line:#deded8}
     .game-page{max-width:1600px}
-    .hero-game{position:relative;overflow:hidden;padding:clamp(28px,4vw,48px);background:#080d18;color:#fff;border-bottom:7px solid var(--yellow)}
-    .hero-game:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 82% 25%,rgba(80,63,156,.42),transparent 33%),radial-gradient(ellipse at 54% 115%,rgba(14,101,123,.32),transparent 40%);pointer-events:none}
-    .hero-copy-game{position:relative;z-index:1;max-width:920px}
+    .hero-game{position:relative;overflow:hidden;padding:clamp(22px,3vw,38px);background:#070b14;color:#fff;border-bottom:6px solid var(--yellow)}
+    .hero-game:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 82% 28%,rgba(107,48,147,.42),transparent 30%),radial-gradient(ellipse at 45% 120%,rgba(15,100,129,.3),transparent 46%);pointer-events:none}
+    .hero-copy-game{position:relative;z-index:1;max-width:850px}
     .hero-game .eyebrow{color:var(--cyan)}
-    .hero-game h1{margin:0;font-size:clamp(2.7rem,6vw,5.6rem);line-height:.95;letter-spacing:-.07em;text-shadow:0 3px 0 #364254}
-    .hero-game p:not(.eyebrow){max-width:770px;margin:17px 0 0;color:#d9e2ec;font-size:clamp(1.05rem,1.6vw,1.34rem);line-height:1.5}
-    .game-badge{position:absolute;z-index:1;right:34px;bottom:32px;padding:12px 15px;background:var(--yellow);color:#111;font-size:.78rem;font-weight:950;letter-spacing:.08em;text-transform:uppercase}
-    .game-intro{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:18px 0}
-    .game-intro p{max-width:760px;margin:0;color:#444;line-height:1.5}
-    .control-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-    .control-row button,.control-row select{min-height:43px;padding:9px 13px;border:2px solid #111;background:#fff;color:#111;font:inherit;font-weight:850}
+    .hero-game h1{margin:0;font-size:clamp(2.6rem,5.6vw,5rem);line-height:.93;letter-spacing:-.07em;text-shadow:0 4px #354051}
+    .hero-game p:not(.eyebrow){max-width:760px;margin:12px 0 0;color:#d9e2ec;font-size:clamp(1rem,1.35vw,1.22rem);line-height:1.45}
+    .game-badge{position:absolute;z-index:1;right:28px;bottom:26px;padding:10px 13px;background:var(--yellow);color:#111;font-size:.73rem;font-weight:950;letter-spacing:.08em;text-transform:uppercase}
+    .game-intro{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:12px 0}
+    .game-intro p{max-width:760px;margin:0;color:#444;font-size:.91rem;line-height:1.45}
+    .control-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+    .control-row button,.control-row select{min-height:40px;padding:8px 11px;border:2px solid #111;background:#fff;color:#111;font:inherit;font-weight:850;font-size:.85rem}
     .control-row button{background:#111;color:var(--yellow);cursor:pointer}
     .control-row button:hover:not(:disabled){background:var(--yellow);color:#111}
     .control-row button:disabled{opacity:.5;cursor:not-allowed}
-    .game-hud{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
-    .hud-box{padding:10px 13px;background:#111827;color:white;border-bottom:4px solid var(--yellow)}
-    .hud-box span{display:block;color:#aab8c7;font-size:.68rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
-    .hud-box strong{display:block;margin-top:3px;color:var(--yellow);font-size:1.15rem}
-    .battle-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(310px,.72fr);gap:12px;align-items:stretch}
+    .game-hud{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:8px}
+    .hud-box{padding:8px 11px;background:#111827;color:white;border-bottom:3px solid var(--yellow)}
+    .hud-box span{display:block;color:#aab8c7;font-size:.64rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+    .hud-box strong{display:block;margin-top:2px;color:var(--yellow);font-size:1.06rem}
+    .battle-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(290px,.68fr);gap:10px;align-items:stretch}
     .battlefield-card,.side-panel{background:white;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.06)}
-    .battle-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 17px;background:#101827;color:white}
-    .battle-head strong{color:var(--yellow);font-size:.87rem;letter-spacing:.05em}
-    .phase-pill{padding:5px 9px;background:#273448;color:var(--cyan);font-size:.7rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
-    .canvas-wrap{padding:7px;background:#151923}
-    #battleCanvas{display:block;width:100%;height:auto;border:1px solid #121923;background:#080d18;touch-action:manipulation;cursor:crosshair}
-    .canvas-hint{margin:0;padding:9px 13px 12px;color:#4b5563;font-size:.8rem;line-height:1.4}
-    .side-panel{padding:16px}
+    .battle-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 15px;background:#101827;color:white}
+    .battle-head strong{color:var(--yellow);font-size:.82rem;letter-spacing:.05em}
+    .phase-pill{padding:4px 8px;background:#273448;color:var(--cyan);font-size:.67rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
+    .canvas-wrap{position:relative;padding:6px;background:#111827}
+    #battleCanvas{display:block;width:100%;height:auto;border:1px solid #121923;background:#080d18;touch-action:none;image-rendering:pixelated}
+    .canvas-hint{margin:0;padding:7px 12px 10px;color:#4b5563;font-size:.77rem;line-height:1.35}
+    .touch-controls{display:none;justify-content:space-between;gap:12px;padding:8px;background:#172235}
+    .touch-group{display:flex;gap:7px}
+    .touch-controls button{width:54px;height:48px;border:1px solid #62e8ff;background:#26364b;color:#fff;font-size:1.3rem;font-weight:900;touch-action:none;user-select:none}
+    .touch-controls .fire-button{width:92px;border-color:#ffce00;background:#ffce00;color:#111;font-size:.82rem}
+    .side-panel{padding:14px}
     .panel-topline{display:flex;justify-content:space-between;align-items:center;gap:8px}
-    .side-panel h2{margin:0;font-size:1.15rem}
-    .mini-label{padding:4px 8px;background:#111;color:var(--yellow);font-size:.68rem;font-weight:900;text-transform:uppercase}
-    .panel-copy{margin:8px 0 12px;color:#53565b;font-size:.84rem;line-height:1.45}
-    .tower-shop{display:grid;gap:8px}
-    .tower-card{display:grid;grid-template-columns:41px 1fr auto;gap:9px;align-items:center;width:100%;padding:9px;border:2px solid #d5d8dd;background:#fff;text-align:left;cursor:pointer;font:inherit}
-    .tower-card:hover:not(:disabled),.tower-card.selected{border-color:#111;background:#fff2ad}
-    .tower-card:disabled{opacity:.42;cursor:not-allowed}
-    .tower-icon{display:grid;place-items:center;width:38px;height:38px;background:#111827;color:var(--cyan);font-size:1.3rem}
-    .tower-card strong{display:block;font-size:.86rem}
-    .tower-card small{display:block;margin-top:2px;color:#5e6570;font-size:.7rem;line-height:1.3}
-    .tower-price{padding:5px 7px;background:#111827;color:var(--yellow);font-size:.78rem;font-weight:950;white-space:nowrap}
-    .help-strip{margin:12px 0 0;padding:9px 11px;background:#f2f3ef;border-left:5px solid var(--yellow);font-size:.8rem;line-height:1.4}
-    .upgrade-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
-    .upgrade-tag{padding:4px 7px;background:#e8f4ef;color:#19422f;font-size:.68rem;font-weight:800}
-    .research-panel{display:none;margin-top:12px;padding:14px;background:#101827;color:white;border-top:5px solid var(--cyan)}
+    .side-panel h2{margin:0;font-size:1.08rem}
+    .mini-label{padding:4px 7px;background:#111;color:var(--yellow);font-size:.64rem;font-weight:900;text-transform:uppercase}
+    .panel-copy{margin:7px 0 10px;color:#53565b;font-size:.8rem;line-height:1.4}
+    .upgrade-shop{display:grid;gap:6px}
+    .upgrade-card{display:grid;grid-template-columns:34px 1fr auto;gap:7px;align-items:center;width:100%;padding:7px;border:1px solid #d5d8dd;background:#fff;text-align:left;cursor:pointer;font:inherit}
+    .upgrade-card:hover:not(:disabled){border-color:#111;background:#fff2ad}
+    .upgrade-card:disabled{opacity:.42;cursor:not-allowed}
+    .upgrade-icon{display:grid;place-items:center;width:32px;height:32px;background:#111827;color:var(--cyan);font-size:1.08rem}
+    .upgrade-card strong{display:block;font-size:.77rem}
+    .upgrade-card small{display:block;margin-top:1px;color:#5e6570;font-size:.66rem;line-height:1.25}
+    .upgrade-price{padding:4px 5px;background:#111827;color:var(--yellow);font-size:.7rem;font-weight:950;white-space:nowrap}
+    .upgrade-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+    .upgrade-tag{padding:4px 6px;background:#e8f4ef;color:#19422f;font-size:.64rem;font-weight:800}
+    .research-panel{display:none;margin-top:9px;padding:12px;background:#101827;color:white;border-top:4px solid var(--cyan)}
     .research-panel.visible{display:block}
-    .research-panel h2{margin:0;color:var(--cyan);font-size:1.1rem}
-    .research-panel .subline{margin:6px 0 10px;color:#d5dde7;font-size:.8rem;line-height:1.4}
-    .grade-badge{display:inline-block;margin-bottom:8px;padding:4px 7px;background:var(--yellow);color:#111;font-size:.68rem;font-weight:950;text-transform:uppercase;letter-spacing:.04em}
-    #questionText{margin:0 0 10px;font-size:1rem;line-height:1.4}
-    .answers{display:grid;gap:6px}
-    .answer{width:100%;padding:9px 10px;border:1px solid #607083;background:#263548;color:white;text-align:left;font:inherit;font-size:.82rem;line-height:1.35;cursor:pointer}
+    .grade-badge{display:inline-block;margin-bottom:7px;padding:4px 7px;background:var(--yellow);color:#111;font-size:.64rem;font-weight:950;text-transform:uppercase;letter-spacing:.04em}
+    .research-panel h2{margin:0;color:var(--cyan);font-size:1rem}
+    .research-sub{margin:5px 0 8px;color:#d5dde7;font-size:.74rem;line-height:1.35}
+    #questionText{margin:0 0 8px;font-size:.9rem;line-height:1.35}
+    .answers{display:grid;gap:5px}
+    .answer{width:100%;padding:7px 8px;border:1px solid #607083;background:#263548;color:white;text-align:left;font:inherit;font-size:.74rem;line-height:1.3;cursor:pointer}
     .answer:hover:not(:disabled){border-color:var(--cyan);background:#32445b}
     .answer.correct{border-color:#62dfa0;background:#19422f}
     .answer.wrong{border-color:#ff8a7a;background:#542d32}
     .answer:disabled{cursor:default}
-    .feedback{min-height:2.5em;margin:9px 0 0;color:#d8e1eb;font-size:.78rem;line-height:1.4}
-    .research-next{display:none;width:100%;margin-top:8px;padding:10px;border:0;background:var(--yellow);color:#111;font:inherit;font-size:.85rem;font-weight:950;cursor:pointer}
+    .feedback{min-height:2.2em;margin:7px 0 0;color:#d8e1eb;font-size:.72rem;line-height:1.35}
+    .research-next{display:none;width:100%;margin-top:7px;padding:8px;border:0;background:var(--yellow);color:#111;font:inherit;font-size:.78rem;font-weight:950;cursor:pointer}
     .research-next.visible{display:block}
-    .status-line{margin-top:10px;padding:10px 11px;background:#fff2ad;border-left:5px solid #111;font-size:.81rem;font-weight:800;line-height:1.4}
-    .footer-game{margin-top:18px;padding-top:13px;border-top:2px solid #111}
+    .status-line{margin-top:8px;padding:8px 9px;background:#fff2ad;border-left:4px solid #111;font-size:.75rem;font-weight:800;line-height:1.35}
+    .footer-game{margin-top:13px;padding-top:10px;border-top:2px solid #111;font-size:.82rem}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    #fullscreenGate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,rgba(38,63,107,.8),rgba(4,7,15,.98) 66%),#070b13;color:#fff}
+    #fullscreenGate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 40%,rgba(38,63,107,.8),rgba(4,7,15,.98) 66%),#070b13;color:#fff}
     #fullscreenGate[hidden]{display:none}
-    .gate-card{width:min(680px,100%);padding:clamp(24px,5vw,46px);border:1px solid rgba(109,231,255,.55);border-top:7px solid var(--yellow);background:rgba(13,20,34,.96);box-shadow:0 25px 90px rgba(0,0,0,.5);text-align:center}
-    .gate-mark{margin:0 0 16px;color:var(--cyan);font-size:.78rem;font-weight:950;letter-spacing:.18em;text-transform:uppercase}
-    .gate-card h2{margin:0;font-size:clamp(2rem,5vw,3.8rem);line-height:1;letter-spacing:-.05em}
-    .gate-card p:not(.gate-mark){margin:15px auto 22px;max-width:520px;color:#ced7e5;line-height:1.55}
-    #fullscreenButton{min-height:52px;padding:12px 20px;border:2px solid var(--yellow);background:var(--yellow);color:#111;font:inherit;font-weight:950;cursor:pointer}
-    #fullscreenMessage{min-height:1.4em;margin:12px 0 0;color:#ffd2a7;font-size:.83rem}
-    #gameRoot:fullscreen{width:100vw;max-width:none;min-height:100vh;margin:0;padding:12px 22px 18px;overflow-y:auto;background:#f3f3ef}
-    #gameRoot:fullscreen .hero-game{padding:22px 34px}
-    #gameRoot:fullscreen .hero-game h1{font-size:clamp(2.3rem,4vw,4rem)}
-    #gameRoot:fullscreen .hero-game p:not(.eyebrow){margin-top:9px;font-size:1rem}
-    #gameRoot:fullscreen .game-intro{margin:10px 0}
-    #gameRoot:fullscreen .game-hud{margin-bottom:8px}
-    #gameRoot:fullscreen .battle-layout{grid-template-columns:minmax(0,1.8fr) minmax(290px,.62fr)}
-    #gameRoot:fullscreen #battleCanvas{max-height:calc(100vh - 340px);object-fit:contain}
-    @media(max-width:1050px){.battle-layout{grid-template-columns:1fr}.side-panel{order:2}.game-badge{position:relative;display:inline-block;right:auto;bottom:auto;margin-top:18px}}
-    @media(max-width:680px){.game-hud{grid-template-columns:repeat(2,1fr)}.game-intro{align-items:flex-start;flex-direction:column}.control-row{width:100%}.control-row button{flex:1}.battle-head{align-items:flex-start;flex-direction:column}.tower-card{grid-template-columns:38px 1fr auto}#gameRoot:fullscreen{padding:8px}#gameRoot:fullscreen .battle-layout{grid-template-columns:1fr}#gameRoot:fullscreen #battleCanvas{max-height:none}}
+    .gate-card{width:min(650px,100%);padding:clamp(22px,4vw,40px);border:1px solid rgba(98,232,255,.55);border-top:6px solid var(--yellow);background:rgba(13,20,34,.97);box-shadow:0 25px 90px rgba(0,0,0,.5);text-align:center}
+    .gate-mark{margin:0 0 14px;color:var(--cyan);font-size:.74rem;font-weight:950;letter-spacing:.18em;text-transform:uppercase}
+    .gate-card h2{margin:0;font-size:clamp(1.9rem,4.5vw,3.4rem);line-height:1;letter-spacing:-.05em}
+    .gate-card p:not(.gate-mark){margin:14px auto 20px;max-width:510px;color:#ced7e5;line-height:1.5}
+    #fullscreenButton{min-height:50px;padding:11px 18px;border:2px solid var(--yellow);background:var(--yellow);color:#111;font:inherit;font-weight:950;cursor:pointer}
+    #fullscreenMessage{min-height:1.4em;margin:10px 0 0;color:#ffd2a7;font-size:.8rem}
+    #gameRoot:fullscreen{width:100vw;max-width:none;min-height:100vh;margin:0;padding:10px 18px 14px;overflow-y:auto;background:#f3f3ef}
+    #gameRoot:fullscreen .hero-game{padding:18px 28px}
+    #gameRoot:fullscreen .hero-game h1{font-size:clamp(2rem,4vw,3.7rem)}
+    #gameRoot:fullscreen .hero-game p:not(.eyebrow){margin-top:7px;font-size:.94rem}
+    #gameRoot:fullscreen .game-intro{margin:8px 0}
+    #gameRoot:fullscreen .game-hud{margin-bottom:6px}
+    #gameRoot:fullscreen #battleCanvas{max-height:calc(100vh - 315px);object-fit:contain}
+    @media(max-width:1000px){.battle-layout{grid-template-columns:1fr}.side-panel{order:2}.game-badge{position:relative;display:inline-block;right:auto;bottom:auto;margin-top:14px}}
+    @media(max-width:680px){
+      .game-hud{grid-template-columns:repeat(2,1fr)}.game-intro{align-items:flex-start;flex-direction:column}.control-row{width:100%}.control-row button{flex:1}
+      .battle-head{align-items:flex-start;flex-direction:column}.touch-controls{display:flex}.touch-controls button{width:48px;height:46px}
+      #gameRoot:fullscreen{padding:6px}#gameRoot:fullscreen .battle-layout{grid-template-columns:1fr}#gameRoot:fullscreen #battleCanvas{max-height:none}
+    }
   </style>
 </head>
 <body>
   <main id="gameRoot" class="page game-page">
     <div id="fullscreenGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
       <div class="gate-card">
-        <p class="gate-mark">Galaktische Verteidigung · Wortwanderer</p>
-        <h2 id="gateTitle">Bereit für die nächste Welle?</h2>
-        <p>Dieses Spiel wird im Vollbild gespielt. Aktiviere den Vollbildmodus, platziere deine Verteidigung und sichere den Sektor mit Deutschwissen.</p>
-        <button id="fullscreenButton" type="button">⛶ Im Vollbild spielen</button>
+        <p class="gate-mark">Galaktische Verteidigung · Starfighter</p>
+        <h2 id="gateTitle">Pilot, startklar?</h2>
+        <p>Der Starfighter wird im Vollbild gesteuert. Aktiviere den Vollbildmodus, lenke dein Schiff, feuere auf die Droidenstaffeln und verbessere deine Ausrüstung mit Deutschwissen.</p>
+        <button id="fullscreenButton" type="button">⛶ Starfighter im Vollbild starten</button>
         <p id="fullscreenMessage" aria-live="polite"></p>
       </div>
     </div>
@@ -106,7 +112,7 @@
     <div class="topbar">
       <button class="menu-button" type="button" data-menu-toggle aria-controls="siteNav" aria-expanded="false">Menü</button>
       <a class="topbar-title" href="index.html">Deutsch Klasse 9</a>
-      <span class="topbar-spacer"></span><span class="topbar-crumb">Wortwanderer · Galaktische Verteidigung</span>
+      <span class="topbar-spacer"></span><span class="topbar-crumb">Starfighter · Deutsch 5–12</span>
     </div>
     <nav class="sidebar" id="siteNav" aria-label="Hauptnavigation" hidden>
       <p class="sidebar-title">Kursnavigation</p>
@@ -115,24 +121,24 @@
       <a href="lerngebiet.html">Andorra</a>
       <a href="sequenzplan.html">Sequenzplan</a>
       <a href="einzelstunden.html">Einzelstunden</a>
-      <a href="wortwanderer.html" aria-current="page">Wortwanderer · Lernspiel</a>
+      <a href="wortwanderer.html" aria-current="page">Starfighter · Lernspiel</a>
       <a href="lexikon.html">Lexikon</a>
     </nav>
 
-    <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="index.html">Kursübersicht</a><span>›</span><span>Wortwanderer</span></nav>
+    <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="index.html">Kursübersicht</a><span>›</span><span>Starfighter</span></nav>
     <header class="hero-game">
       <div class="hero-copy-game">
-        <p class="eyebrow">Deutschfragen · Basisverteidigung · Wellenmodus</p>
-        <h1>Wortwanderer</h1>
-        <p>Baue deine Verteidigung auf, halte die Droidenwellen auf und sichere den Außenposten. Beantworte Fragen, sammle Baupunkte und entscheide selbst zwischen vielen leichten Einheiten oder wenigen schweren Geschützen.</p>
+        <p class="eyebrow">Deutschfragen · Laserfeuer · Sternenjäger</p>
+        <h1>Starfighter</h1>
+        <p>Steuere deinen Sternenjäger durch feindliche Staffeln. Weiche den Angriffen aus, schieße die Droiden ab und sichere nach jeder Welle mit drei Deutschfragen neue Upgrade-Punkte.</p>
       </div>
-      <span class="game-badge">Sektorverteidigung · Klassen 5–12</span>
+      <span class="game-badge">Arcade-Shooter · Klassen 5–12</span>
     </header>
 
     <section class="game-intro">
-      <p>Richtige Antworten bringen Baupunkte. Die Punkte bleiben erhalten: Sparst du auf schwere Geschütze oder sicherst du mit mehreren günstigen Türmen den Weg?</p>
+      <p>Eine richtige Antwort bringt 2 Upgrade-Punkte. Spar sie für starke Waffen und Begleitdrohnen oder investiere sie in günstige Verbesserungen für deinen Jäger.</p>
       <div class="control-row">
-        <button id="startButton" type="button">▶ Erste Welle starten</button>
+        <button id="startButton" type="button">▶ Erste Staffel starten</button>
         <button id="pauseButton" type="button" disabled>Ⅱ Pause</button>
         <button id="resetButton" type="button">↻ Neustart</button>
         <label class="sr-only" for="gradeFilter">Fragen aus Klassenstufe</label>
@@ -147,39 +153,50 @@
     </section>
 
     <section class="game-hud" aria-label="Spielstatus">
-      <div class="hud-box"><span>Welle</span><strong id="waveValue">0</strong></div>
-      <div class="hud-box"><span>Basisenergie</span><strong id="baseValue">15 / 15</strong></div>
-      <div class="hud-box"><span>Baupunkte</span><strong id="pointsValue">6 BP</strong></div>
-      <div class="hud-box"><span>Abgewehrt</span><strong id="killsValue">0</strong></div>
-      <div class="hud-box"><span>Spielfeld</span><strong id="fieldValue">9 × 7</strong></div>
+      <div class="hud-box"><span>Staffel</span><strong id="waveValue">0</strong></div>
+      <div class="hud-box"><span>Schiffshülle</span><strong id="hullValue">5 / 5</strong></div>
+      <div class="hud-box"><span>Upgrade-Punkte</span><strong id="pointsValue">4</strong></div>
+      <div class="hud-box"><span>Droiden abgeschossen</span><strong id="killsValue">0</strong></div>
     </section>
 
-    <section class="battle-layout" aria-label="Tower-Defense-Spiel">
+    <section class="battle-layout" aria-label="Starfighter-Spiel">
       <div class="battlefield-card">
-        <div class="battle-head"><strong>SEKTORVERTEIDIGUNG · GALAKTISCHER AUSSENPOSTEN</strong><span class="phase-pill" id="phasePill">Basisaufbau</span></div>
-        <div class="canvas-wrap"><canvas id="battleCanvas" width="1280" height="800" role="img" aria-label="Isometrisches Sci-Fi-Schlachtfeld. Wähle eine Einheit und platziere sie auf einem freien Feld."></canvas></div>
-        <p class="canvas-hint">Wähle rechts ein Asset und setze es auf eine freie Plattformkachel. Gegner folgen der rot leuchtenden Route. Das Feld wächst mit jeder neuen Welle.</p>
+        <div class="battle-head"><strong>SEKTOR 01 · STERNENJÄGER IM EINSATZ</strong><span class="phase-pill" id="phasePill">Hangar</span></div>
+        <div class="canvas-wrap"><canvas id="battleCanvas" width="1280" height="720" tabindex="0" role="img" aria-label="Pixelart-Starfighter im Weltraum. Steuere mit Pfeiltasten oder WASD, feuere mit Leertaste oder dem Feuerknopf."></canvas></div>
+        <div class="touch-controls" aria-label="Touchsteuerung">
+          <div class="touch-group">
+            <button type="button" data-control="left" aria-label="Nach links">◀</button>
+            <button type="button" data-control="right" aria-label="Nach rechts">▶</button>
+            <button type="button" data-control="up" aria-label="Nach oben">▲</button>
+            <button type="button" data-control="down" aria-label="Nach unten">▼</button>
+          </div>
+          <button type="button" class="fire-button" data-control="fire">LASER<br>FEUER</button>
+        </div>
+        <p class="canvas-hint">PC: Pfeiltasten oder WASD zum Steuern, Leertaste zum Feuern. iPad: Pfeile und Feuerknopf nutzen oder das Schiff auf dem Feld mit dem Finger bewegen.</p>
       </div>
       <aside class="side-panel">
-        <div class="panel-topline"><h2>Assets kaufen</h2><span class="mini-label">Bauphase</span></div>
-        <p class="panel-copy">Jede richtige Antwort bringt 2 Baupunkte. Punkte bleiben erhalten. Kaufe viele günstige Einheiten oder spare für ein teures Geschütz.</p>
-        <div class="tower-shop">
-          <button class="tower-card selected" type="button" data-tower="scout"><span class="tower-icon">✦</span><span><strong>Abfangdroide</strong><small>Günstig · schnell · geringe Reichweite</small></span><span class="tower-price">1 BP</span></button>
-          <button class="tower-card" type="button" data-tower="blaster"><span class="tower-icon">➤</span><span><strong>Blasterturm</strong><small>Ausgewogen · mittlere Reichweite</small></span><span class="tower-price">3 BP</span></button>
-          <button class="tower-card" type="button" data-tower="heavy"><span class="tower-icon">◆</span><span><strong>Schweres Geschütz</strong><small>Teuer · Flächenschaden · große Reichweite</small></span><span class="tower-price">6 BP</span></button>
+        <div class="panel-topline"><h2>Hangar · Upgrades</h2><span class="mini-label">Upgrade-Punkte</span></div>
+        <p class="panel-copy">Kaufe Verbesserungen zwischen den Staffeln. Günstige Extras lassen sich kombinieren; starke Waffen und Drohnen kosten mehr Punkte.</p>
+        <div class="upgrade-shop">
+          <button class="upgrade-card" type="button" data-upgrade="engine"><span class="upgrade-icon">»</span><span><strong>Hyperantrieb</strong><small>Mehr Wendigkeit · bis Stufe 3</small></span><span class="upgrade-price">1 P</span></button>
+          <button class="upgrade-card" type="button" data-upgrade="laser"><span class="upgrade-icon">╋</span><span><strong>Doppellaser</strong><small>Zusätzliche Laserkanonen · bis Stufe 3</small></span><span class="upgrade-price">2 P</span></button>
+          <button class="upgrade-card" type="button" data-upgrade="shield"><span class="upgrade-icon">◈</span><span><strong>Schildzelle</strong><small>Fängt einen Treffer ab</small></span><span class="upgrade-price">3 P</span></button>
+          <button class="upgrade-card" type="button" data-upgrade="drone"><span class="upgrade-icon">✦</span><span><strong>Begleitdroide</strong><small>Zusätzlicher automatischer Beschuss</small></span><span class="upgrade-price">4 P</span></button>
+          <button class="upgrade-card" type="button" data-upgrade="cannon"><span class="upgrade-icon">◆</span><span><strong>Plasmakanone</strong><small>Mehr Schaden pro Treffer</small></span><span class="upgrade-price">5 P</span></button>
+          <button class="upgrade-card" type="button" data-upgrade="repair"><span class="upgrade-icon">+</span><span><strong>Reparaturkit</strong><small>Stellt einen Hüllenpunkt wieder her</small></span><span class="upgrade-price">2 P</span></button>
         </div>
-        <div class="help-strip" id="buildHint">Abfangdroide ausgewählt. Klicke auf eine freie Plattformkachel.</div>
-        <div class="research-panel" id="researchPanel" aria-live="polite">
+        <div class="upgrade-tags" id="upgradeTags" aria-label="Aktive Upgrades"></div>
+
+        <section class="research-panel" id="researchPanel" aria-live="polite">
           <span class="grade-badge" id="gradeBadge">Klasse 5 · Wortarten</span>
-          <h2 id="researchTitle">Zwischen den Wellen · Frage 1 von 3</h2>
-          <p class="subline" id="researchSub">Eine richtige Antwort bringt 2 Baupunkte.</p>
+          <h2 id="researchTitle">Zwischen den Staffeln · Frage 1 von 3</h2>
+          <p class="research-sub" id="researchSub">Eine richtige Antwort bringt 2 Upgrade-Punkte.</p>
           <p id="questionText"></p>
           <div class="answers" id="answers"></div>
           <p class="feedback" id="feedback"></p>
           <button class="research-next" id="researchNext" type="button">Nächste Frage →</button>
-        </div>
-        <div class="upgrade-list" id="upgradeList" aria-label="Baufortschritt"></div>
-        <div class="status-line" id="statusLine" aria-live="polite">Platziere Einheiten und starte danach die erste Gegnerwelle. Du hast 6 Baupunkte.</div>
+        </section>
+        <div class="status-line" id="statusLine" aria-live="polite">Im Hangar hast du 4 Upgrade-Punkte. Starte die erste Staffel, wenn dein Jäger bereit ist.</div>
       </aside>
     </section>
     <footer class="footer-game"><a href="index.html">Zur Kursübersicht</a> · Deutschfragen aus den Klassen 5 bis 12</footer>
@@ -222,294 +239,206 @@ const questions = [
         {grade:12,topic:"Argumentation",q:"Was ist bei einer materialgestützten Erörterung zentral?",a:["Materialien gezielt auszuwerten und in die eigene Argumentation einzubauen.","Alle Materialien nacheinander vollständig abzuschreiben.","Nur die eigene Meinung ohne Belege zu formulieren."],correct:0,why:"Die Materialien liefern Informationen und Perspektiven, die du für deine eigene Argumentation nutzt."}
       ];
 
-      const canvas=document.getElementById("battleCanvas");
-      const ctx=canvas.getContext("2d");
+      const canvas=document.getElementById("battleCanvas"),ctx=canvas.getContext("2d");
       const $=id=>document.getElementById(id);
       const gameRoot=$("gameRoot"),fullscreenGate=$("fullscreenGate"),fullscreenButton=$("fullscreenButton"),fullscreenMessage=$("fullscreenMessage");
       const startButton=$("startButton"),pauseButton=$("pauseButton"),resetButton=$("resetButton");
-      const gradeFilter=$("gradeFilter"),phasePill=$("phasePill");
-      const waveValue=$("waveValue"),baseValue=$("baseValue"),pointsValue=$("pointsValue"),killsValue=$("killsValue"),fieldValue=$("fieldValue");
-      const buildHint=$("buildHint"),statusLine=$("statusLine"),upgradeList=$("upgradeList");
+      const gradeFilter=$("gradeFilter"),phasePill=$("phasePill"),waveValue=$("waveValue"),hullValue=$("hullValue"),pointsValue=$("pointsValue"),killsValue=$("killsValue");
       const researchPanel=$("researchPanel"),gradeBadge=$("gradeBadge"),researchTitle=$("researchTitle"),researchSub=$("researchSub");
-      const questionText=$("questionText"),answers=$("answers"),feedback=$("feedback"),researchNext=$("researchNext");
+      const questionText=$("questionText"),answers=$("answers"),feedback=$("feedback"),researchNext=$("researchNext"),statusLine=$("statusLine"),upgradeTags=$("upgradeTags");
 
-      let cols=9,rows=7,tileW=100,tileH=55,OX=640,OY=92,route=[],pathCells=new Set();
-      const specs={
-        scout:{name:"Abfangdroide",cost:1,range:1.55,damage:1,rate:.7,color:"#63eaff",shape:"scout"},
-        blaster:{name:"Blasterturm",cost:3,range:2.35,damage:2,rate:.78,color:"#ff465f",shape:"blaster"},
-        heavy:{name:"Schweres Geschütz",cost:6,range:3.05,damage:5,rate:1.55,color:"#ffbd49",shape:"heavy"}
+      const W=canvas.width,H=canvas.height;
+      const upgrades={
+        engine:{name:"Hyperantrieb",cost:1,max:3,desc:"Mehr Wendigkeit",apply:()=>{player.speed+=75;}},
+        laser:{name:"Doppellaser",cost:2,max:3,desc:"Zusätzliche Laserkanonen",apply:()=>{player.weaponLevel++;}},
+        shield:{name:"Schildzelle",cost:3,max:5,desc:"Fängt einen Treffer ab",apply:()=>{player.shields++;}},
+        drone:{name:"Begleitdroide",cost:4,max:1,desc:"Automatischer Beschuss",apply:()=>{player.drone=true;}},
+        cannon:{name:"Plasmakanone",cost:5,max:3,desc:"Mehr Schaden",apply:()=>{player.damage++;}},
+        repair:{name:"Reparaturkit",cost:2,max:5,desc:"Stellt einen Hüllenpunkt wieder her",apply:()=>{player.hull=Math.min(player.maxHull,player.hull+1);}}
       };
-      let wave=0,baseMax=15,baseHP=15,buildPoints=6,kills=0;
-      let towers=[],enemies=[],shots=[],particles=[];
-      let chosenTower="scout",phase="build",paused=false,gameOver=false;
-      let spawnLeft=0,spawnTimer=0,enemySerial=0,lastTime=0;
-      let quizDeck=[],quizIndex=0,questionNo=0,researchPool=[],answerLocked=false,selectedTile=null;
-      let stars=[];
+      const player={x:W/2,y:H-118,speed:370,weaponLevel:0,damage:1,shields:0,drone:false,hull:5,maxHull:5,invulnerable:0,fireCooldown:0,move:{left:false,right:false,up:false,down:false,fire:false}};
+      let wave=0,buildPoints=4,kills=0,enemies=[],shots=[],enemyShots=[],effects=[],stars=[],quizDeck=[],quizIndex=0,questionNo=0,researchPool=[];
+      let phase="hangar",paused=false,gameOver=false,spawnLeft=0,spawnTimer=0,enemySerial=0,lastTime=0,scroll=0,answerLocked=false;
+      let touchPointer=false,gamepadFire=false,sectorFlash=0;
+
       function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
       function refillQuestions(){const g=gradeFilter.value;quizDeck=shuffle(questions.filter(q=>g==="all"||String(q.grade)===g));quizIndex=0;}
       function nextQuiz(){if(!quizDeck.length||quizIndex>=quizDeck.length)refillQuestions();return quizDeck[quizIndex++];}
-      function pushLine(a,b){let x=a[0],z=a[1];const dx=Math.sign(b[0]-x),dz=Math.sign(b[1]-z);while(x!==b[0]||z!==b[1]){x+=dx;z+=dz;route.push([x,z]);}}
-      function buildRoute(){
-        route=[[-1,1]];
-        const lower=Math.max(4,rows-3),farX=Math.max(5,cols-3),nearX=2,upper=2,lastX=cols-1,lastZ=rows-1;
-        pushLine(route[route.length-1],[0,1]);pushLine(route[route.length-1],[nearX,1]);
-        pushLine(route[route.length-1],[nearX,lower]);pushLine(route[route.length-1],[farX,lower]);
-        pushLine(route[route.length-1],[farX,upper]);pushLine(route[route.length-1],[lastX,upper]);
-        pushLine(route[route.length-1],[lastX,lastZ]);pushLine(route[route.length-1],[cols,lastZ]);
-        pathCells=new Set(route.filter(p=>p[0]>=0&&p[0]<cols&&p[1]>=0&&p[1]<rows).map(p=>p[0]+","+p[1]));
-        tileW=Math.min(100,1900/(cols+rows));tileH=tileW*.55;OX=canvas.width/2;OY=90;
-        fieldValue.textContent=cols+" × "+rows;
-      }
-      function project(x,z,h=0){return{x:OX+(x-z)*tileW/2,y:OY+(x+z)*tileH/2-h};}
-      function diamond(cx,cy,fill,stroke){ctx.beginPath();ctx.moveTo(cx,cy-tileH/2);ctx.lineTo(cx+tileW/2,cy);ctx.lineTo(cx,cy+tileH/2);ctx.lineTo(cx-tileW/2,cy);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
-      function dist2(a,b){return Math.hypot(a.x-b.x,a.z-b.z);}
       function setStatus(s){statusLine.textContent=s;}
-      function updateHud(){waveValue.textContent=wave;baseValue.textContent=baseHP+" / "+baseMax;pointsValue.textContent=buildPoints+" BP";killsValue.textContent=kills;document.querySelectorAll(".tower-card").forEach(b=>b.disabled=phase==="battle"||phase==="research"||phase==="gameover"||buildPoints<specs[b.dataset.tower].cost);}
-      function phaseName(){return phase==="build"?"Basisaufbau":phase==="battle"?(paused?"Pausiert":"Welle "+wave):phase==="research"?"Fragenrunde":phase==="ready"?"Bereit für Welle "+(wave+1):"Basis zerstört";}
+      function currentUpgradeLevel(id){
+        if(id==="engine")return Math.round((player.speed-370)/75);
+        if(id==="laser")return player.weaponLevel;
+        if(id==="shield")return player.shields;
+        if(id==="drone")return player.drone?1:0;
+        if(id==="cannon")return player.damage-1;
+        if(id==="repair")return 0;
+      }
+      function updateHud(){
+        waveValue.textContent=wave;hullValue.textContent=player.hull+" / "+player.maxHull+(player.shields?"  ◈"+player.shields:"");
+        pointsValue.textContent=buildPoints;killsValue.textContent=kills;
+        document.querySelectorAll(".upgrade-card").forEach(b=>{
+          const id=b.dataset.upgrade,u=upgrades[id],level=currentUpgradeLevel(id);
+          b.disabled=phase==="battle"||phase==="research"||phase==="gameover"||buildPoints<u.cost||level>=u.max||(id==="repair"&&player.hull>=player.maxHull);
+          const price=b.querySelector(".upgrade-price");
+          price.textContent=level>=u.max?"MAX":u.cost+" P";
+        });
+      }
       function updatePhase(){
-        phasePill.textContent=phaseName();
+        phasePill.textContent=phase==="hangar"?"Hangar":phase==="battle"?(paused?"Pause":"Staffel "+wave):phase==="research"?"Fragerunde":phase==="ready"?"Bereit für Staffel "+(wave+1):"Jäger beschädigt";
         startButton.disabled=phase==="battle"||phase==="research"||phase==="gameover";
-        startButton.textContent=phase==="ready"?"▶ Welle "+(wave+1)+" starten":"▶ Erste Welle starten";
-        pauseButton.disabled=phase!=="battle";pauseButton.textContent=paused?"▶ Fortsetzen":"Ⅱ Pause";
-        updateHud();
+        startButton.textContent=phase==="ready"?"▶ Staffel "+(wave+1)+" starten":"▶ Erste Staffel starten";
+        pauseButton.disabled=phase!=="battle";pauseButton.textContent=paused?"▶ Fortsetzen":"Ⅱ Pause";updateHud();
       }
-      function resizeField(){
-        cols++;rows++;buildRoute();
-        const occupied=new Set();
-        for(const t of towers){
-          let key=t.x+","+t.z;
-          if(pathCells.has(key)||occupied.has(key)){
-            let best=null,bd=Infinity;
-            for(let z=0;z<rows;z++)for(let x=0;x<cols;x++){
-              const k=x+","+z;if(pathCells.has(k)||occupied.has(k))continue;
-              const d=Math.abs(x-t.x)+Math.abs(z-t.z);if(d<bd){bd=d;best={x,z};}
-            }
-            if(best){t.x=best.x;t.z=best.z;key=best.x+","+best.z;}
-          }
-          occupied.add(key);
-        }
-        setStatus("Der Sektor wurde erweitert: "+cols+" × "+rows+" Kacheln. Prüfe deine Verteidigung und starte die nächste Welle.");
+      function addTag(label){
+        const tag=document.createElement("span");tag.className="upgrade-tag";tag.textContent=label;upgradeTags.append(tag);
       }
-      function drawSky(){
-        const grad=ctx.createLinearGradient(0,0,0,canvas.height);grad.addColorStop(0,"#070b18");grad.addColorStop(.52,"#15152b");grad.addColorStop(1,"#122a39");ctx.fillStyle=grad;ctx.fillRect(0,0,canvas.width,canvas.height);
-        const neb=ctx.createRadialGradient(910,130,15,910,130,360);neb.addColorStop(0,"rgba(129,58,162,.3)");neb.addColorStop(1,"rgba(129,58,162,0)");ctx.fillStyle=neb;ctx.fillRect(500,0,780,520);
-        const planet=ctx.createRadialGradient(1110,92,8,1110,92,112);planet.addColorStop(0,"#d1b4e8");planet.addColorStop(.48,"#7f70aa");planet.addColorStop(.8,"#40385f");planet.addColorStop(1,"#1b2138");
-        ctx.fillStyle=planet;ctx.beginPath();ctx.arc(1110,92,100,0,Math.PI*2);ctx.fill();
-        ctx.strokeStyle="rgba(241,201,255,.32)";ctx.lineWidth=8;ctx.beginPath();ctx.ellipse(1110,94,153,29,-.25,0,Math.PI*2);ctx.stroke();
-        ctx.fillStyle="rgba(240,249,255,.78)";
-        for(let i=0;i<stars.length;i++){const s=stars[i];ctx.globalAlpha=.35+Math.abs(Math.sin(performance.now()/950+s.tw))*0.6;ctx.fillRect(s.x,s.y,s.r,s.r);}ctx.globalAlpha=1;
-        // distant silhouette of a generic patrol craft
-        ctx.fillStyle="rgba(8,12,24,.82)";ctx.beginPath();ctx.moveTo(735,115);ctx.lineTo(785,103);ctx.lineTo(812,110);ctx.lineTo(785,118);ctx.lineTo(765,133);ctx.lineTo(756,118);ctx.closePath();ctx.fill();
-        ctx.fillStyle="rgba(255,73,91,.65)";ctx.fillRect(733,114,10,3);
+      function buyUpgrade(id){
+        if(!document.fullscreenElement||!(phase==="hangar"||phase==="ready"))return;
+        const u=upgrades[id],level=currentUpgradeLevel(id);
+        if(buildPoints<u.cost||level>=u.max||(id==="repair"&&player.hull>=player.maxHull))return;
+        buildPoints-=u.cost;u.apply();addTag(u.name+(id==="drone"?"":" "+(level+1)));
+        updateHud();setStatus(u.name+" aktiviert. Verbleibende Upgrade-Punkte: "+buildPoints+".");
       }
-      function drawTile(x,z,isPath){
-        const p=project(x,z);
-        const tones=["#364554","#3b4b5c","#354453","#42505c"];
-        diamond(p.x,p.y,isPath?"#291c27":tones[(x*3+z*5)%tones.length],isPath?"rgba(255,87,87,.43)":"rgba(162,226,255,.18)");
-        if(isPath){
-          diamond(p.x,p.y-1,"#41232a","rgba(255,80,87,.64)");
-          ctx.fillStyle="rgba(255,76,88,.23)";ctx.beginPath();ctx.ellipse(p.x,p.y,tileW*.18,tileH*.15,0,0,Math.PI*2);ctx.fill();
-          ctx.fillStyle="#ff5b56";ctx.fillRect(p.x-2,p.y-1,4,2);
-        }else{
-          ctx.strokeStyle="rgba(177,230,255,.08)";ctx.beginPath();ctx.moveTo(p.x-tileW*.24,p.y);ctx.lineTo(p.x,p.y+tileH*.24);ctx.stroke();
-          if((x*13+z*7)%7===0){ctx.fillStyle="rgba(103,224,255,.17)";ctx.fillRect(p.x+tileW*.17,p.y-2,3,3);}
-        }
-      }
-      function drawBoard(){
-        drawSky();
-        const tl=project(0,0),tr=project(cols,0),br=project(cols,rows),bl=project(0,rows);
-        ctx.beginPath();ctx.moveTo(tl.x,tl.y);ctx.lineTo(tr.x,tr.y);ctx.lineTo(br.x,br.y);ctx.lineTo(bl.x,bl.y);ctx.closePath();ctx.fillStyle="#1d2937";ctx.fill();
-        ctx.beginPath();ctx.moveTo(bl.x,bl.y);ctx.lineTo(br.x,br.y);ctx.lineTo(br.x+3,br.y+35);ctx.lineTo(bl.x+3,bl.y+35);ctx.closePath();ctx.fillStyle="#080e18";ctx.fill();
-        ctx.beginPath();ctx.moveTo(tr.x,tr.y);ctx.lineTo(br.x,br.y);ctx.lineTo(br.x+3,br.y+35);ctx.lineTo(tr.x+3,tr.y+35);ctx.closePath();ctx.fillStyle="#101925";ctx.fill();
-        for(let sum=0;sum<cols+rows-1;sum++)for(let x=0;x<cols;x++){const z=sum-x;if(z<0||z>=rows)continue;drawTile(x,z,pathCells.has(x+","+z));}
-        drawRouteGlow();drawSpawnGate();
-        const sortedT=towers.slice().sort((a,b)=>(a.x+a.z)-(b.x+b.z));sortedT.forEach(drawTower);
-        drawBase();
-        enemies.slice().sort((a,b)=>{const pa=enemyWorld(a),pb=enemyWorld(b);return pa.x+pa.z-(pb.x+pb.z);}).forEach(drawEnemy);
-        shots.forEach(drawShot);particles.forEach(drawParticle);
-        ctx.fillStyle="rgba(4,8,17,.83)";ctx.fillRect(20,18,310,40);
-        ctx.fillStyle="#6de7ff";ctx.font="900 14px Montserrat, sans-serif";ctx.textAlign="left";
-        ctx.fillText("SEKTOR "+String(wave||1).padStart(2,"0")+"  ·  "+cols+" × "+rows+" FELDER",34,44);
-      }
-      function drawRouteGlow(){
-        ctx.save();ctx.globalAlpha=.17;ctx.strokeStyle="#ff4c59";ctx.lineWidth=tileH*.48;ctx.lineJoin="round";ctx.lineCap="round";ctx.beginPath();
-        route.forEach((v,i)=>{const p=project(v[0],v[1],1);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});ctx.stroke();ctx.restore();
-        ctx.save();ctx.strokeStyle="#ff8a72";ctx.lineWidth=2;ctx.setLineDash([6,8]);ctx.globalAlpha=.55;ctx.beginPath();
-        route.forEach((v,i)=>{const p=project(v[0],v[1],2);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});ctx.stroke();ctx.restore();
-      }
-      function drawSpawnGate(){
-        const p=project(-.35,1,16),s=Math.max(14,tileW*.19);
-        ctx.fillStyle="rgba(0,0,0,.5)";ctx.beginPath();ctx.ellipse(p.x,p.y+18,s*1.6,6,0,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle="#b93b53";ctx.beginPath();ctx.moveTo(p.x-s,p.y+14);ctx.lineTo(p.x-s*.8,p.y-s);ctx.lineTo(p.x+s*.65,p.y-s*.8);ctx.lineTo(p.x+s,p.y+13);ctx.closePath();ctx.fill();
-        ctx.fillStyle="#ffb5a7";ctx.fillRect(p.x-4,p.y-6,9,4);
-        ctx.fillStyle="#fff";ctx.font="900 9px Montserrat, sans-serif";ctx.textAlign="center";ctx.fillText("EINFLUG",p.x,p.y+29);
-      }
-      function drawBase(){
-        const p=project(cols-1,rows-1,0),s=Math.max(23,tileW*.26);
-        ctx.fillStyle="rgba(0,0,0,.48)";ctx.beginPath();ctx.ellipse(p.x,p.y+15,s*1.55,s*.48,0,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle="#172538";ctx.beginPath();ctx.moveTo(p.x-s,p.y-4);ctx.lineTo(p.x,p.y-s*.65);ctx.lineTo(p.x+s,p.y-4);ctx.lineTo(p.x+s,p.y+s*.8);ctx.lineTo(p.x,p.y+s*1.45);ctx.lineTo(p.x-s,p.y+s*.8);ctx.closePath();ctx.fill();
-        ctx.fillStyle="#697787";ctx.fillRect(p.x-s*.72,p.y-s*.28,s*1.44,s*.68);
-        ctx.fillStyle="#6de7ff";ctx.fillRect(p.x-s*.25,p.y-s*.14,s*.5,s*.51);ctx.fillRect(p.x-s*.82,p.y+s*.42,s*.2,s*.18);ctx.fillRect(p.x+s*.62,p.y+s*.42,s*.2,s*.18);
-        ctx.fillStyle="#ffce00";ctx.fillRect(p.x-s*.16,p.y-s*.75,s*.32,s*.48);
-        ctx.fillStyle="#fff";ctx.font="900 9px Montserrat, sans-serif";ctx.textAlign="center";ctx.fillText("OUTPOST",p.x,p.y+s*1.8);
-        if(baseHP<baseMax*.45){ctx.fillStyle="#ff6262";ctx.font="900 14px Montserrat, sans-serif";ctx.fillText("⚠",p.x,p.y-s);}
-      }
-      function drawTower(t){
-        const p=project(t.x,t.z,0),s=Math.max(12,tileW*.16),c=t.color;
-        ctx.fillStyle="rgba(0,0,0,.42)";ctx.beginPath();ctx.ellipse(p.x,p.y+8,s*1.45,s*.42,0,0,Math.PI*2);ctx.fill();
-        diamond(p.x,p.y-4,"#202d3b","#93a9b5");
-        ctx.fillStyle="#151f2c";ctx.fillRect(p.x-s*.73,p.y-s*.38,s*1.46,s*.72);
-        ctx.fillStyle="#566575";ctx.fillRect(p.x-s*.58,p.y-s*.65,s*1.16,s*.37);
-        ctx.fillStyle=c;ctx.fillRect(p.x-s*.38,p.y-s*.87,s*.76,s*.29);
-        ctx.fillStyle="#e9f6fc";ctx.fillRect(p.x-s*.11,p.y-s*1.15,s*.22,s*.4);
-        ctx.fillStyle=c;ctx.beginPath();ctx.arc(p.x,p.y-s*1.2,s*.17,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle="#fff";ctx.fillRect(p.x-s*.07,p.y-s*1.23,s*.07,s*.07);
-      }
-      function enemyWorld(e){
-        let d=e.progress;
-        for(let i=0;i<route.length-1;i++){
-          const a=route[i],b=route[i+1],len=Math.hypot(b[0]-a[0],b[1]-a[1]);
-          if(d<=len){const f=len?d/len:0;return{x:a[0]+(b[0]-a[0])*f,z:a[1]+(b[1]-a[1])*f};}d-=len;
-        }
-        return{x:cols,z:rows-1};
-      }
-      function drawEnemy(e){
-        const w=enemyWorld(e),p=project(w.x,w.z,14),s=Math.max(11,tileW*.14),bob=Math.sin(performance.now()/105+e.id)*2;
-        const shell=e.boss?"#f05458":"#d6dbe0";
-        ctx.fillStyle="rgba(0,0,0,.4)";ctx.beginPath();ctx.ellipse(p.x,p.y+9,s*1.15,s*.4,0,0,Math.PI*2);ctx.fill();
-        // Small original sci-fi droid/armored invader drawn from geometric parts.
-        ctx.fillStyle="#222b37";ctx.fillRect(p.x-s*.65,p.y-s*.22+bob,s*1.3,s*.85);
-        ctx.fillStyle=shell;ctx.beginPath();ctx.moveTo(p.x-s*.82,p.y-s*.25+bob);ctx.lineTo(p.x-s*.66,p.y-s*1.04+bob);ctx.lineTo(p.x+s*.63,p.y-s*1.04+bob);ctx.lineTo(p.x+s*.84,p.y-s*.25+bob);ctx.lineTo(p.x+s*.6,p.y+s*.1+bob);ctx.lineTo(p.x-s*.6,p.y+s*.1+bob);ctx.closePath();ctx.fill();
-        ctx.fillStyle="#131a27";ctx.fillRect(p.x-s*.55,p.y-s*.55+bob,s*1.1,s*.25);
-        ctx.fillStyle=e.boss?"#ff3e59":"#ff435a";ctx.fillRect(p.x-s*.31,p.y-s*.46+bob,s*.62,s*.08);
-        ctx.fillStyle="#a5b3bf";ctx.fillRect(p.x-s*.95,p.y+s*.2+bob,s*.28,s*.64);ctx.fillRect(p.x+s*.67,p.y+s*.2+bob,s*.28,s*.64);
-        ctx.fillStyle="#111";ctx.fillRect(p.x-s*.56,p.y+s*.64+bob,s*.42,s*.28);ctx.fillRect(p.x+s*.12,p.y+s*.64+bob,s*.42,s*.28);
-        ctx.fillStyle="#10131b";ctx.fillRect(p.x-s,p.y-s*1.35+bob,s*2,4);ctx.fillStyle="#63eaff";ctx.fillRect(p.x-s*.97,p.y-s*1.33+bob,s*1.94*Math.max(0,e.hp/e.maxHp),2);
-        if(e.boss){ctx.fillStyle="#fff";ctx.font="900 8px Montserrat, sans-serif";ctx.textAlign="center";ctx.fillText("BOSS",p.x,p.y-s*1.48+bob);}
-      }
-      function drawShot(s){
-        const a=project(s.x,s.z,Math.max(28,tileW*.45)),b=project(s.ex,s.ez,Math.max(18,tileW*.28));
-        ctx.save();ctx.shadowBlur=14;ctx.shadowColor=s.color;ctx.strokeStyle=s.color;ctx.lineWidth=s.big?5:3;ctx.globalAlpha=Math.max(.15,s.life/.15);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();
-      }
-      function drawParticle(p){const q=project(p.x,p.z,p.h);ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(q.x,q.y,p.size,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
-      function routeLength(){let n=0;for(let i=0;i<route.length-1;i++)n+=Math.hypot(route[i+1][0]-route[i][0],route[i+1][1]-route[i][1]);return n;}
-      function nearestTile(px,py){
-        let best=null,bd=Infinity;
-        for(let z=0;z<rows;z++)for(let x=0;x<cols;x++){const p=project(x,z),dx=px-p.x,dy=py-p.y,d=Math.sqrt(dx*dx+dy*dy*.8);if(d<bd){bd=d;best={x,z};}}
-        return bd<tileW*.45?best:null;
-      }
-      function placeTower(x,z){
-        const key=x+","+z;
-        if(pathCells.has(key)){setStatus("Auf der rot markierten Droidenroute kannst du kein Asset platzieren.");return;}
-        if(towers.some(t=>t.x===x&&t.z===z)){setStatus("Auf dieser Kachel steht bereits eine Einheit.");return;}
-        const spec=specs[chosenTower];
-        if(buildPoints<spec.cost){setStatus("Dafür fehlen Baupunkte. Beantworte Fragen oder wähle ein günstigeres Asset.");return;}
-        buildPoints-=spec.cost;towers.push({x,z,type:chosenTower,color:spec.color,cooldown:.2});
-        updateHud();setStatus(spec.name+" eingesetzt. Verbleibende Baupunkte: "+buildPoints+".");
-      }
-      canvas.addEventListener("click",ev=>{
-        if(!document.fullscreenElement||!(phase==="build"||phase==="ready"))return;
-        const r=canvas.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width*canvas.width,py=(ev.clientY-r.top)/r.height*canvas.height;
-        const tile=nearestTile(px,py);if(!tile){setStatus("Tippe auf eine Kachel innerhalb des Spielfelds.");return;}
-        selectedTile=tile;placeTower(tile.x,tile.z);
+      document.querySelectorAll(".upgrade-card").forEach(b=>b.addEventListener("click",()=>buyUpgrade(b.dataset.upgrade)));
+      gradeFilter.addEventListener("change",refillQuestions);
+      startButton.addEventListener("click",startWave);
+      pauseButton.addEventListener("click",()=>{
+        if(!document.fullscreenElement||phase!=="battle")return;
+        paused=!paused;updatePhase();setStatus(paused?"Staffel pausiert.":"Der Starfighter nimmt den Kampf wieder auf.");
       });
-      document.querySelectorAll(".tower-card").forEach(btn=>btn.addEventListener("click",()=>{
-        if(!document.fullscreenElement||phase==="battle"||phase==="research"||phase==="gameover")return;
-        chosenTower=btn.dataset.tower;
-        document.querySelectorAll(".tower-card").forEach(b=>b.classList.toggle("selected",b===btn));
-        buildHint.textContent=specs[chosenTower].name+" ausgewählt · kostet "+specs[chosenTower].cost+" Baupunkte. Klicke auf eine freie Kachel.";
-      }));
+      resetButton.addEventListener("click",()=>{if(document.fullscreenElement)resetGame();});
+      researchNext.addEventListener("click",()=>{
+        questionNo++;
+        if(questionNo<3){showQuestion();return;}
+        phase="ready";researchPanel.classList.remove("visible");updatePhase();
+        setStatus("Du hast "+buildPoints+" Upgrade-Punkte. Kaufe Ausrüstung im Hangar und starte dann Staffel "+(wave+1)+".");
+      });
       async function enterFullscreen(){
         if(gameRoot.requestFullscreen){
-          try{await gameRoot.requestFullscreen();fullscreenMessage.textContent="";}catch(e){fullscreenMessage.textContent="Der Vollbildmodus wurde vom Browser nicht freigegeben. Klicke erneut auf die Schaltfläche.";}
+          try{await gameRoot.requestFullscreen();fullscreenMessage.textContent="";}
+          catch(e){fullscreenMessage.textContent="Der Vollbildmodus wurde vom Browser nicht freigegeben. Klicke erneut auf die Schaltfläche.";}
         }else fullscreenMessage.textContent="Dieser Browser unterstützt den Vollbildmodus nicht. Bitte öffne die Seite in einem aktuellen Browser.";
       }
       fullscreenButton.addEventListener("click",enterFullscreen);
       document.addEventListener("fullscreenchange",()=>{
         const active=document.fullscreenElement===gameRoot;
         fullscreenGate.hidden=active;
-        if(!active&&phase==="battle"){paused=true;updatePhase();setStatus("Vollbild verlassen: Die Verteidigung ist pausiert. Kehre in den Vollbildmodus zurück, um fortzufahren.");}
-        else if(active&&phase==="battle"){paused=false;updatePhase();setStatus("Vollbild aktiv. Die Droidenwelle läuft weiter.");}
+        if(!active&&phase==="battle"){paused=true;updatePhase();setStatus("Vollbild verlassen: Staffel pausiert. Kehre in den Vollbildmodus zurück, um fortzufahren.");}
+        else if(active&&phase==="battle"){paused=false;updatePhase();setStatus("Vollbild aktiv. Der Starfighter setzt den Kampf fort.");}
       });
-      gradeFilter.addEventListener("change",refillQuestions);
-      startButton.addEventListener("click",startWave);
-      pauseButton.addEventListener("click",()=>{if(!document.fullscreenElement)return;if(phase==="battle"){paused=!paused;updatePhase();setStatus(paused?"Verteidigung pausiert.":"Die Verteidigung läuft weiter.");}});
-      resetButton.addEventListener("click",()=>{if(document.fullscreenElement)resetGame();});
-      researchNext.addEventListener("click",()=>{
-        if(questionNo<3){questionNo++;showQuestion();return;}
-        phase="ready";researchPanel.classList.remove("visible");updatePhase();
-        setStatus("Forschung abgeschlossen. Deine "+buildPoints+" Baupunkte bleiben erhalten. Kaufe Einheiten oder starte Welle "+(wave+1)+".");
-      });
+
       function startWave(){
         if(!document.fullscreenElement||gameOver)return;
-        if(wave>0)resizeField();
-        wave++;phase="battle";paused=false;
-        spawnLeft=5+wave*2;spawnTimer=.45;enemies=[];shots=[];particles=[];
-        updatePhase();setStatus("Welle "+wave+": "+spawnLeft+" Droiden nähern sich dem Außenposten.");
+        wave++;phase="battle";paused=false;spawnLeft=7+wave*3;spawnTimer=.45;enemies=[];shots=[];enemyShots=[];effects=[];
+        sectorFlash=.8;updatePhase();setStatus("Staffel "+wave+": "+spawnLeft+" Droiden nähern sich. Steuere deinen Jäger und feuere mit der Leertaste.");
         lastTime=performance.now();
       }
       function spawnEnemy(){
         const boss=wave%5===0&&spawnLeft===1;
-        const hp=(2+Math.floor((wave-1)*.7))*(boss?8:1);
-        enemies.push({id:++enemySerial,hp,maxHp:hp,progress:0,speed:(.78+Math.min(wave*.035,.65))*(boss?.52:1),kind:Math.floor(Math.random()*4),boss,damage:boss?4:1});
+        const kind=boss?"boss":Math.floor(Math.random()*3);
+        const size=boss?76:kind===2?54:42;
+        const hp=(2+Math.floor((wave-1)*.65))*(boss?10:1);
+        enemies.push({id:++enemySerial,x:70+Math.random()*(W-140),y:-size-Math.random()*100,size,hp,maxHp:hp,speed:(58+wave*8)*(boss?.56:1),kind,boss,fireTimer:1.2+Math.random()*1.8,phase:Math.random()*Math.PI*2,dead:false});
         spawnLeft--;
       }
-      function popParticles(x,z,color,count){
-        for(let i=0;i<count;i++)particles.push({x:x+(Math.random()-.5)*.24,z:z+(Math.random()-.5)*.24,h:12+Math.random()*30,life:.4+Math.random()*.55,max:1,size:2+Math.random()*4,color});
+      function addExplosion(x,y,color,count){
+        for(let i=0;i<count;i++)effects.push({x,y,vx:(Math.random()-.5)*190,vy:(Math.random()-.5)*190,life:.3+Math.random()*.55,max:.85,size:3+Math.random()*6,color});
       }
-      function updateBattle(dt){
+      function firePlayer(){
+        const level=player.weaponLevel;
+        const lanes=level===0?[0]:level===1?[-14,14]:level===2?[-24,0,24]:[-34,-12,12,34];
+        lanes.forEach(dx=>shots.push({x:player.x+dx,y:player.y-28,vx:dx*.28,vy:-650,damage:player.damage,color:"#66f1ff"}));
+        if(player.drone){
+          [-1,1].forEach(side=>shots.push({x:player.x+side*54,y:player.y-11,vx:side*25,vy:-560,damage:Math.max(1,player.damage-1),color:"#ffe66b"}));
+        }
+      }
+      function updateGamepad(){
+        if(!navigator.getGamepads)return;
+        const pads=navigator.getGamepads();let pad=null;
+        for(const p of pads)if(p&&p.connected){pad=p;break;}
+        gamepadFire=false;if(!pad)return;
+        const ax=pad.axes[0]||0,ay=pad.axes[1]||0;
+        player.move.left=player.move.left||ax<-.25||pad.buttons[14]?.pressed;
+        player.move.right=player.move.right||ax>.25||pad.buttons[15]?.pressed;
+        player.move.up=player.move.up||ay<-.25||pad.buttons[12]?.pressed;
+        player.move.down=player.move.down||ay>.25||pad.buttons[13]?.pressed;
+        gamepadFire=!!(pad.buttons[0]?.pressed||pad.buttons[7]?.pressed);
+      }
+      function update(dt,time){
         if(phase!=="battle"||paused||gameOver)return;
-        spawnTimer-=dt;
-        if(spawnLeft>0&&spawnTimer<=0){spawnEnemy();spawnTimer=Math.max(.42,1.02-wave*.018);}
-        enemies.forEach(e=>{e.progress+=dt*e.speed;});
-        for(const t of towers){
-          t.cooldown-=dt;if(t.cooldown>0)continue;
-          const spec=specs[t.type],pos={x:t.x,z:t.z};
-          const target=enemies.filter(e=>dist2(pos,enemyWorld(e))<=spec.range).sort((a,b)=>b.progress-a.progress)[0];
-          if(target){
-            const w=enemyWorld(target);target.hp-=spec.damage;
-            if(t.type==="heavy")enemies.forEach(e=>{if(e!==target&&dist2(enemyWorld(e),w)<.85)e.hp-=2;});
-            shots.push({x:t.x,z:t.z,ex:w.x,ez:w.z,life:.16,color:spec.color,big:t.type==="heavy"});
-            popParticles(w.x,w.z,spec.color,2);t.cooldown=spec.rate;
+        updateGamepad();
+        scroll+=dt*(100+wave*17);
+        player.invulnerable=Math.max(0,player.invulnerable-dt);
+        player.fireCooldown-=dt;
+        const m=player.move;
+        let dx=(m.right?1:0)-(m.left?1:0),dy=(m.down?1:0)-(m.up?1:0);
+        const norm=Math.hypot(dx,dy)||1;player.x+=dx/norm*player.speed*dt;player.y+=dy/norm*player.speed*dt;
+        player.x=Math.max(48,Math.min(W-48,player.x));player.y=Math.max(H*.56,Math.min(H-54,player.y));
+        if((m.fire||gamepadFire||m.space)&&player.fireCooldown<=0){firePlayer();player.fireCooldown=player.weaponLevel>=3?.19:.27;}
+        spawnTimer-=dt;if(spawnLeft>0&&spawnTimer<=0){spawnEnemy();spawnTimer=Math.max(.35,.8-wave*.012);}
+        for(const e of enemies){
+          e.phase+=dt*2;e.x+=Math.sin(e.phase)*dt*(40+wave*3);e.y+=e.speed*dt;
+          e.x=Math.max(e.size/2,Math.min(W-e.size/2,e.x));
+          e.fireTimer-=dt;if(e.fireTimer<=0&&e.y>20&&e.y<H*.58){enemyShots.push({x:e.x,y:e.y+e.size*.35,vx:(player.x-e.x)*.12,vy:190+wave*7,damage:1});e.fireTimer=e.boss?1.05:2.3+Math.random()*1.3;}
+          if(e.y>H-42){e.dead=true;hitPlayer(1);}
+        }
+        for(const s of shots){s.x+=s.vx*dt;s.y+=s.vy*dt;}
+        shots=shots.filter(s=>s.y>-20);
+        for(const s of enemyShots){s.x+=s.vx*dt;s.y+=s.vy*dt;}
+        enemyShots=enemyShots.filter(s=>s.y<H+20);
+        for(const s of shots){
+          for(const e of enemies){
+            if(e.dead||Math.abs(s.x-e.x)>e.size*.48||Math.abs(s.y-e.y)>e.size*.44)continue;
+            e.hp-=s.damage;s.dead=true;addExplosion(s.x,s.y,s.color,2);
+            if(e.hp<=0){e.dead=true;kills++;addExplosion(e.x,e.y,e.boss?"#ffce61":"#ff5868",e.boss?30:14);}
+            break;
           }
         }
-        for(const e of enemies){
-          if(e.hp<=0){const w=enemyWorld(e);e.dead=true;kills++;popParticles(w.x,w.z,"#ffce64",7);}
-          else if(e.progress>=routeLength()){
-            e.dead=true;
-            baseHP=Math.max(0,baseHP-e.damage);
-            popParticles(cols-1,rows-1,"#ff5262",9);
-            setStatus(e.boss?"Ein schwerer Droid hat den Außenposten getroffen!":"Ein Droide hat die Basis erreicht. Energieverlust!");
+        shots=shots.filter(s=>!s.dead);
+        for(const s of enemyShots){
+          if(Math.abs(s.x-player.x)<28&&Math.abs(s.y-player.y)<24){s.dead=true;hitPlayer(s.damage);}
+        }
+        enemyShots=enemyShots.filter(s=>!s.dead);
+        if(player.invulnerable<=0){
+          for(const e of enemies){
+            if(!e.dead&&Math.abs(e.x-player.x)<e.size*.45+20&&Math.abs(e.y-player.y)<e.size*.38+20){e.dead=true;addExplosion(e.x,e.y,"#ff6372",12);hitPlayer(1);break;}
           }
         }
         enemies=enemies.filter(e=>!e.dead);
-        shots.forEach(s=>s.life-=dt);shots=shots.filter(s=>s.life>0);
-        particles.forEach(p=>{p.life-=dt;p.h+=dt*25;});particles=particles.filter(p=>p.life>0);
+        for(const fx of effects){fx.x+=fx.vx*dt;fx.y+=fx.vy*dt;fx.life-=dt;}
+        effects=effects.filter(fx=>fx.life>0);
+        sectorFlash=Math.max(0,sectorFlash-dt);
         updateHud();
-        if(baseHP<=0){endGame();return;}
+        if(player.hull<=0){endGame();return;}
         if(spawnLeft===0&&enemies.length===0)beginResearch();
       }
+      function hitPlayer(damage){
+        if(player.invulnerable>0)return;
+        if(player.shields>0){player.shields--;player.invulnerable=1.1;addExplosion(player.x,player.y,"#67eaff",18);setStatus("Schildzelle verbraucht. Noch "+player.shields+" Schild(e) aktiv.");}
+        else{player.hull=Math.max(0,player.hull-damage);player.invulnerable=1.15;addExplosion(player.x,player.y,"#ff725f",18);setStatus("Treffer! Schiffshülle: "+player.hull+" von "+player.maxHull+".");}
+        updateHud();
+      }
       function beginResearch(){
-        phase="research";paused=false;questionNo=0;answerLocked=false;
-        researchPool=[];for(let i=0;i<3;i++)researchPool.push(nextQuiz());
+        phase="research";paused=false;questionNo=0;answerLocked=false;researchPool=[];
+        for(let i=0;i<3;i++)researchPool.push(nextQuiz());
         researchPanel.classList.add("visible");updatePhase();showQuestion();
-        setStatus("Welle "+wave+" abgewehrt. Jetzt folgen drei Fragen. Richtige Antworten geben jeweils 2 Baupunkte.");
+        setStatus("Staffel "+wave+" abgewehrt. Beantworte drei Fragen und sammle Punkte für den Hangar.");
       }
       function showQuestion(){
         researchNext.classList.remove("visible");
         if(questionNo>=3){
           researchTitle.textContent="Drei Fragen geschafft";
-          researchSub.textContent="Deine Baupunkte bleiben erhalten. Kaufe jetzt weitere Assets oder starte die nächste Welle.";
-          gradeBadge.textContent="Welle "+wave+" gesichert";
-          questionText.textContent="Das Spielfeld wird beim Start der nächsten Gegnerwelle größer.";
+          researchSub.textContent="Deine Upgrade-Punkte bleiben erhalten.";
+          gradeBadge.textContent="Staffel "+wave+" gesichert";
+          questionText.textContent="Öffne den Hangar, rüste deinen Starfighter aus und starte danach die nächste Staffel.";
           answers.innerHTML="";feedback.textContent="";
-          researchNext.textContent="Bauphase öffnen →";researchNext.classList.add("visible");return;
+          researchNext.textContent="Zum Hangar →";researchNext.classList.add("visible");return;
         }
         answerLocked=false;
         const q=researchPool[questionNo];
         gradeBadge.textContent="Klasse "+q.grade+" · "+q.topic;
-        researchTitle.textContent="Zwischen den Wellen · Frage "+(questionNo+1)+" von 3";
-        researchSub.textContent="Eine richtige Antwort bringt 2 Baupunkte für neue Verteidigungs-Assets.";
+        researchTitle.textContent="Zwischen den Staffeln · Frage "+(questionNo+1)+" von 3";
+        researchSub.textContent="Eine richtige Antwort bringt 2 Upgrade-Punkte.";
         questionText.textContent=q.q;feedback.textContent="Wähle die beste Antwort.";answers.innerHTML="";
         q.a.forEach((text,i)=>{
           const b=document.createElement("button");b.type="button";b.className="answer";
@@ -519,34 +448,183 @@ const questions = [
       function answerQuestion(index,button){
         if(answerLocked)return;
         const q=researchPool[questionNo];
-        if(index!==q.correct){
-          button.classList.add("wrong");button.disabled=true;feedback.textContent="Noch nicht. "+q.why;return;
-        }
+        if(index!==q.correct){button.classList.add("wrong");button.disabled=true;feedback.textContent="Noch nicht. "+q.why;return;}
         answerLocked=true;buildPoints+=2;
         answers.querySelectorAll("button").forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add("correct");});
-        updateHud();feedback.textContent="Richtig! +2 Baupunkte. Nutze sie für günstige Abfangdroiden oder spare für ein schweres Geschütz.";
+        updateHud();feedback.textContent="Richtig! +2 Upgrade-Punkte. Sammle weitere Punkte für stärkere Waffen oder investiere in günstige Extras.";
         researchNext.textContent=questionNo<2?"Nächste Frage →":"Ergebnisse ansehen →";
         researchNext.classList.add("visible");
       }
       function endGame(){
-        gameOver=true;phase="gameover";paused=false;updatePhase();researchPanel.classList.remove("visible");
-        setStatus("Der Außenposten ist gefallen. Du hast "+wave+" Wellen überstanden und "+kills+" Droiden abgewehrt. Neustart für einen neuen Verteidigungsplan.");
+        gameOver=true;phase="gameover";paused=false;updatePhase();
+        setStatus("Dein Sternenjäger ist beschädigt. Du hast "+wave+" Staffeln überstanden und "+kills+" Droiden abgeschossen. Neustart für einen neuen Flug.");
       }
       function resetGame(){
-        wave=0;cols=9;rows=7;baseMax=15;baseHP=15;buildPoints=6;kills=0;
-        towers=[];enemies=[];shots=[];particles=[];chosenTower="scout";phase="build";paused=false;gameOver=false;
-        spawnLeft=0;spawnTimer=0;enemySerial=0;questionNo=0;researchPool=[];answerLocked=false;usedReset();
-        document.querySelectorAll(".tower-card").forEach(b=>b.classList.toggle("selected",b.dataset.tower==="scout"));
-        researchPanel.classList.remove("visible");upgradeList.innerHTML="";buildHint.textContent="Abfangdroide ausgewählt. Klicke auf eine freie Plattformkachel.";
-        buildRoute();updatePhase();setStatus("Platziere Einheiten und starte danach die erste Gegnerwelle. Du hast 6 Baupunkte.");drawBoard();
+        wave=0;buildPoints=4;kills=0;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.hull=5;player.maxHull=5;player.invulnerable=0;player.fireCooldown=0;
+        enemies=[];shots=[];enemyShots=[];effects=[];spawnLeft=0;spawnTimer=0;enemySerial=0;questionNo=0;researchPool=[];answerLocked=false;paused=false;gameOver=false;phase="hangar";
+        Object.keys(player.move).forEach(k=>player.move[k]=false);
+        researchPanel.classList.remove("visible");upgradeTags.innerHTML="";
+        updatePhase();setStatus("Im Hangar hast du 4 Upgrade-Punkte. Starte die erste Staffel, wenn dein Jäger bereit ist.");
       }
-      function usedReset(){selectedTile=null;}
+      function drawBackground(dt){
+        ctx.fillStyle="#070b15";ctx.fillRect(0,0,W,H);
+        const fog=ctx.createRadialGradient(W*.72,H*.24,15,W*.72,H*.24,520);fog.addColorStop(0,"rgba(92,45,131,.32)");fog.addColorStop(1,"rgba(92,45,131,0)");ctx.fillStyle=fog;ctx.fillRect(0,0,W,H);
+        const blueFog=ctx.createRadialGradient(W*.2,H*.62,10,W*.2,H*.62,450);blueFog.addColorStop(0,"rgba(23,103,145,.24)");blueFog.addColorStop(1,"rgba(23,103,145,0)");ctx.fillStyle=blueFog;ctx.fillRect(0,0,W,H);
+        // large distant planet
+        const planet=ctx.createRadialGradient(1030,152,8,1050,160,145);planet.addColorStop(0,"#d4c8ee");planet.addColorStop(.38,"#776fa5");planet.addColorStop(.78,"#3d4167");planet.addColorStop(1,"#1b243d");
+        ctx.fillStyle=planet;ctx.beginPath();ctx.arc(1050,158,132,0,Math.PI*2);ctx.fill();
+        ctx.strokeStyle="rgba(178,213,255,.32)";ctx.lineWidth=7;ctx.beginPath();ctx.ellipse(1050,160,188,35,-.2,0,Math.PI*2);ctx.stroke();
+        stars.forEach(s=>{s.y+=s.speed*dt*(1+wave*.08);if(s.y>H+8){s.y=-8;s.x=Math.random()*W;}
+          ctx.fillStyle=s.color;ctx.globalAlpha=s.a;
+          if(phase==="battle"&&s.speed>100){ctx.fillRect(s.x,s.y,2,Math.max(4,s.speed*.035));}
+          else ctx.fillRect(s.x,s.y,s.size,s.size);
+        });ctx.globalAlpha=1;
+        // distant patrol silhouettes
+        for(let i=0;i<3;i++){const x=((stars[i*5].x+scroll*(.12+i*.04))%(W+180))-80,y=105+i*78;drawDistantShip(x,y,.42);}
+      }
+      function drawDistantShip(x,y,scale){
+        ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.fillStyle="rgba(150,185,211,.28)";
+        ctx.beginPath();ctx.moveTo(-44,0);ctx.lineTo(-16,-7);ctx.lineTo(-8,-18);ctx.lineTo(7,-18);ctx.lineTo(17,-7);ctx.lineTo(46,0);ctx.lineTo(15,7);ctx.lineTo(8,18);ctx.lineTo(-8,18);ctx.lineTo(-16,7);ctx.closePath();ctx.fill();ctx.restore();
+      }
+      function drawShip(x,y,scale,team,blink){
+        ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+        const ally=team==="ally",hull=ally?"#dce4e8":"#b9c1cb",wing=ally?"#748395":"#586270",glow=ally?"#5ceaff":"#ff5368";
+        if(blink&&Math.floor(performance.now()/90)%2===0){ctx.restore();return;}
+        ctx.fillStyle=wing;
+        // wings and stabilizers
+        ctx.beginPath();ctx.moveTo(-8,-20);ctx.lineTo(-48,-34);ctx.lineTo(-40,-4);ctx.lineTo(-21,15);ctx.lineTo(-9,12);ctx.closePath();ctx.fill();
+        ctx.beginPath();ctx.moveTo(8,-20);ctx.lineTo(48,-34);ctx.lineTo(40,-4);ctx.lineTo(21,15);ctx.lineTo(9,12);ctx.closePath();ctx.fill();
+        ctx.fillStyle=ally?"#aebac7":"#e36a71";
+        ctx.fillRect(-47,-34,11,8);ctx.fillRect(36,-34,11,8);
+        ctx.fillStyle=hull;ctx.beginPath();ctx.moveTo(0,-50);ctx.lineTo(13,-22);ctx.lineTo(13,17);ctx.lineTo(0,28);ctx.lineTo(-13,17);ctx.lineTo(-13,-22);ctx.closePath();ctx.fill();
+        ctx.fillStyle=ally?"#60758b":"#272b38";ctx.fillRect(-8,-17,16,24);
+        ctx.fillStyle=ally?"#69dfff":"#ff6c66";ctx.fillRect(-5,-13,10,14);
+        ctx.fillStyle=glow;ctx.fillRect(-11,20,7,9);ctx.fillRect(4,20,7,9);
+        ctx.fillStyle="#fff";ctx.fillRect(-3,-43,6,6);ctx.restore();
+      }
+      function drawBoss(e){
+        const x=e.x,y=e.y,s=e.size;
+        ctx.fillStyle="#461b35";ctx.beginPath();ctx.moveTo(x,y-s*.45);ctx.lineTo(x+s*.5,y-s*.25);ctx.lineTo(x+s*.68,y+s*.05);ctx.lineTo(x+s*.42,y+s*.3);ctx.lineTo(x+s*.18,y+s*.2);ctx.lineTo(x,y+s*.42);ctx.lineTo(x-s*.18,y+s*.2);ctx.lineTo(x-s*.42,y+s*.3);ctx.lineTo(x-s*.68,y+s*.05);ctx.lineTo(x-s*.5,y-s*.25);ctx.closePath();ctx.fill();
+        ctx.fillStyle="#a6314c";ctx.fillRect(x-s*.5,y-s*.15,s,12);ctx.fillStyle="#ff5c68";ctx.fillRect(x-s*.13,y-s*.12,s*.26,8);
+        ctx.fillStyle="#111";ctx.fillRect(x-s*.28,y-s*.56,s*.56,5);ctx.fillStyle="#67eaff";ctx.fillRect(x-s*.27,y-s*.55,s*.54*Math.max(0,e.hp/e.maxHp),3);
+        ctx.fillStyle="#fff";ctx.font="900 12px Montserrat, sans-serif";ctx.textAlign="center";ctx.fillText("BOSS",x,y-s*.68);
+      }
+      function drawPlayer(){
+        if(player.invulnerable>0&&Math.floor(performance.now()/85)%2===0)return;
+        if(player.shields>0){ctx.strokeStyle="rgba(92,233,255,.5)";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(player.x,player.y,50,59,0,0,Math.PI*2);ctx.stroke();}
+        drawShip(player.x,player.y,1.12,"ally",false);
+        if(player.drone){drawShip(player.x-65,player.y+12,.58,"ally",false);drawShip(player.x+65,player.y+12,.58,"ally",false);}
+      }
+      function draw(){
+        const now=performance.now();drawBackground(.016);
+        // UI frame inside the flight screen
+        ctx.fillStyle="rgba(7,12,22,.72)";ctx.fillRect(18,16,236,48);
+        ctx.fillStyle="#62e8ff";ctx.font="900 15px Montserrat, sans-serif";ctx.textAlign="left";
+        ctx.fillText("FLUGSEKTOR "+String(wave||1).padStart(2,"0"),31,36);
+        ctx.fillStyle="#e9f1fb";ctx.font="800 11px Montserrat, sans-serif";ctx.fillText("UPGRADE-PUNKTE "+buildPoints,31,53);
+        if(phase==="battle"){
+          enemies.forEach(e=>{if(e.boss)drawBoss(e);else drawShip(e.x,e.y,.78+e.kind*.12,"enemy",false);
+            if(!e.boss){ctx.fillStyle="#1d2330";ctx.fillRect(e.x-e.size*.5,e.y-e.size*.64,e.size,4);ctx.fillStyle="#ff5b69";ctx.fillRect(e.x-e.size*.49,e.y-e.size*.63,(e.size-2)*Math.max(0,e.hp/e.maxHp),2);}
+          });
+          shots.forEach(s=>{ctx.save();ctx.shadowBlur=14;ctx.shadowColor=s.color;ctx.fillStyle=s.color;ctx.fillRect(s.x-2,s.y-11,4,18);ctx.restore();});
+          enemyShots.forEach(s=>{ctx.save();ctx.shadowBlur=12;ctx.shadowColor="#ff455d";ctx.fillStyle="#ff5867";ctx.fillRect(s.x-3,s.y-4,6,12);ctx.restore();});
+          if(player.drone){/* escort craft drawn with the player */}
+          drawPlayer();
+          ctx.fillStyle="rgba(9,13,23,.66)";ctx.fillRect(W-188,18,168,39);
+          ctx.fillStyle="#ffce00";ctx.textAlign="right";ctx.font="900 12px Montserrat, sans-serif";ctx.fillText("DROIDEN "+(kills),W-30,43);
+        }else{
+          drawPlayer();
+          ctx.fillStyle="rgba(7,12,22,.78)";ctx.fillRect(W*.5-260,H*.5-70,520,140);
+          ctx.strokeStyle="#62e8ff";ctx.strokeRect(W*.5-260,H*.5-70,520,140);
+          ctx.textAlign="center";ctx.fillStyle="#ffce00";ctx.font="900 27px Montserrat, sans-serif";
+          const title=phase==="gameover"?"JÄGER BESCHÄDIGT":phase==="research"?"STAFFEL ABGEWEHRT":phase==="ready"?"HANGAR · AUFRÜSTEN":"HANGAR · STARTKLAR";
+          ctx.fillText(title,W/2,H/2-13);
+          ctx.fillStyle="#e5edf8";ctx.font="700 15px Montserrat, sans-serif";
+          const sub=phase==="gameover"?"Neustart für einen neuen Flug":phase==="research"?"Drei Deutschfragen · Upgrade-Punkte sammeln":phase==="ready"?"Ausrüstung wählen, dann nächste Staffel starten":"Rüste deinen Sternenjäger aus und starte die Staffel";
+          ctx.fillText(sub,W/2,H/2+21);
+        }
+        if(sectorFlash>0){ctx.globalAlpha=sectorFlash*.22;ctx.fillStyle="#d8f8ff";ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
+        effects.forEach(fx=>{ctx.globalAlpha=Math.max(0,fx.life/fx.max);ctx.fillStyle=fx.color;ctx.fillRect(fx.x,fx.y,fx.size,fx.size);});ctx.globalAlpha=1;
+      }
       function frame(time){
         const dt=Math.min(.05,Math.max(0,(time-lastTime)/1000));lastTime=time;
-        updateBattle(dt);drawBoard();requestAnimationFrame(frame);
+        if(phase==="battle"&&!paused)update(dt,time);
+        else{scroll+=dt*26;stars.forEach(s=>{s.y+=s.speed*dt*.2;if(s.y>H)s.y=0;});}
+        draw();requestAnimationFrame(frame);
       }
-      for(let i=0;i<145;i++)stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+1,tw:Math.random()*10});
-      gradeFilter.value="all";refillQuestions();buildRoute();updatePhase();drawBoard();lastTime=performance.now();requestAnimationFrame(frame);
+      function keyChange(ev,on){
+        const k=ev.key.toLowerCase(),map={arrowleft:"left",a:"left",arrowright:"right",d:"right",arrowup:"up",w:"up",arrowdown:"down",s:"down"," ":"space"};
+        if(map[k]){ev.preventDefault();player.move[map[k]]=on;}
+      }
+      document.addEventListener("keydown",ev=>{if(document.fullscreenElement&&phase==="battle")keyChange(ev,true);});
+      document.addEventListener("keyup",ev=>keyChange(ev,false));
+      window.addEventListener("blur",()=>Object.keys(player.move).forEach(k=>player.move[k]=false));
+      canvas.addEventListener("pointermove",ev=>{
+        if(!document.fullscreenElement||phase!=="battle")return;
+        const r=canvas.getBoundingClientRect();player.x=(ev.clientX-r.left)/r.width*W;player.x=Math.max(48,Math.min(W-48,player.x));
+        if(ev.pointerType==="touch"){player.y=(ev.clientY-r.top)/r.height*H;player.y=Math.max(H*.56,Math.min(H-54,player.y));}
+      });
+      canvas.addEventListener("pointerdown",ev=>{
+        if(!document.fullscreenElement||phase!=="battle")return;
+        canvas.setPointerCapture?.(ev.pointerId);
+        if(ev.pointerType==="touch"){touchPointer=true;player.move.fire=true;}
+      });
+      canvas.addEventListener("pointerup",()=>{touchPointer=false;player.move.fire=false;});
+      canvas.addEventListener("pointercancel",()=>{touchPointer=false;player.move.fire=false;});
+      document.querySelectorAll("[data-control]").forEach(button=>{
+        const control=button.dataset.control;
+        button.addEventListener("pointerdown",ev=>{ev.preventDefault();if(!document.fullscreenElement)return;player.move[control]=true;button.setPointerCapture?.(ev.pointerId);});
+        const release=()=>{player.move[control]=false;};
+        button.addEventListener("pointerup",release);button.addEventListener("pointercancel",release);button.addEventListener("lostpointercapture",release);
+      });
+
+      function beginResearch(){
+        phase="research";paused=false;questionNo=0;answerLocked=false;researchPool=[];
+        for(let i=0;i<3;i++)researchPool.push(nextQuiz());
+        researchPanel.classList.add("visible");updatePhase();showQuestion();
+        setStatus("Staffel "+wave+" abgewehrt. Drei Deutschfragen sichern Upgrade-Punkte für deinen Jäger.");
+      }
+      function showQuestion(){
+        researchNext.classList.remove("visible");
+        if(questionNo>=3){
+          researchTitle.textContent="Drei Fragen geschafft";
+          researchSub.textContent="Deine Upgrade-Punkte bleiben erhalten.";
+          gradeBadge.textContent="Staffel "+wave+" gesichert";
+          questionText.textContent="Öffne den Hangar, rüste deinen Starfighter aus und starte danach die nächste Staffel.";
+          answers.innerHTML="";feedback.textContent="";
+          researchNext.textContent="Zum Hangar →";researchNext.classList.add("visible");return;
+        }
+        answerLocked=false;const q=researchPool[questionNo];
+        gradeBadge.textContent="Klasse "+q.grade+" · "+q.topic;
+        researchTitle.textContent="Zwischen den Staffeln · Frage "+(questionNo+1)+" von 3";
+        researchSub.textContent="Eine richtige Antwort bringt 2 Upgrade-Punkte.";
+        questionText.textContent=q.q;feedback.textContent="Wähle die beste Antwort.";answers.innerHTML="";
+        q.a.forEach((text,i)=>{
+          const b=document.createElement("button");b.type="button";b.className="answer";
+          b.textContent=String.fromCharCode(65+i)+") "+text;b.addEventListener("click",()=>answerQuestion(i,b));answers.append(b);
+        });
+      }
+      function answerQuestion(index,button){
+        if(answerLocked)return;const q=researchPool[questionNo];
+        if(index!==q.correct){button.classList.add("wrong");button.disabled=true;feedback.textContent="Noch nicht. "+q.why;return;}
+        answerLocked=true;buildPoints+=2;
+        answers.querySelectorAll("button").forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add("correct");});
+        updateHud();feedback.textContent="Richtig! +2 Upgrade-Punkte. Spar für starke Waffen oder wähle günstige Extras.";
+        researchNext.textContent=questionNo<2?"Nächste Frage →":"Ergebnisse ansehen →";researchNext.classList.add("visible");
+      }
+      function endGame(){
+        gameOver=true;phase="gameover";paused=false;updatePhase();
+        setStatus("Dein Sternenjäger ist beschädigt. Du hast "+wave+" Staffeln überstanden und "+kills+" Droiden abgeschossen. Neustart für einen neuen Flug.");
+      }
+      function resetGame(){
+        wave=0;buildPoints=4;kills=0;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.hull=5;player.maxHull=5;player.invulnerable=0;player.fireCooldown=0;
+        enemies=[];shots=[];enemyShots=[];effects=[];spawnLeft=0;spawnTimer=0;enemySerial=0;questionNo=0;researchPool=[];answerLocked=false;paused=false;gameOver=false;phase="hangar";
+        Object.keys(player.move).forEach(k=>player.move[k]=false);
+        researchPanel.classList.remove("visible");upgradeTags.innerHTML="";updatePhase();
+        setStatus("Im Hangar hast du 4 Upgrade-Punkte. Starte die erste Staffel, wenn dein Jäger bereit ist.");
+      }
+      for(let i=0;i<130;i++)stars.push({x:Math.random()*W,y:Math.random()*H,size:Math.random()*2+1,speed:26+Math.random()*160,a:.25+Math.random()*.75,color:Math.random()<.14?"#8aeaff":"#fff"});
+      gradeFilter.value="all";refillQuestions();updatePhase();lastTime=performance.now();requestAnimationFrame(frame);
     })();
   </script>
 </body>
