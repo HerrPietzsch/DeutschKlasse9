@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#ffce00">
   <meta name="description" content="Unterrichtsstunde zu Verantwortung, Mitläufertum und Schuld in Max Frischs Andorra.">
   <title>Wer trägt Verantwortung für Andris Schicksal? · Deutsch Klasse 9</title>
-  <link rel="stylesheet" href="site.css?v=20261202c">
-  <script src="site.js?v=20261202c" defer></script>
+  <link rel="stylesheet" href="site.css?v=20261202d">
+  <script src="site.js?v=20261202d" defer></script>
   <style>
     .lesson-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 18px}
     .lesson-tags{display:flex;flex-wrap:wrap;gap:8px}
@@ -19,7 +19,15 @@
     .lesson-deck .slide{min-height:410px;border-radius:0}
     .lesson-deck .slide-cover{min-height:480px}
     .lesson-deck .slide h1,.lesson-deck .slide h2{max-width:1000px}
-    .lesson-deck .slide-content{max-width:1200px}
+    .lesson-deck .slide-content{max-width:1320px}
+    .lesson-deck .slide-lead{font-size:clamp(1.3rem,2vw,1.9rem);line-height:1.5}
+    .lesson-deck .task-box p{font-size:clamp(1.25rem,1.65vw,1.7rem);line-height:1.55}
+    .lesson-deck .task-label{font-size:.92rem}
+    .lesson-deck .route-question{font-size:clamp(1.35rem,2vw,1.9rem)}
+    .lesson-deck .figure-card p,.lesson-deck .judgement-grid div{font-size:1.15rem;line-height:1.5}
+    .lesson-deck .slide-footer{font-size:.95rem}
+    .presentation-active .lesson-deck .task-box p{font-size:clamp(1.5rem,2vw,2.2rem)}
+    .presentation-active .lesson-deck .figure-card p,.presentation-active .lesson-deck .judgement-grid div{font-size:clamp(1.2rem,1.6vw,1.7rem)}
     .slide-aside .aside-word{font-size:clamp(1.3rem,2.7vw,2.8rem)}
     .blooket-logo{display:block;width:min(100%,360px);height:auto;margin:8px auto 22px}
     .task-box p:last-child{margin-bottom:0}
@@ -91,7 +99,7 @@
       </section>
 
       <section class="slide slide-white" data-slide aria-labelledby="slide-blooket">
-        <header class="slide-head"><span class="phase-number">1</span><span class="phase-label">Einstieg · Vorwissen aktivieren</span></header>
+        
         <div class="slide-content">
           <p class="slide-kicker">Dein Wissen zu Andorra</p>
           <h2 id="slide-blooket">Leseaufträge im Schnellcheck</h2>
@@ -99,37 +107,36 @@
           <div class="task-box"><span class="task-label">Aufgabe</span><p>Öffne das Blooket und beantworte die Fragen. (EA. 7 Min.)</p><a class="blooket-button" href="https://play.blooket.com/host?id=6b0ff94d8a5216aa5f8a0bbf" target="_blank" rel="noopener noreferrer">Blooket starten ↗</a></div>
         </div>
         <aside class="slide-aside slide-aside-note"><img class="blooket-logo" src="assets/blooket-logo.webp" alt="Blooket"></aside>
-        <p class="slide-footer">Einstieg · maximal 7 Minuten</p>
+        <p class="slide-footer">Blooket · maximal 7 Minuten</p>
       </section>
 
       <section class="slide slide-yellow" data-slide aria-labelledby="slide-route">
-        <header class="slide-head"><span class="phase-number">2</span><span class="phase-label">Zielorientierung · Arbeitsweg entwickeln</span></header>
+        
         <div class="slide-content">
           <p class="slide-kicker">Wie kommen wir zu einem begründeten Urteil?</p>
           <h2 id="slide-route">Unser Weg zur Antwort</h2>
-          <div class="route-question">Schau dir die Stundenfrage an. Welche Schritte müssen wir absolvieren, damit wir sie am Ende richtig beantworten können?</div>
+          <div class="task-box"><span class="task-label">Stundenfrage</span><p>Wer trägt die größte Verantwortung: der Lehrer, die Andorraner oder die Soldaten?</p></div><div class="route-question">Schau dir die Stundenfrage an. Welche Schritte müssen wir absolvieren, damit wir sie am Ende richtig beantworten können?</div>
           <div class="task-box"><span class="task-label">Aufgabe</span><p>Schlage einen Arbeitsweg mit mindestens drei Schritten vor. Entwickelt daraus gemeinsam eine Schrittfolge und haltet sie fest. Nutzt sie am Ende, um eure Antwort zu prüfen. (UG. 4 Min.)</p></div>
         </div>
         <aside class="slide-aside"><span class="aside-word">FRAGE<br>→ WEG<br>→ URTEIL</span><span class="aside-note">Welche Zwischenschritte brauchen wir?</span></aside>
-        <p class="slide-footer">Zielorientierung · UG</p>
+        <p class="slide-footer">Arbeitsweg gemeinsam entwickeln</p>
       </section>
 
       <section class="slide slide-black" data-slide aria-labelledby="slide-criteria">
-        <header class="slide-head"><span class="phase-number">3</span><span class="phase-label">Vermittlung · Verantwortungskriterien erschließen</span></header>
+        
         <div class="slide-content">
           <p class="slide-kicker">Offenes Unterrichtsgespräch</p>
           <h2 id="slide-criteria">Woran lässt sich Verantwortung beurteilen?</h2>
           <div class="route-question">Welche Fragen sollten wir an jede Figur stellen, bevor wir die Verantwortung gewichten?</div>
           <div class="task-box"><span class="task-label">Aufgabe</span><p>Schlage Fragen und Kriterien vor. Vergleicht eure Vorschläge und einigt euch auf drei Kriterien, die wir bei allen Figuren anwenden können. (UG. 5 Min.)</p></div>
-          <div class="open-prompts"><span>Wissen?</span><span>Handlungsspielraum?</span><span>Handeln oder Schweigen?</span><span>Folgen?</span></div>
-          <details class="criteria-hint"><summary>Nur bei Bedarf: mögliche Denkimpulse</summary><p>Was wusste die Figur? Welche Alternativen hatte sie? Was tat oder unterließ sie? Welche Folgen hatte das für Andri?</p></details>
+
         </div>
         <aside class="slide-aside"><span class="aside-word">KRITERIEN<br>GEMEINSAM<br>ENTWICKELN</span><span class="aside-note">Erst Vorschläge sammeln, dann ordnen und festhalten.</span></aside>
-        <p class="slide-footer">UG · Ergebnisse als gemeinsame Prüfkriterien sichern</p>
+        <p class="slide-footer">Gemeinsame Prüfkriterien festhalten</p>
       </section>
 
       <section class="slide slide-white" data-slide aria-labelledby="slide-compare">
-        <header class="slide-head"><span class="phase-number">4</span><span class="phase-label">Verarbeitung I · Belege untersuchen und vergleichen</span></header>
+        
         <div class="slide-content">
           <p class="slide-kicker">Vergleiche die Verantwortung der Figuren</p>
           <h2 id="slide-compare">Was wussten sie – was hätten sie tun können?</h2>
@@ -141,11 +148,11 @@
           </div>
         </div>
         <aside class="slide-aside"><span class="aside-word">TEXTBELEG<br>+ KRITERIUM</span><span class="aside-note">Markiere eine Stelle im Text, die deine Deutung wirklich trägt.</span></aside>
-        <p class="slide-footer">Vergleich · fünftes, achtes und elftes Bild</p>
+        <p class="slide-footer">Textgrundlage · Bilder 5, 8 und 11</p>
       </section>
 
       <section class="slide slide-yellow" data-slide aria-labelledby="slide-judgement">
-        <header class="slide-head"><span class="phase-number">5</span><span class="phase-label">Verarbeitung II · Abwägen und urteilen</span></header>
+        
         <div class="slide-content">
           <p class="slide-kicker">Formuliere und verteidige dein Urteil</p>
           <h2 id="slide-judgement">Wer trägt den größten Anteil?</h2>
@@ -161,7 +168,7 @@
       </section>
 
       <section class="slide slide-black" data-slide aria-labelledby="slide-exit">
-        <header class="slide-head"><span class="phase-number">6</span><span class="phase-label">Sicherung · Stundenfrage beantworten</span></header>
+        
         <div class="slide-content">
           <p class="slide-kicker">Beantworte die Stundenfrage</p>
           <h2 id="slide-exit">Welches Urteil trägt dein Beleg?</h2>
@@ -169,7 +176,7 @@
           <div class="check-list"><p><b>✓</b> Ich gewichte die Verantwortung.</p><p><b>✓</b> Ich belege meine Deutung mit dem Drama.</p><p><b>✓</b> Ich berücksichtige ein Gegenargument.</p></div>
         </div>
         <aside class="slide-aside"><span class="aside-word">MEIN<br>URTEIL<br>IN 4 BAUSTEINEN</span><span class="aside-note">Urteil · Kriterium · Beleg · Gegenargument</span></aside>
-        <p class="slide-footer">Einzelarbeit · 5 Minuten</p>
+        <p class="slide-footer">Abschlussantwort · 5 Minuten</p>
       </section>
     </div>
     <div class="deck-controls" data-controls hidden aria-label="Präsentationssteuerung">
