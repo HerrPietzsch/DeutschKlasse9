@@ -88,6 +88,7 @@
     { name:"wheel", label:"Glücksrad", icon:"◉" }
   ];
   const exitButton = controls.querySelector("[data-exit]");
+  if (exitButton) { exitButton.textContent = "Beenden"; exitButton.setAttribute("aria-label", "Präsentation beenden"); }
   specs.forEach(spec => {
     const button = document.createElement("button");
     button.type = "button";
