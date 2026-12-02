@@ -421,7 +421,7 @@ const questions = [
       }));
       async function enterFullscreen(){
         if(gameRoot.requestFullscreen){
-          try{await gameRoot.requestFullscreen({navigationUI:"hide"});fullscreenMessage.textContent="";}catch(e){fullscreenMessage.textContent="Der Vollbildmodus wurde vom Browser nicht freigegeben. Klicke erneut auf die Schaltfläche.";}
+          try{await gameRoot.requestFullscreen();fullscreenMessage.textContent="";}catch(e){fullscreenMessage.textContent="Der Vollbildmodus wurde vom Browser nicht freigegeben. Klicke erneut auf die Schaltfläche.";}
         }else fullscreenMessage.textContent="Dieser Browser unterstützt den Vollbildmodus nicht. Bitte öffne die Seite in einem aktuellen Browser.";
       }
       fullscreenButton.addEventListener("click",enterFullscreen);
