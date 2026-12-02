@@ -173,7 +173,7 @@
         {grade:5,topic:"Märchen",q:"Welcher Satz klingt typisch für ein Märchen?",a:["Am nächsten Dienstag beginnt der Unterricht.","Es war einmal ein König.","Laut Wetterbericht regnet es."],correct:1,why:"„Es war einmal“ ist eine typische Märcheneinleitung."},
         {grade:5,topic:"Rechtschreibung",q:"Welches Wort ist richtig geschrieben?",a:["Fahrrad","Farrad","Fahrradt"],correct:0,why:"Das Wort wird mit h und doppeltem r geschrieben: Fahrrad."},
         {grade:6,topic:"Wortarten",q:"Welches Wort ist ein Adjektiv?",a:["springen","leuchtend","Laterne"],correct:1,why:"„Leuchtend“ beschreibt eine Eigenschaft."},
-        {grade:6,topic:"Zeitformen",q:"In welcher Zeitform steht „Wir lasen ein spannendes Buch“?",a:["Präsens","Präteritum","Futur I"],correct:1,why:"„L asen“ ist die Präteritumform von „lesen“."},
+        {grade:6,topic:"Zeitformen",q:"In welcher Zeitform steht „Wir lasen ein spannendes Buch“?",a:["Präsens","Präteritum","Futur I"],correct:1,why:"„Lasen“ ist die Präteritumform von „lesen“."},
         {grade:6,topic:"Direkte Rede",q:"Welche Zeichensetzung ist richtig?",a:["Mila sagt: „Ich komme später.“","Mila sagt „Ich komme später“.","Mila sagt, „Ich komme später.“"],correct:0,why:"Vor der wörtlichen Rede steht hier ein Doppelpunkt; der Satzpunkt steht in den Anführungszeichen."},
         {grade:6,topic:"Zusammenfassen",q:"Was gehört in eine sachliche Inhaltsangabe?",a:["Die wichtigsten Ereignisse in eigenen Worten","Jede Einzelheit und jede wörtliche Rede","Die persönliche Bewertung aller Figuren"],correct:0,why:"Eine Inhaltsangabe fasst die wesentlichen Ereignisse knapp und sachlich zusammen."},
         {grade:7,topic:"Satzgefüge",q:"Wo muss ein Komma stehen?",a:["Ich hoffe dass du kommst.","Ich hoffe, dass du kommst.","Ich, hoffe dass du kommst."],correct:1,why:"Nebensätze werden mit Komma vom Hauptsatz abgetrennt."},
@@ -312,7 +312,7 @@
         updateStats();draw();
       });
       startButton.addEventListener("click",()=>{
-        if(finished)return;
+        if(finished)resetGame();
         running=true;startButton.disabled=true;startButton.textContent="● Gruppe unterwegs";
         gameStatus.textContent="Die Wortwanderer sind unterwegs. Fehlt noch ein Weg, warten sie am Hindernis.";
         lastTime=0;
@@ -371,9 +371,11 @@
       }
       function drawGround(){
         ctx.fillStyle="#2e3b32";
-        ctx.fillRect(0,FLOOR,W,H-FLOOR);
+        ctx.fillRect(0,FLOOR,GAP_A,H-FLOOR);
+        ctx.fillRect(GAP_B,FLOOR,W-GAP_B,H-FLOOR);
+        ctx.fillStyle="#3b5660";ctx.fillRect(GAP_A,FLOOR,GAP_B-GAP_A,H-FLOOR);
         ctx.fillStyle="#829047";
-        ctx.fillRect(0,FLOOR-8,GAP_A,FLOOR?8:8);
+        ctx.fillRect(0,FLOOR-8,GAP_A,8);
         ctx.fillRect(GAP_B,FLOOR-8,W-GAP_B,8);
         ctx.fillStyle="#556847";
         for(let x=0;x<W;x+=24){if((x<GAP_A||x>GAP_B)&&!(x>WALL_A-2&&x<WALL_B+2))ctx.fillRect(x,FLOOR+7,13,5);}
