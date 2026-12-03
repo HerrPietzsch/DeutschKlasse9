@@ -504,7 +504,6 @@
     #gameRoot .topbar-title{font-size:clamp(1rem,1.35vw,1.3rem)}
     #gameRoot .topbar-crumb{font-size:clamp(.72rem,.9vw,.9rem)}
         #gameRoot:fullscreen .topbar{min-height:74px}
-    #gameRoot:fullscreen #battleCanvas{max-height:calc(100vh - 265px)}
     .highscore-box{margin-top:12px;padding:10px;border:1px solid rgba(101,232,255,.25);background:#091321}
     .highscore-box h3{margin:0 0 8px;color:#dff7ff;font-size:.88rem;letter-spacing:.08em;text-transform:uppercase}
     .highscore-entry{display:flex;gap:6px}
@@ -516,7 +515,7 @@
     .highscore-list li{display:flex;justify-content:space-between;gap:8px;color:#d7e6f4;font-size:.74rem}
     .highscore-list li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .highscore-list li strong{color:#ffc857;white-space:nowrap}
-    @media(max-width:680px){#gameRoot:fullscreen .topbar{min-height:60px;padding-inline:10px}#gameRoot:fullscreen #battleCanvas{max-height:calc(100vh - 285px)}}
+    @media(max-width:680px){#gameRoot:fullscreen .topbar{min-height:60px;padding-inline:10px}}
     /* Keep the campaign controls above the full-screen battlefield. */
     #gameRoot:fullscreen .topbar{
       position:absolute;z-index:30;top:0;left:0;right:0;height:48px;min-height:48px;
@@ -531,12 +530,19 @@
       min-height:36px;padding:6px 11px;font-size:.72rem;line-height:1.15
     }
     #gameRoot:fullscreen .control-row select{max-width:170px}
+    #gameRoot:fullscreen .launch-hint{
+      display:inline-flex;align-items:center;min-height:36px;padding:0 12px;
+      border-left:2px solid #65e8ff;color:#c7f7ff;font:800 .7rem "Courier New",monospace;
+      letter-spacing:.08em;text-shadow:0 1px 5px #000
+    }
+    #gameRoot:fullscreen:not([data-phase="hangar"]):not([data-phase="ready"]) .launch-hint{display:none}
     #gameRoot:fullscreen .flight-hud{padding-top:100px}
     @media(max-width:600px){
       #gameRoot:fullscreen .topbar{height:44px;min-height:44px;padding-inline:8px}
       #gameRoot:fullscreen .game-intro{top:48px;left:8px;right:8px}
       #gameRoot:fullscreen .control-row{flex-wrap:wrap;gap:5px}
       #gameRoot:fullscreen .control-row button,#gameRoot:fullscreen .control-row select{font-size:.6rem;padding:4px 6px;min-height:30px}
+      #gameRoot:fullscreen .launch-hint{min-height:30px;padding:0 7px;font-size:.58rem}
       #gameRoot:fullscreen .flight-hud{padding-top:112px}
     }
   </style>
@@ -582,7 +588,7 @@
     <section class="game-intro">
       <p>Eine richtige Antwort bringt 2 Upgrade-Punkte. Spar sie für starke Waffen und Begleitdrohnen oder investiere sie in günstige Verbesserungen für deinen Jäger.</p>
       <div class="control-row">
-        <button id="startButton" type="button">▶ Erste Staffel starten</button>
+        <button id="startButton" type="button" hidden>▶ Erste Staffel starten</button><span class="launch-hint" id="launchHint" aria-live="polite">ENTER · ERSTE STAFFEL STARTEN</span>
         <button id="pauseButton" type="button" disabled>Ⅱ Pause</button>
         <button id="resetButton" type="button">↻ Neustart</button>
         <label class="sr-only" for="gradeFilter">Fragen aus Klassenstufe</label>
@@ -767,7 +773,7 @@ const questions = [
       const canvas=document.getElementById("battleCanvas"),ctx=canvas.getContext("2d");
       const $=id=>document.getElementById(id);
       const gameRoot=$("gameRoot"),fullscreenGate=$("fullscreenGate"),fullscreenButton=$("fullscreenButton"),fullscreenMessage=$("fullscreenMessage");
-      const startButton=$("startButton"),pauseButton=$("pauseButton"),resetButton=$("resetButton");
+      const startButton=$("startButton"),launchHint=$("launchHint"),pauseButton=$("pauseButton"),resetButton=$("resetButton");
       const gradeFilter=$("gradeFilter"),phasePill=$("phasePill"),waveValue=$("waveValue"),hullValue=$("hullValue"),pointsValue=$("pointsValue"),killsValue=$("killsValue");
       const flightCredits=$("flightCredits"),flightTime=$("flightTime"),flightWave=$("flightWave"),flightObjectives=$("flightObjectives"),flightHull=$("flightHull"),flightShield=$("flightShield"),flightLaser=$("flightLaser"),flightDrone=$("flightDrone"),flightKills=$("flightKills");
       const hullMeter=$("hullMeter"),shieldMeter=$("shieldMeter"),laserMeter=$("laserMeter");
@@ -842,6 +848,8 @@ const questions = [
         phasePill.textContent=phase==="hangar"?"Hangar":phase==="battle"?(paused?"Pause":"Staffel "+wave):phase==="research"?"Fragerunde":phase==="ready"?"Bereit für Staffel "+(wave+1):"Jäger beschädigt";
         startButton.disabled=phase==="battle"||phase==="research"||phase==="gameover";
         startButton.textContent=phase==="ready"?"▶ Staffel "+(wave+1)+" starten":"▶ Erste Staffel starten";
+        launchHint.textContent=phase==="ready"?"ENTER · STAFFEL "+(wave+1)+" STARTEN":"ENTER · ERSTE STAFFEL STARTEN";
+        launchHint.hidden=!(phase==="hangar"||phase==="ready");
         pauseButton.disabled=phase!=="battle";pauseButton.textContent=paused?"▶ Fortsetzen":"Ⅱ Pause";updateHud();
       }
       function addTag(label){
