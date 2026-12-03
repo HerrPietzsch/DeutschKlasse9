@@ -370,6 +370,129 @@
       #gameRoot:fullscreen .side-panel{display:block;position:static;padding:0;border:0;background:transparent;box-shadow:none;overflow:visible}
       #gameRoot:fullscreen .side-panel>:not(.research-panel){display:none}
     }
+  
+    /* Edge-to-edge flight view: the game world is the screen; the HUD floats over it. */
+    #gameRoot:fullscreen{
+      position:relative;display:block;box-sizing:border-box;width:100vw;height:100dvh;min-height:0;max-width:none;
+      margin:0;padding:0;overflow:hidden;background:#02050b;color:#eff7ff
+    }
+    #gameRoot:fullscreen .topbar{
+      position:absolute;z-index:30;top:0;left:0;right:0;height:38px;min-height:38px;margin:0;padding:0 12px;
+      border:0;border-bottom:1px solid rgba(115,207,255,.32);
+      background:linear-gradient(180deg,rgba(2,7,14,.91),rgba(4,10,19,.68));
+      box-shadow:0 8px 24px rgba(0,0,0,.32);backdrop-filter:blur(8px)
+    }
+    #gameRoot:fullscreen .topbar-title{font-family:"Courier New",monospace;font-size:.78rem;letter-spacing:.18em;color:#dff8ff}
+    #gameRoot:fullscreen .topbar-crumb{color:#8da8be;font-family:"Courier New",monospace;font-size:.61rem;letter-spacing:.1em}
+    #gameRoot:fullscreen .menu-button{min-height:28px;padding:3px 8px;border:1px solid rgba(115,207,255,.34);background:rgba(12,28,44,.8);color:#c8f4ff;font-size:.62rem}
+    #gameRoot:fullscreen .crumbs,
+    #gameRoot:fullscreen .hero-game,
+    #gameRoot:fullscreen>.game-hud,
+    #gameRoot:fullscreen .footer-game{display:none}
+    #gameRoot:fullscreen .game-intro{
+      position:absolute;z-index:31;top:2px;right:10px;margin:0;padding:0;border:0;background:none;box-shadow:none
+    }
+    #gameRoot:fullscreen .game-intro>p{display:none}
+    #gameRoot:fullscreen .control-row{gap:5px}
+    #gameRoot:fullscreen .control-row button,
+    #gameRoot:fullscreen .control-row select{
+      min-height:29px;padding:3px 8px;border:1px solid rgba(115,207,255,.3);
+      background:rgba(12,27,42,.88);color:#d8f6ff;box-shadow:none;
+      font-family:"Courier New",monospace;font-size:.62rem;letter-spacing:.02em
+    }
+    #gameRoot:fullscreen .control-row button#startButton{border-color:rgba(255,200,87,.72);background:rgba(255,200,87,.16);color:#ffe09a}
+    #gameRoot:fullscreen .control-row button#resetButton{border-color:rgba(255,102,119,.4);background:rgba(63,20,30,.78);color:#ffc1c8}
+    #gameRoot:fullscreen .control-row select{max-width:130px}
+    #gameRoot:fullscreen .battle-layout{position:absolute;z-index:1;inset:0;display:block;margin:0}
+    #gameRoot:fullscreen .battlefield-card{
+      position:absolute;inset:0;display:block;min-width:0;min-height:0;border:0;background:#02050b;box-shadow:none
+    }
+    #gameRoot:fullscreen .battle-head,
+    #gameRoot:fullscreen .canvas-hint{display:none}
+    #gameRoot:fullscreen .canvas-wrap{position:absolute;inset:0;display:block;min-height:0;padding:0;overflow:hidden;background:#02050b}
+    #gameRoot:fullscreen #battleCanvas{
+      display:block;width:100%;height:100%;max-width:none;max-height:none;border:0;
+      object-fit:cover;image-rendering:pixelated;touch-action:none
+    }
+    #gameRoot:fullscreen .side-panel{display:none}
+    #gameRoot:fullscreen[data-phase="hangar"] .side-panel,
+    #gameRoot:fullscreen[data-phase="ready"] .side-panel{
+      position:absolute;z-index:15;top:100px;right:18px;bottom:72px;display:block;
+      width:min(340px,32vw);overflow:hidden;padding:10px;
+      border:1px solid rgba(123,216,255,.36);background:rgba(5,13,23,.82);
+      box-shadow:0 15px 44px rgba(0,0,0,.48);backdrop-filter:blur(9px)
+    }
+    #gameRoot:fullscreen[data-phase="hangar"] .side-panel .panel-copy,
+    #gameRoot:fullscreen[data-phase="ready"] .side-panel .panel-copy{display:none}
+    #gameRoot:fullscreen[data-phase="hangar"] .side-panel .upgrade-card,
+    #gameRoot:fullscreen[data-phase="ready"] .side-panel .upgrade-card{min-height:39px}
+    #gameRoot:fullscreen[data-phase="hangar"] .side-panel .upgrade-card small,
+    #gameRoot:fullscreen[data-phase="ready"] .side-panel .upgrade-card small{font-size:.58rem}
+    #gameRoot:fullscreen .flight-hud{
+      position:absolute;z-index:12;inset:0;display:flex;flex-direction:column;justify-content:space-between;
+      padding:54px clamp(12px,2.4vw,36px) 17px;pointer-events:none;
+      font-family:"Courier New",monospace;text-shadow:0 2px 4px #000
+    }
+    #gameRoot:fullscreen .flight-hud-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,2vw,28px);align-items:start}
+    #gameRoot:fullscreen .flight-readout{
+      width:max-content;max-width:100%;padding:5px 9px;border-left:2px solid rgba(100,232,255,.55);
+      background:linear-gradient(90deg,rgba(1,7,14,.62),rgba(1,7,14,.08));color:#f2f7ff
+    }
+    #gameRoot:fullscreen .flight-readout span,
+    #gameRoot:fullscreen .flight-instrument span{
+      display:block;color:#aabed2;font-size:clamp(.48rem,.65vw,.67rem);font-weight:800;
+      letter-spacing:.13em;text-transform:uppercase
+    }
+    #gameRoot:fullscreen .flight-readout strong{display:block;color:#fff;font-size:clamp(.82rem,1.25vw,1.12rem);letter-spacing:.11em}
+    #gameRoot:fullscreen .flight-hud-bottom{
+      display:flex;justify-content:space-between;align-items:end;gap:clamp(7px,1.7vw,25px);
+      width:min(1050px,100%);padding:9px 12px;border-top:1px solid rgba(129,201,235,.22);
+      background:linear-gradient(0deg,rgba(1,6,12,.76),rgba(1,6,12,.04))
+    }
+    #gameRoot:fullscreen .flight-instrument{min-width:90px;flex:1}
+    #gameRoot:fullscreen .flight-instrument>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    #gameRoot:fullscreen .flight-instrument strong{display:block;color:#f6fbff;font-size:clamp(.68rem,.95vw,.9rem);letter-spacing:.1em}
+    #gameRoot:fullscreen .flight-meter{height:8px;margin-top:4px;padding:1px;background:rgba(1,5,10,.88);border:1px solid rgba(184,216,237,.45)}
+    #gameRoot:fullscreen .flight-meter i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#f3413e,#ffd84e 65%,#66f084);transition:width .18s ease}
+    #gameRoot:fullscreen .shield-meter i{background:linear-gradient(90deg,#1679ff,#68dcff)}
+    #gameRoot:fullscreen .laser-meter i{background:linear-gradient(90deg,#ffe24d,#ffb31c)}
+    #gameRoot:fullscreen .compact-instrument{flex:0 0 auto;min-width:115px}
+    #gameRoot:fullscreen #flightDrone{color:#ff737f}
+    #gameRoot:fullscreen .flight-hud .flight-readout:last-child strong{color:#ffd36d}
+    #gameRoot:fullscreen .touch-controls{position:absolute;z-index:18;left:10px;right:10px;bottom:64px;background:transparent}
+    #gameRoot:fullscreen .touch-controls button{background:rgba(15,35,53,.74);backdrop-filter:blur(5px)}
+    #gameRoot:fullscreen .touch-controls .fire-button{background:rgba(255,200,87,.9)}
+    #gameRoot:fullscreen .research-panel.visible{
+      position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);
+      width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;
+      margin:0;padding:clamp(18px,3vw,30px);border:1px solid rgba(101,232,255,.58);border-top:4px solid var(--cyan);
+      background:linear-gradient(145deg,rgba(18,37,56,.98),rgba(7,15,26,.98));
+      box-shadow:0 0 0 100vmax rgba(1,5,11,.83),0 25px 90px rgba(0,0,0,.75),0 0 48px rgba(101,232,255,.16)
+    }
+    #gameRoot:fullscreen .research-panel.visible .answer{padding:11px 13px;font-size:.9rem}
+    @media(max-width:850px){
+      #gameRoot:fullscreen .topbar-crumb{display:none}
+      #gameRoot:fullscreen .game-intro{right:6px}
+      #gameRoot:fullscreen .control-row button,#gameRoot:fullscreen .control-row select{padding:3px 5px;font-size:.55rem}
+      #gameRoot:fullscreen .flight-hud-bottom{gap:8px;padding:7px}
+      #gameRoot:fullscreen .flight-instrument{min-width:62px}
+      #gameRoot:fullscreen .compact-instrument{min-width:74px}
+    }
+    @media(max-width:600px){
+      #gameRoot:fullscreen .topbar-title{font-size:.62rem}
+      #gameRoot:fullscreen .game-intro{top:39px;left:8px;right:8px}
+      #gameRoot:fullscreen .control-row{justify-content:flex-end}
+      #gameRoot:fullscreen .flight-hud{padding:76px 8px 8px}
+      #gameRoot:fullscreen .flight-hud-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+      #gameRoot:fullscreen .flight-readout{padding:3px 5px}
+      #gameRoot:fullscreen .flight-hud-bottom{flex-wrap:wrap;justify-content:flex-start;gap:7px}
+      #gameRoot:fullscreen .flight-instrument{flex:1 1 28%;min-width:70px}
+      #gameRoot:fullscreen .compact-instrument{flex:1 1 28%;min-width:70px}
+      #gameRoot:fullscreen[data-phase="hangar"] .side-panel,
+      #gameRoot:fullscreen[data-phase="ready"] .side-panel{top:118px;left:8px;right:8px;bottom:74px;width:auto}
+      #gameRoot:fullscreen .touch-controls{bottom:83px}
+    }
+
   </style>
 </head>
 <body>
@@ -386,8 +509,8 @@
 
     <div class="topbar">
       <button class="menu-button" type="button" data-menu-toggle aria-controls="siteNav" aria-expanded="false">Menü</button>
-      <a class="topbar-title" href="index.html">Deutsch Klasse 9</a>
-      <span class="topbar-spacer"></span><span class="topbar-crumb">Starfighter · Deutsch 5–9</span>
+      <a class="topbar-title" href="index.html">STARFIGHTER</a>
+      <span class="topbar-spacer"></span><span class="topbar-crumb">WASD FLUG · LEERTASTE FEUER · P PAUSE · R RESET</span>
     </div>
     <nav class="sidebar" id="siteNav" aria-label="Hauptnavigation" hidden>
       <p class="sidebar-title">Kursnavigation</p>
@@ -436,7 +559,22 @@
     <section class="battle-layout" aria-label="Starfighter-Spiel">
       <div class="battlefield-card">
         <div class="battle-head"><strong>SEKTOR 01 · STERNENJÄGER IM EINSATZ</strong><span class="phase-pill" id="phasePill">Hangar</span></div>
-        <div class="canvas-wrap"><canvas id="battleCanvas" width="1280" height="720" tabindex="0" role="img" aria-label="Pixelart-Starfighter im Weltraum. Steuere mit WASD, feuere mit der Leertaste."></canvas></div>
+        <div class="canvas-wrap"><canvas id="battleCanvas" width="1280" height="720" tabindex="0" role="img" aria-label="Pixelart-Starfighter im Weltraum. Steuere mit WASD, feuere mit der Leertaste."></canvas>
+          <section class="flight-hud" aria-label="Starfighter-HUD">
+            <div class="flight-hud-top">
+              <div class="flight-readout"><span>UPGRADE-PUNKTE</span><strong id="flightCredits">0004</strong></div>
+              <div class="flight-readout"><span>STAFFELZEIT</span><strong id="flightTime">00:00</strong></div>
+              <div class="flight-readout"><span>STAFFEL</span><strong id="flightWave">01</strong></div>
+              <div class="flight-readout"><span>ZIELE ÜBRIG</span><strong id="flightObjectives">000</strong></div>
+            </div>
+            <div class="flight-hud-bottom">
+              <div class="flight-instrument hull-instrument"><div><span>HÜLLE</span><strong id="flightHull">05 / 05</strong></div><div class="flight-meter"><i id="hullMeter"></i></div></div>
+              <div class="flight-instrument"><div><span>SCHILDZELLEN</span><strong id="flightShield">00</strong></div><div class="flight-meter shield-meter"><i id="shieldMeter"></i></div></div>
+              <div class="flight-instrument"><div><span>LASERSTUFE</span><strong id="flightLaser">01</strong></div><div class="flight-meter laser-meter"><i id="laserMeter"></i></div></div>
+              <div class="flight-instrument compact-instrument"><span>BEGLEITDROIDE</span><strong id="flightDrone">OFF</strong></div>
+              <div class="flight-instrument compact-instrument"><span>DROIDEN ZERSTÖRT</span><strong id="flightKills">000</strong></div>
+            </div>
+          </section></div>
         <div class="touch-controls" aria-label="Touchsteuerung">
           <div class="touch-group">
             <button type="button" data-control="left" aria-label="Nach links">◀</button>
@@ -461,7 +599,10 @@
         </div>
         <div class="upgrade-tags" id="upgradeTags" aria-label="Aktive Upgrades"></div>
 
-        <section class="research-panel" id="researchPanel" aria-live="polite">
+        <div class="status-line" id="statusLine" aria-live="polite">Im Hangar hast du 4 Upgrade-Punkte. Starte die erste Staffel, wenn dein Jäger bereit ist.</div>
+      </aside>
+    </section>
+            <section class="research-panel" id="researchPanel" aria-live="polite">
           <span class="grade-badge" id="gradeBadge">Klasse 5 · Wortarten</span>
           <h2 id="researchTitle">Zwischen den Staffeln · Frage 1 von 3</h2>
           <p class="research-sub" id="researchSub">Eine richtige Antwort bringt 2 Upgrade-Punkte.</p>
@@ -470,9 +611,6 @@
           <p class="feedback" id="feedback"></p>
           <button class="research-next" id="researchNext" type="button">Nächste Frage →</button>
         </section>
-        <div class="status-line" id="statusLine" aria-live="polite">Im Hangar hast du 4 Upgrade-Punkte. Starte die erste Staffel, wenn dein Jäger bereit ist.</div>
-      </aside>
-    </section>
     <footer class="footer-game"><a href="index.html">Zur Kursübersicht</a> · Deutschfragen aus den Klassen 5 bis 9</footer>
   </main>
 
@@ -578,6 +716,8 @@ const questions = [
       const gameRoot=$("gameRoot"),fullscreenGate=$("fullscreenGate"),fullscreenButton=$("fullscreenButton"),fullscreenMessage=$("fullscreenMessage");
       const startButton=$("startButton"),pauseButton=$("pauseButton"),resetButton=$("resetButton");
       const gradeFilter=$("gradeFilter"),phasePill=$("phasePill"),waveValue=$("waveValue"),hullValue=$("hullValue"),pointsValue=$("pointsValue"),killsValue=$("killsValue");
+      const flightCredits=$("flightCredits"),flightTime=$("flightTime"),flightWave=$("flightWave"),flightObjectives=$("flightObjectives"),flightHull=$("flightHull"),flightShield=$("flightShield"),flightLaser=$("flightLaser"),flightDrone=$("flightDrone"),flightKills=$("flightKills");
+      const hullMeter=$("hullMeter"),shieldMeter=$("shieldMeter"),laserMeter=$("laserMeter");
       const researchPanel=$("researchPanel"),gradeBadge=$("gradeBadge"),researchTitle=$("researchTitle"),researchSub=$("researchSub");
       const questionText=$("questionText"),answers=$("answers"),feedback=$("feedback"),researchNext=$("researchNext"),statusLine=$("statusLine"),upgradeTags=$("upgradeTags");
 
@@ -592,7 +732,7 @@ const questions = [
       };
       const player={x:W/2,y:H-118,speed:370,weaponLevel:0,damage:1,shields:0,drone:false,hull:5,maxHull:5,invulnerable:0,fireCooldown:0,move:{left:false,right:false,up:false,down:false,fire:false}};
       let wave=0,buildPoints=4,kills=0,enemies=[],shots=[],enemyShots=[],effects=[],stars=[],quizDeck=[],quizIndex=0,questionNo=0,researchPool=[];
-      let phase="hangar",paused=false,gameOver=false,spawnLeft=0,spawnTimer=0,enemySerial=0,lastTime=0,scroll=0,answerLocked=false;
+      let phase="hangar",paused=false,gameOver=false,spawnLeft=0,spawnTimer=0,enemySerial=0,lastTime=0,scroll=0,answerLocked=false,waveElapsed=0;
       let touchPointer=false,gamepadFire=false,gamepadMove={left:false,right:false,up:false,down:false},sectorFlash=0;
 
       function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
@@ -624,6 +764,18 @@ const questions = [
       function updateHud(){
         waveValue.textContent=wave;hullValue.textContent=player.hull+" / "+player.maxHull+(player.shields?"  ◈"+player.shields:"");
         pointsValue.textContent=buildPoints;killsValue.textContent=kills;
+        flightCredits.textContent=String(buildPoints).padStart(4,"0");
+        flightWave.textContent=String(Math.max(1,wave)).padStart(2,"0");
+        flightTime.textContent=String(Math.floor(waveElapsed/60)).padStart(2,"0")+":"+String(Math.floor(waveElapsed%60)).padStart(2,"0");
+        flightObjectives.textContent=String(Math.max(0,spawnLeft+enemies.length)).padStart(3,"0");
+        flightHull.textContent=String(player.hull).padStart(2,"0")+" / "+String(player.maxHull).padStart(2,"0");
+        flightShield.textContent=String(player.shields).padStart(2,"0");
+        flightLaser.textContent=String(player.weaponLevel+1).padStart(2,"0");
+        flightDrone.textContent=player.drone?"ONLINE":"OFF";
+        flightKills.textContent=String(kills).padStart(3,"0");
+        hullMeter.style.width=(player.hull/player.maxHull*100)+"%";
+        shieldMeter.style.width=Math.min(100,player.shields*20)+"%";
+        laserMeter.style.width=Math.min(100,(player.weaponLevel+1)*25)+"%";
         document.querySelectorAll(".upgrade-card").forEach(b=>{
           const id=b.dataset.upgrade,u=upgrades[id],level=currentUpgradeLevel(id);
           b.disabled=phase==="battle"||phase==="research"||phase==="gameover"||buildPoints<u.cost||level>=u.max||(id==="repair"&&player.hull>=player.maxHull);
@@ -632,6 +784,7 @@ const questions = [
         });
       }
       function updatePhase(){
+        gameRoot.dataset.phase=phase;
         phasePill.textContent=phase==="hangar"?"Hangar":phase==="battle"?(paused?"Pause":"Staffel "+wave):phase==="research"?"Fragerunde":phase==="ready"?"Bereit für Staffel "+(wave+1):"Jäger beschädigt";
         startButton.disabled=phase==="battle"||phase==="research"||phase==="gameover";
         startButton.textContent=phase==="ready"?"▶ Staffel "+(wave+1)+" starten":"▶ Erste Staffel starten";
@@ -677,7 +830,7 @@ const questions = [
 
       function startWave(){
         if(!document.fullscreenElement||gameOver)return;
-        wave++;phase="battle";paused=false;spawnLeft=7+wave*3;spawnTimer=.45;enemies=[];shots=[];enemyShots=[];effects=[];
+        wave++;waveElapsed=0;phase="battle";paused=false;spawnLeft=7+wave*3;spawnTimer=.45;enemies=[];shots=[];enemyShots=[];effects=[];
         sectorFlash=.8;updatePhase();setStatus("Staffel "+wave+": "+spawnLeft+" Droiden nähern sich. Steuere deinen Jäger und feuere mit der Leertaste.");
         lastTime=performance.now();
       }
@@ -716,6 +869,7 @@ const questions = [
       function update(dt,time){
         if(phase!=="battle"||paused||gameOver)return;
         updateGamepad();
+        waveElapsed+=dt;
         scroll+=dt*(100+wave*17);
         player.invulnerable=Math.max(0,player.invulnerable-dt);
         player.fireCooldown-=dt;
@@ -772,7 +926,7 @@ const questions = [
         setStatus("Dein Sternenjäger ist beschädigt. Du hast "+wave+" Staffeln überstanden und "+kills+" Droiden abgeschossen. Neustart für einen neuen Flug.");
       }
       function resetGame(){
-        wave=0;buildPoints=4;kills=0;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.hull=5;player.maxHull=5;player.invulnerable=0;player.fireCooldown=0;
+        wave=0;waveElapsed=0;buildPoints=4;kills=0;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.hull=5;player.maxHull=5;player.invulnerable=0;player.fireCooldown=0;
         enemies=[];shots=[];enemyShots=[];effects=[];spawnLeft=0;spawnTimer=0;enemySerial=0;questionNo=0;researchPool=[];answerLocked=false;paused=false;gameOver=false;phase="hangar";
         Object.keys(player.move).forEach(k=>player.move[k]=false);
         researchPanel.classList.remove("visible");upgradeTags.innerHTML="";
@@ -961,7 +1115,7 @@ const questions = [
         setStatus("Dein Sternenjäger ist beschädigt. Du hast "+wave+" Staffeln überstanden und "+kills+" Droiden abgeschossen. Neustart für einen neuen Flug.");
       }
       function resetGame(){
-        wave=0;buildPoints=4;kills=0;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.hull=5;player.maxHull=5;player.invulnerable=0;player.fireCooldown=0;
+        wave=0;waveElapsed=0;buildPoints=4;kills=0;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.hull=5;player.maxHull=5;player.invulnerable=0;player.fireCooldown=0;
         enemies=[];shots=[];enemyShots=[];effects=[];spawnLeft=0;spawnTimer=0;enemySerial=0;questionNo=0;researchPool=[];answerLocked=false;paused=false;gameOver=false;phase="hangar";
         Object.keys(player.move).forEach(k=>player.move[k]=false);
         researchPanel.classList.remove("visible");upgradeTags.innerHTML="";updatePhase();
