@@ -365,6 +365,11 @@
       #gameRoot:fullscreen .touch-controls .fire-button{width:70px}
     }
 
+
+    @media(max-width:700px) and (orientation:portrait){
+      #gameRoot:fullscreen .side-panel{display:block;position:static;padding:0;border:0;background:transparent;box-shadow:none;overflow:visible}
+      #gameRoot:fullscreen .side-panel>:not(.research-panel){display:none}
+    }
   </style>
 </head>
 <body>
@@ -474,7 +479,7 @@
   <script>
     (() => {
 const questions = [
-        {grade:5,topic:"Wortarten",q:"Welches Wort ist ein Nomen?",a:["laufen","freundlich","Abenteuer"],correct:2,why:"„Abenteuer“ bezeichnet etwas und wird als Nomen großgeschrieben."},
+        {grade:5,topic:"Wortarten",q:"Welches Wort ist ein Substantiv?",a:["laufen","freundlich","Abenteuer"],correct:2,why:"„Abenteuer“ bezeichnet etwas und wird als Substantiv großgeschrieben."},
         {grade:5,topic:"Satzglieder",q:"Wer ist das Subjekt im Satz: „Der kleine Hund jagt den Ball“?",a:["der kleine Hund","jagt","den Ball"],correct:0,why:"Das Subjekt antwortet auf die Frage „Wer oder was jagt?“."},
         {grade:5,topic:"Märchen",q:"Welcher Satz klingt typisch für ein Märchen?",a:["Am nächsten Dienstag beginnt der Unterricht.","Es war einmal ein König.","Laut Wetterbericht regnet es."],correct:1,why:"„Es war einmal“ ist eine typische Märcheneinleitung."},
         {grade:5,topic:"Rechtschreibung",q:"Welches Wort ist richtig geschrieben?",a:["Fahrrad","Farrad","Fahrradt"],correct:0,why:"Das Wort wird mit h und doppeltem r geschrieben: Fahrrad."},
