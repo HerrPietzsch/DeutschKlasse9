@@ -517,6 +517,23 @@
     .highscore-list li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .highscore-list li strong{color:#ffc857;white-space:nowrap}
     @media(max-width:680px){#gameRoot:fullscreen .topbar{min-height:60px;padding-inline:10px}#gameRoot:fullscreen #battleCanvas{max-height:calc(100vh - 285px)}}
+    /* Keep flight controls in their own row; never float them over the brand bar. */
+    #gameRoot:fullscreen .topbar{flex:0 0 52px;min-height:52px;padding-inline:16px}
+    #gameRoot:fullscreen .game-intro{
+      position:relative;inset:auto;z-index:auto;flex:0 0 auto;margin:0;padding:4px 2px;
+      border:0;background:transparent;box-shadow:none
+    }
+    #gameRoot:fullscreen .control-row{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px}
+    #gameRoot:fullscreen .control-row button,#gameRoot:fullscreen .control-row select{
+      min-height:38px;padding:7px 12px;font-size:.74rem;line-height:1.15
+    }
+    #gameRoot:fullscreen .control-row select{max-width:170px}
+    @media(max-width:600px){
+      #gameRoot:fullscreen .topbar{flex-basis:46px;min-height:46px}
+      #gameRoot:fullscreen .game-intro{top:auto;left:auto;right:auto}
+      #gameRoot:fullscreen .control-row{justify-content:flex-start}
+      #gameRoot:fullscreen .control-row button,#gameRoot:fullscreen .control-row select{font-size:.62rem;padding:5px 8px}
+    }
   </style>
 </head>
 <body>
@@ -1043,11 +1060,6 @@ const questions = [
       }
       function draw(){
         const now=performance.now();drawBackground(.016);
-        // UI frame inside the flight screen
-        ctx.fillStyle="rgba(7,12,22,.72)";ctx.fillRect(18,16,236,48);
-        ctx.fillStyle="#62e8ff";ctx.font="900 15px Montserrat, sans-serif";ctx.textAlign="left";
-        ctx.fillText("FLUGSEKTOR "+String(wave||1).padStart(2,"0"),31,36);
-        ctx.fillStyle="#e9f1fb";ctx.font="800 11px Montserrat, sans-serif";ctx.fillText("UPGRADE-PUNKTE "+buildPoints,31,53);
         if(phase==="battle"){
           enemies.forEach(e=>{if(e.boss)drawBoss(e);else drawShip(e.x,e.y,.78+e.kind*.12,"enemy",false);
             if(!e.boss){ctx.fillStyle="#1d2330";ctx.fillRect(e.x-e.size*.5,e.y-e.size*.64,e.size,4);ctx.fillStyle="#ff5b69";ctx.fillRect(e.x-e.size*.49,e.y-e.size*.63,(e.size-2)*Math.max(0,e.hp/e.maxHp),2);}
@@ -1168,9 +1180,9 @@ const questions = [
         answers.querySelectorAll("button").forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add("correct");});
         if(index!==q.correct){
           button.classList.add("wrong");
-          feedback.textContent="Falsch. 0 Punkte. "+q.why+" Die nächste Frage kommt gleich.";
+          feedback.textContent="Falsch. Lösung: "+q.a[q.correct]+". "+q.why+" Die nächste Frage in 10 Sekunden.";
           researchNext.classList.remove("visible");
-          researchAdvanceTimer=setTimeout(advanceResearch,1300);
+          researchAdvanceTimer=setTimeout(advanceResearch,10000);
           return;
         }
         buildPoints+=2;updateHud();
