@@ -493,7 +493,14 @@
       #gameRoot:fullscreen .touch-controls{bottom:83px}
     }
 
-  </style>
+  
+    #gameRoot:not(:fullscreen) .flight-hud{display:none}
+    #gameRoot:fullscreen #flightDrone.online{color:#83ffad}
+    @media(max-width:600px){
+      #gameRoot:fullscreen[data-phase="hangar"] .side-panel>:not(.research-panel),
+      #gameRoot:fullscreen[data-phase="ready"] .side-panel>:not(.research-panel){display:block}
+    }
+\n  </style>
 </head>
 <body>
   <main id="gameRoot" class="page game-page">
@@ -771,7 +778,7 @@ const questions = [
         flightHull.textContent=String(player.hull).padStart(2,"0")+" / "+String(player.maxHull).padStart(2,"0");
         flightShield.textContent=String(player.shields).padStart(2,"0");
         flightLaser.textContent=String(player.weaponLevel+1).padStart(2,"0");
-        flightDrone.textContent=player.drone?"ONLINE":"OFF";
+        flightDrone.textContent=player.drone?"ONLINE":"OFF";flightDrone.classList.toggle("online",player.drone);
         flightKills.textContent=String(kills).padStart(3,"0");
         hullMeter.style.width=(player.hull/player.maxHull*100)+"%";
         shieldMeter.style.width=Math.min(100,player.shields*20)+"%";
