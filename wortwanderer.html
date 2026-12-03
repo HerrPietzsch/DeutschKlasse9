@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b14">
   <meta name="description" content="Starfighter: ein galaktischer Deutsch-Lernshooter mit Fragen, Gegnerwellen und Raumschiff-Upgrades.">
-  <title>Starfighter · Deutsch 5–12</title>
+  <title>Starfighter · Deutsch 5–9</title>
   <link rel="stylesheet" href="site.css?v=20261202g">
   <script src="site.js?v=20261202g" defer></script>
   <style>
@@ -272,6 +272,99 @@
       #gameRoot:fullscreen #battleCanvas{max-height:none}
     }
 
+  
+    /* Lock the full-screen layout to the viewport and turn each question into a centered game prompt. */
+    body:has(#gameRoot:fullscreen){overflow:hidden}
+    #gameRoot:fullscreen{
+      box-sizing:border-box;width:100vw;height:100dvh;min-height:0;max-width:none;margin:0;
+      padding:10px clamp(14px,2vw,28px);overflow:hidden;display:flex;flex-direction:column;gap:8px;
+      background:#050a12
+    }
+    #gameRoot:fullscreen .topbar{flex:0 0 42px;min-height:42px;margin:0}
+    #gameRoot:fullscreen .crumbs{display:none}
+    #gameRoot:fullscreen .hero-game{flex:0 0 auto;min-height:0;padding:13px 22px}
+    #gameRoot:fullscreen .hero-game .eyebrow{margin-bottom:5px;font-size:.62rem}
+    #gameRoot:fullscreen .hero-game h1{font-size:clamp(2rem,4.2vw,3.8rem);line-height:.95}
+    #gameRoot:fullscreen .hero-game p:not(.eyebrow){margin-top:5px;font-size:.84rem}
+    #gameRoot:fullscreen .game-badge{right:18px;bottom:15px}
+    #gameRoot:fullscreen .game-intro{flex:0 0 auto;margin:0;padding:7px 9px}
+    #gameRoot:fullscreen .game-intro>p{display:none}
+    #gameRoot:fullscreen .control-row{gap:6px}
+    #gameRoot:fullscreen .control-row button,#gameRoot:fullscreen .control-row select{min-height:34px;padding:5px 9px;font-size:.69rem}
+    #gameRoot:fullscreen .control-row select{max-width:180px}
+    #gameRoot:fullscreen .game-hud{flex:0 0 auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0}
+    #gameRoot:fullscreen .hud-box{min-height:50px;padding:6px 9px 5px 40px}
+    #gameRoot:fullscreen .hud-box:before{left:10px;top:12px;width:20px;height:20px}
+    #gameRoot:fullscreen .hud-box span{font-size:.55rem}
+    #gameRoot:fullscreen .hud-box strong{font-size:1.04rem}
+    #gameRoot:fullscreen .battle-layout{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,2.1fr) minmax(270px,.82fr);gap:9px}
+    #gameRoot:fullscreen .battlefield-card{display:flex;min-width:0;min-height:0;flex-direction:column}
+    #gameRoot:fullscreen .battle-head{flex:0 0 34px;min-height:34px;padding:6px 10px}
+    #gameRoot:fullscreen .canvas-wrap{flex:1 1 auto;display:grid;place-items:center;min-height:0;padding:5px;overflow:hidden}
+    #gameRoot:fullscreen #battleCanvas{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:16/9;object-fit:contain}
+    #gameRoot:fullscreen .canvas-hint{flex:0 0 auto;padding:5px 8px;font-size:.61rem}
+    #gameRoot:fullscreen .side-panel{min-height:0;overflow:hidden;padding:9px}
+    #gameRoot:fullscreen .panel-topline{padding-bottom:5px}
+    #gameRoot:fullscreen .side-panel h2{font-size:.83rem}
+    #gameRoot:fullscreen .panel-copy{display:none}
+    #gameRoot:fullscreen .upgrade-shop{grid-template-columns:1fr;gap:4px}
+    #gameRoot:fullscreen .upgrade-card{grid-template-columns:27px 1fr auto;min-height:39px;padding:4px 6px}
+    #gameRoot:fullscreen .upgrade-icon{width:24px;height:24px;font-size:.85rem}
+    #gameRoot:fullscreen .upgrade-card strong{font-size:.67rem}
+    #gameRoot:fullscreen .upgrade-card small{font-size:.58rem}
+    #gameRoot:fullscreen .upgrade-price{font-size:.61rem}
+    #gameRoot:fullscreen .upgrade-tags{gap:3px;margin-top:5px}
+    #gameRoot:fullscreen .upgrade-tag{padding:3px 4px;font-size:.56rem}
+    #gameRoot:fullscreen .status-line{margin-top:5px;padding:5px 7px;font-size:.62rem}
+    #gameRoot:fullscreen .footer-game{display:none}
+    #gameRoot:fullscreen .research-panel.visible{
+      position:fixed;z-index:10001;left:50%;top:50%;transform:translate(-50%,-50%);
+      width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 34px);overflow:auto;
+      margin:0;padding:clamp(18px,3vw,30px);
+      border:1px solid rgba(101,232,255,.55);border-top:4px solid var(--cyan);
+      background:linear-gradient(145deg,rgba(18,37,56,.99),rgba(7,15,26,.99));
+      box-shadow:0 0 0 100vmax rgba(1,5,11,.83),0 25px 90px rgba(0,0,0,.7),0 0 48px rgba(101,232,255,.12)
+    }
+    #gameRoot:fullscreen .research-panel.visible #questionText{font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.45}
+    #gameRoot:fullscreen .research-panel.visible .answers{gap:8px}
+    #gameRoot:fullscreen .research-panel.visible .answer{padding:11px 13px;font-size:.9rem}
+    #gameRoot:fullscreen .research-panel.visible .answer:focus-visible,
+    #gameRoot:fullscreen .research-panel.visible .research-next:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    @media(max-height:760px){
+      #gameRoot:fullscreen{gap:5px;padding-top:6px;padding-bottom:7px}
+      #gameRoot:fullscreen .hero-game{padding:8px 18px}
+      #gameRoot:fullscreen .hero-game h1{font-size:2.4rem}
+      #gameRoot:fullscreen .hero-game p:not(.eyebrow){display:none}
+      #gameRoot:fullscreen .hud-box{min-height:43px}
+      #gameRoot:fullscreen .upgrade-card{min-height:34px}
+      #gameRoot:fullscreen .upgrade-card small{display:none}
+      #gameRoot:fullscreen .status-line{display:none}
+      #gameRoot:fullscreen .canvas-hint{display:none}
+    }
+    @media(max-width:900px) and (orientation:landscape){
+      #gameRoot:fullscreen .battle-layout{grid-template-columns:minmax(0,1.6fr) minmax(210px,.8fr)}
+      #gameRoot:fullscreen .hero-game .game-badge{display:none}
+    }
+    @media(max-width:700px) and (orientation:portrait){
+      #gameRoot:fullscreen{padding:5px;gap:4px}
+      #gameRoot:fullscreen .hero-game{padding:7px 10px}
+      #gameRoot:fullscreen .hero-game h1{font-size:1.8rem}
+      #gameRoot:fullscreen .hero-game p:not(.eyebrow){display:none}
+      #gameRoot:fullscreen .game-intro{padding:4px}
+      #gameRoot:fullscreen .game-hud{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+      #gameRoot:fullscreen .hud-box{min-height:39px;padding:4px 3px;text-align:center}
+      #gameRoot:fullscreen .hud-box:before{display:none}
+      #gameRoot:fullscreen .hud-box span{font-size:.43rem}
+      #gameRoot:fullscreen .hud-box strong{font-size:.75rem}
+      #gameRoot:fullscreen .battle-layout{grid-template-columns:1fr}
+      #gameRoot:fullscreen .side-panel{display:none}
+      #gameRoot:fullscreen .battle-head{min-height:25px;flex-basis:25px}
+      #gameRoot:fullscreen .canvas-wrap{max-height:48dvh}
+      #gameRoot:fullscreen .touch-controls{display:flex;padding:4px}
+      #gameRoot:fullscreen .touch-controls button{height:36px;width:40px}
+      #gameRoot:fullscreen .touch-controls .fire-button{width:70px}
+    }
+
   </style>
 </head>
 <body>
@@ -289,7 +382,7 @@
     <div class="topbar">
       <button class="menu-button" type="button" data-menu-toggle aria-controls="siteNav" aria-expanded="false">Menü</button>
       <a class="topbar-title" href="index.html">Deutsch Klasse 9</a>
-      <span class="topbar-spacer"></span><span class="topbar-crumb">Starfighter · Deutsch 5–12</span>
+      <span class="topbar-spacer"></span><span class="topbar-crumb">Starfighter · Deutsch 5–9</span>
     </div>
     <nav class="sidebar" id="siteNav" aria-label="Hauptnavigation" hidden>
       <p class="sidebar-title">Kursnavigation</p>
@@ -309,7 +402,7 @@
         <h1>Starfighter</h1>
         <p>Steuere deinen Sternenjäger durch feindliche Staffeln. Weiche den Angriffen aus, schieße die Droiden ab und sichere nach jeder Welle mit drei Deutschfragen neue Upgrade-Punkte.</p>
       </div>
-      <span class="game-badge">Arcade-Shooter · Klassen 5–12</span>
+      <span class="game-badge">Arcade-Shooter · Klassen 5–9</span>
     </header>
 
     <section class="game-intro">
@@ -320,11 +413,10 @@
         <button id="resetButton" type="button">↻ Neustart</button>
         <label class="sr-only" for="gradeFilter">Fragen aus Klassenstufe</label>
         <select id="gradeFilter" aria-label="Fragen aus Klassenstufe">
-          <option value="all">Fragenmix · 5–12</option>
+          <option value="all">Fragenmix · 5–9</option>
           <option value="5">Klasse 5</option><option value="6">Klasse 6</option>
           <option value="7">Klasse 7</option><option value="8">Klasse 8</option>
-          <option value="9">Klasse 9</option><option value="10">Klasse 10</option>
-          <option value="11">Klasse 11</option><option value="12">Klasse 12</option>
+          <option value="9">Klasse 9</option>
         </select>
       </div>
     </section>
@@ -339,7 +431,7 @@
     <section class="battle-layout" aria-label="Starfighter-Spiel">
       <div class="battlefield-card">
         <div class="battle-head"><strong>SEKTOR 01 · STERNENJÄGER IM EINSATZ</strong><span class="phase-pill" id="phasePill">Hangar</span></div>
-        <div class="canvas-wrap"><canvas id="battleCanvas" width="1280" height="720" tabindex="0" role="img" aria-label="Pixelart-Starfighter im Weltraum. Steuere mit Pfeiltasten oder WASD, feuere mit Leertaste oder dem Feuerknopf."></canvas></div>
+        <div class="canvas-wrap"><canvas id="battleCanvas" width="1280" height="720" tabindex="0" role="img" aria-label="Pixelart-Starfighter im Weltraum. Steuere mit WASD, feuere mit der Leertaste."></canvas></div>
         <div class="touch-controls" aria-label="Touchsteuerung">
           <div class="touch-group">
             <button type="button" data-control="left" aria-label="Nach links">◀</button>
@@ -349,7 +441,7 @@
           </div>
           <button type="button" class="fire-button" data-control="fire">LASER<br>FEUER</button>
         </div>
-        <p class="canvas-hint">PC: Pfeiltasten oder WASD zum Steuern, Leertaste zum Feuern. iPad: Pfeile und Feuerknopf nutzen oder das Schiff auf dem Feld mit dem Finger bewegen.</p>
+        <p class="canvas-hint">PC: WASD steuern · Leertaste feuern · P Pause. Zwischen den Staffeln: W/S wählen · Enter bestätigen · 1–6 Hangar-Upgrades. iPad: Touch-Steuerung nutzen.</p>
       </div>
       <aside class="side-panel">
         <div class="panel-topline"><h2>Hangar · Upgrades</h2><span class="mini-label">Upgrade-Punkte</span></div>
@@ -376,7 +468,7 @@
         <div class="status-line" id="statusLine" aria-live="polite">Im Hangar hast du 4 Upgrade-Punkte. Starte die erste Staffel, wenn dein Jäger bereit ist.</div>
       </aside>
     </section>
-    <footer class="footer-game"><a href="index.html">Zur Kursübersicht</a> · Deutschfragen aus den Klassen 5 bis 12</footer>
+    <footer class="footer-game"><a href="index.html">Zur Kursübersicht</a> · Deutschfragen aus den Klassen 5 bis 9</footer>
   </main>
 
   <script>
@@ -416,6 +508,66 @@ const questions = [
         {grade:12,topic:"Argumentation",q:"Was ist bei einer materialgestützten Erörterung zentral?",a:["Materialien gezielt auszuwerten und in die eigene Argumentation einzubauen.","Alle Materialien nacheinander vollständig abzuschreiben.","Nur die eigene Meinung ohne Belege zu formulieren."],correct:0,why:"Die Materialien liefern Informationen und Perspektiven, die du für deine eigene Argumentation nutzt."}
       ];
 
+
+      // Ergänzender Fragenpool Deutsch, Klassen 5–9. Klasse 9 orientiert sich am sächsischen Lehrplan: Lesen und Verstehen, Drama, Argumentieren, Bewerbung, journalistische Texte, Kommunikation und Sprachreflexion.
+      const additionalQuestions = [
+        {grade:5,topic:"Satzbau",q:"Welcher Satz ist ein Aussagesatz?",a:["Komm bitte sofort!","Der Hund schläft im Körbchen.","Wann fährt der Bus?"],correct:1,why:"Ein Aussagesatz teilt etwas mit und endet meist mit einem Punkt."},
+        {grade:5,topic:"Rechtschreibung",q:"Welches Wort muss am Satzanfang großgeschrieben werden?",a:["morgen","laufen","Heute"],correct:2,why:"Das erste Wort eines Satzes wird großgeschrieben."},
+        {grade:5,topic:"Wörterbuch",q:"Wie findest du ein Wort im Wörterbuch am schnellsten?",a:["Nach dem Alphabet suchen","Nach der Wortlänge suchen","Im Kapitelende beginnen"],correct:0,why:"Wörterbücher ordnen Stichwörter alphabetisch."},
+        {grade:5,topic:"Erzählen",q:"Was hilft, eine spannende Geschichte verständlich aufzubauen?",a:["Ereignisse ohne Zusammenhang aufzählen","Eine Einleitung, einen geordneten Verlauf und einen passenden Schluss gestalten","Alle Figuren gleich zu Beginn erklären"],correct:1,why:"Ein klarer Aufbau führt die Lesenden durch die Handlung und steigert die Spannung."},
+        {grade:5,topic:"Wortbildung",q:"Welches Wort gehört zur Wortfamilie von „fahren“?",a:["Fahrrad","Feuer","Farbe"],correct:0,why:"„Fahrrad“ ist mit „fahren“ verwandt."},
+        {grade:5,topic:"Zeichensetzung",q:"Welches Satzzeichen steht am Ende einer Frage?",a:["Doppelpunkt","Fragezeichen","Komma"],correct:1,why:"Ein Fragesatz endet mit einem Fragezeichen."},
+        {grade:5,topic:"Gedichte",q:"Welche Wörter bilden einen Endreim?",a:["Haus – Maus","Baum – Blatt","Stern – Stein"],correct:0,why:"„Haus“ und „Maus“ klingen am Wortende gleich."},
+        {grade:5,topic:"Zusammenfassen",q:"Welche Formulierung passt zu einer knappen Inhaltsangabe?",a:["Ich fand die Geschichte toll.","Zuerst verirrt sich Mia im Wald, später findet sie den Weg zurück.","Die Geschichte ist bestimmt wahr."],correct:1,why:"Eine Inhaltsangabe nennt die wichtigsten Ereignisse sachlich und knapp."},
+        {grade:5,topic:"Beschreiben",q:"Was ist beim Beschreiben eines Gegenstands besonders hilfreich?",a:["Merkmale in einer sinnvollen Reihenfolge nennen","Nur die eigene Meinung aufschreiben","Einzelheiten zufällig aufzählen"],correct:0,why:"Eine geordnete Beschreibung macht Merkmale nachvollziehbar."},
+        {grade:5,topic:"Wörtliche Rede",q:"Welche Zeichen schließen eine wörtliche Rede ein?",a:["Klammern","Anführungszeichen","Schrägstriche"],correct:1,why:"Wörtliche Rede wird im Deutschen in Anführungszeichen gesetzt."},
+
+        {grade:6,topic:"Grammatik",q:"Mit welcher Frage bestimmst du meist den Dativ?",a:["Wen oder was?","Wem?","Wessen?"],correct:1,why:"Der Dativ wird oft mit der Frage „Wem?“ erfragt."},
+        {grade:6,topic:"Zeitformen",q:"In welcher Zeitform steht „Wir haben den Zug erreicht“?",a:["Perfekt","Präteritum","Futur I"],correct:0,why:"„Haben erreicht“ bildet das Perfekt."},
+        {grade:6,topic:"Adjektive",q:"Welche Steigerungsform ist richtig?",a:["schnell – schneller – am schnellsten","schnell – schnelliger – am schnellsten","schnell – schnellster – am schnellersten"],correct:0,why:"Die regelmäßige Steigerung lautet Positiv, Komparativ, Superlativ."},
+        {grade:6,topic:"Berichten",q:"Welche Information gehört in einen sachlichen Bericht?",a:["Der genaue Zeitpunkt des Ereignisses","Die persönliche Spannung beim Erzählen","Eine erfundene Überraschung"],correct:0,why:"Ein Bericht informiert genau und sachlich, zum Beispiel über Zeit und Ort."},
+        {grade:6,topic:"Lesestrategien",q:"Was hilft dir, die Kernaussage eines Sachtextes zu finden?",a:["Jeden Satz auswendig lernen","Überschrift und wichtige Aussagen prüfen","Nur das letzte Wort lesen"],correct:1,why:"Überschrift und zentrale Aussagen helfen, das Hauptthema zu erfassen."},
+        {grade:6,topic:"Wortschatz",q:"Welches Wort ist ein passendes Synonym für „beginnen“?",a:["anfangen","beenden","verhindern"],correct:0,why:"„Anfangen“ bedeutet nahezu dasselbe wie „beginnen“."},
+        {grade:6,topic:"Satzglieder",q:"Welcher Teil ist das Prädikat in „Mila öffnet vorsichtig die Tür“?",a:["Mila","öffnet","die Tür"],correct:1,why:"Das Prädikat enthält die Handlung; hier ist es das Verb „öffnet“."},
+        {grade:6,topic:"Anleitungen",q:"Welche Form passt besonders gut zu einer Handlungsanweisung?",a:["Imperativ: „Drehe die Schraube fest.“","Rückblick: „Gestern drehte ich …“","Wunsch: „Wenn ich doch …“"],correct:0,why:"Der Imperativ fordert direkt zu einer Handlung auf."},
+        {grade:6,topic:"Wortbildung",q:"Wie nennt man ein zusammengesetztes Wort wie „Schulhof“?",a:["Zusammensetzung","Abkürzung","Reimwort"],correct:0,why:"„Schulhof“ besteht aus den Wörtern „Schule“ und „Hof“."},
+        {grade:6,topic:"Satzverknüpfung",q:"Welches Wort verbindet zwei Aussagen als Gegensatz?",a:["aber","weil","damit"],correct:0,why:"„Aber“ leitet einen Gegensatz oder eine Einschränkung ein."},
+
+        {grade:7,topic:"Satzgefüge",q:"Wo steht das finite Verb im Nebensatz „…, weil der Bus später kommt“?",a:["Am Anfang","An zweiter Stelle","Am Ende"],correct:2,why:"Im Nebensatz steht das finite Verb in der Regel am Ende."},
+        {grade:7,topic:"Nebensätze",q:"Welcher Satz enthält einen temporalen Nebensatz?",a:["Wir warten, bis der Regen aufhört.","Wir warten, weil es regnet.","Wir warten, damit du uns findest."],correct:0,why:"„Bis der Regen aufhört“ gibt an, wann wir warten."},
+        {grade:7,topic:"Wörtliche Rede",q:"Wie heißt die Wiedergabe einer Äußerung mit den ursprünglichen Worten?",a:["Indirekte Rede","Wörtliche Rede","Inhaltsangabe"],correct:1,why:"In der wörtlichen Rede werden die Worte einer Person direkt wiedergegeben."},
+        {grade:7,topic:"Wortbildung",q:"Wie wird aus „spielen“ ein Nomen?",a:["das Spielen","spielend","verspielen"],correct:0,why:"Bei der Nominalisierung wird das Verb zum Nomen und großgeschrieben."},
+        {grade:7,topic:"Argumentieren",q:"Was macht ein Beispiel in einem Argument?",a:["Es veranschaulicht die Begründung","Es ersetzt immer die These","Es nennt nur das Thema"],correct:0,why:"Ein Beispiel macht eine Begründung anschaulich und überprüfbar."},
+        {grade:7,topic:"Gedicht",q:"Was ist eine Strophe?",a:["Eine Gruppe von Versen in einem Gedicht","Der Titel eines Gedichts","Ein einzelner Buchstabe am Zeilenende"],correct:0,why:"Mehrere Verse bilden gemeinsam eine Strophe."},
+        {grade:7,topic:"Satzglieder",q:"Welche Frage passt zu einem Lokaladverbial?",a:["Wo?","Warum?","Wie oft?"],correct:0,why:"Ein Lokaladverbial gibt einen Ort an und beantwortet die Frage „Wo?“."},
+        {grade:7,topic:"Kommasetzung",q:"Welches Satzzeichen trennt einen Nebensatz vom Hauptsatz?",a:["Komma","Bindestrich","Doppelpunkt"],correct:0,why:"Haupt- und Nebensatz werden durch ein Komma getrennt."},
+        {grade:7,topic:"Texte untersuchen",q:"Was ist ein sachlicher Hinweis auf die Textsorte Bericht?",a:["Der Text nennt geordnet überprüfbare Informationen","Der Text erfindet innere Gedanken","Der Text endet mit einer Pointe"],correct:0,why:"Ein Bericht informiert über ein Ereignis mit überprüfbaren Angaben."},
+        {grade:7,topic:"Sprachliche Bilder",q:"Was bewirkt ein Vergleich mit „wie“?",a:["Er veranschaulicht eine Ähnlichkeit","Er nennt immer eine Ursache","Er kennzeichnet wörtliche Rede"],correct:0,why:"Ein Vergleich stellt zwei Bereiche mithilfe eines Vergleichsworts in Beziehung."},
+
+        {grade:8,topic:"Textanalyse",q:"Was gehört in eine sachliche Zusammenfassung?",a:["Wesentliche Inhalte in eigenen Worten","Eine ausführliche Bewertung jeder Figur","Viele wörtliche Zitate ohne Erklärung"],correct:0,why:"Eine Zusammenfassung gibt die wesentlichen Inhalte knapp und sachlich wieder."},
+        {grade:8,topic:"Argumentieren",q:"Welche Reihenfolge ergibt ein vollständiges Argument?",a:["These – Begründung – Beispiel","Beispiel – Überschrift – Frage","Schluss – Gefühl – Wiederholung"],correct:0,why:"Die These wird begründet und durch ein Beispiel gestützt."},
+        {grade:8,topic:"Werbung",q:"Welche Absicht verfolgt ein Werbetext meistens?",a:["Zum Kauf oder zur Nutzung bewegen","Ein Ereignis neutral dokumentieren","Eine Handlung vollständig nacherzählen"],correct:0,why:"Werbung appelliert an die Lesenden und möchte ihr Verhalten beeinflussen."},
+        {grade:8,topic:"Textbelege",q:"Wie belegst du eine Deutung überzeugend?",a:["Mit einer passenden Textstelle und einer Erklärung","Nur mit deiner Meinung","Mit einer Überschrift aus einem anderen Text"],correct:0,why:"Eine Deutung wird durch passende Belege und nachvollziehbare Erklärungen gestützt."},
+        {grade:8,topic:"Rechtschreibung",q:"Welche Schreibweise ist richtig?",a:["spazieren gehen","spazierengehen","Spazieren Gehen"],correct:0,why:"Die Verbindung aus Verb und Verb wird hier getrennt geschrieben."},
+        {grade:8,topic:"Grammatik",q:"Welcher Satz ist ein Satzgefüge?",a:["Die Sonne scheint, und der Wind weht.","Wir bleiben drinnen, weil es stürmt.","Die Sonne scheint; der Wind weht."],correct:1,why:"Ein Satzgefüge besteht aus Hauptsatz und Nebensatz."},
+        {grade:8,topic:"Pragmatische Texte",q:"Was kennzeichnet einen Kommentar?",a:["Er nimmt begründet Stellung zu einem Thema","Er beschränkt sich auf eine neutrale Ereignismeldung","Er enthält nur eine Figurenrede"],correct:0,why:"Ein Kommentar bewertet ein Thema und begründet die eigene Position."},
+        {grade:8,topic:"Beschreiben",q:"Welche Reihenfolge eignet sich für eine Wegbeschreibung?",a:["Vom Ausgangspunkt Schritt für Schritt zum Ziel","Zuerst das Ziel, dann zufällige Einzelheiten","Nur die wichtigsten Straßennamen alphabetisch"],correct:0,why:"Eine Wegbeschreibung folgt der räumlichen Reihenfolge des Weges."},
+        {grade:8,topic:"Satzglieder",q:"Welche Frage hilft beim Bestimmen eines Akkusativobjekts?",a:["Wem?","Wen oder was?","Wo?"],correct:1,why:"Das Akkusativobjekt antwortet typischerweise auf „Wen oder was?“."},
+        {grade:8,topic:"Lesen",q:"Was bedeutet es, eine Textaussage zu erschließen?",a:["Informationen verbinden und daraus eine begründete Folgerung ziehen","Den Text ohne Verständnis laut lesen","Nur einzelne Wörter zählen"],correct:0,why:"Erschließen heißt, Textinformationen zu verbinden und begründet zu deuten."},
+
+        {grade:9,topic:"Drama · Konflikt",q:"Was solltest du bei der Analyse einer Dramaszene zuerst klären?",a:["Die Grundsituation und die Stellung der Szene im Handlungsverlauf","Die Biografie aller Zuschauenden","Nur die Zahl der Requisiten"],correct:0,why:"Die Szene wird verständlich, wenn ihre Situation und Funktion im Gesamtstück geklärt sind."},
+        {grade:9,topic:"Drama · Figuren",q:"Woran erkennst du eine Kontrastfigur?",a:["Sie hebt Eigenschaften einer anderen Figur durch deutliche Gegensätze hervor","Sie kommt ausschließlich im Schlussbild vor","Sie spricht nie mit anderen Figuren"],correct:0,why:"Kontrastfiguren machen Unterschiede und Spannungen zwischen Figuren sichtbar."},
+        {grade:9,topic:"Textinterpretation",q:"Wie stützt du eine Deutung literarischer Texte?",a:["Mit treffenden Textbelegen und einer Erklärung ihrer Bedeutung","Mit einer Inhaltsangabe ohne Bezug zur Deutung","Mit Vermutungen über die Autorperson"],correct:0,why:"Eine Interpretation verbindet eine begründete Deutung mit passenden Textbelegen."},
+        {grade:9,topic:"Argumentation",q:"Was ist bei einer dialektischen Erörterung wichtig?",a:["Gegenpositionen prüfen und gegeneinander abwägen","Nur eine Seite wiederholen","Beispiele ohne These sammeln"],correct:0,why:"Dialektisches Erörtern prüft unterschiedliche Positionen und führt zu einem abgewogenen Urteil."},
+        {grade:9,topic:"Kommunikation",q:"Welche Zuordnung passt zum Kommunikationsmodell?",a:["Sender formuliert eine Nachricht, Empfänger nimmt sie auf und deutet sie","Empfänger sendet immer ohne Nachricht","Medium ersetzt Sender und Empfänger"],correct:0,why:"Kommunikation umfasst unter anderem Sender, Nachricht, Medium und Empfänger."},
+        {grade:9,topic:"Bewerbung",q:"Was gehört in ein überzeugendes Bewerbungsschreiben?",a:["Bezug zur Stelle und passende eigene Fähigkeiten","Eine vollständige Nacherzählung des Lebenslaufs","Private Angaben ohne Bezug zur Stelle"],correct:0,why:"Das Schreiben zeigt, warum die eigenen Fähigkeiten zur konkreten Stelle passen."},
+        {grade:9,topic:"Lebenslauf",q:"Wie sollte ein tabellarischer Lebenslauf gestaltet sein?",a:["Übersichtlich, geordnet und auf relevante Angaben konzentriert","Als ungegliederter Fließtext mit allen Erinnerungen","Mit wechselnden Schriftarten für jeden Abschnitt"],correct:0,why:"Eine klare Gliederung und relevante Angaben machen den Lebenslauf schnell erfassbar."},
+        {grade:9,topic:"Journalistische Texte",q:"Wodurch unterscheidet sich ein Kommentar von einer Nachricht?",a:["Der Kommentar bewertet; die Nachricht informiert möglichst sachlich","Die Nachricht enthält immer mehr persönliche Wertungen","Ein Kommentar darf keine Begründung enthalten"],correct:0,why:"Die Nachricht informiert, der Kommentar nimmt begründet Stellung."},
+        {grade:9,topic:"Praktikumsbericht",q:"Welche Formulierung passt zu einem sachlichen Praktikumsbericht?",a:["Um 9 Uhr erklärte mir die Ausbilderin den Ablauf der Sicherheitsprüfung.","Der Tag war mega cool und total krass.","Ich glaube, alle fanden die Werkstatt super."],correct:0,why:"Ein Bericht dokumentiert Beobachtungen und Abläufe präzise und sachlich."},
+        {grade:9,topic:"Textanalyse",q:"Was untersuchst du bei der Analyse eines pragmatischen Textes?",a:["Aussage, Aufbau, Argumente und sprachliche Gestaltung","Nur die Zahl der Absätze","Ausschließlich, ob dir der Text gefällt"],correct:0,why:"Eine Analyse erschließt Inhalt, Struktur, Argumentation und sprachliche Mittel aspektorientiert."}
+      ];
+      questions.splice(0,questions.length,...questions.filter(q=>q.grade<=9),...additionalQuestions);
+
       const canvas=document.getElementById("battleCanvas"),ctx=canvas.getContext("2d");
       const $=id=>document.getElementById(id);
       const gameRoot=$("gameRoot"),fullscreenGate=$("fullscreenGate"),fullscreenButton=$("fullscreenButton"),fullscreenMessage=$("fullscreenMessage");
@@ -439,8 +591,22 @@ const questions = [
       let touchPointer=false,gamepadFire=false,gamepadMove={left:false,right:false,up:false,down:false},sectorFlash=0;
 
       function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
-      function refillQuestions(){const g=gradeFilter.value;quizDeck=shuffle(questions.filter(q=>g==="all"||String(q.grade)===g));quizIndex=0;}
-      function nextQuiz(){if(!quizDeck.length||quizIndex>=quizDeck.length)refillQuestions();return quizDeck[quizIndex++];}
+      let lastQuestionText="";
+      function refillQuestions(){
+        const g=gradeFilter.value;
+        quizDeck=shuffle(questions.filter(q=>g==="all"||String(q.grade)===g));
+        if(quizDeck.length>1&&quizDeck[0].q===lastQuestionText){
+          const swapAt=quizDeck.findIndex((q,i)=>i>0&&q.q!==lastQuestionText);
+          if(swapAt>0)[quizDeck[0],quizDeck[swapAt]]=[quizDeck[swapAt],quizDeck[0]];
+        }
+        quizIndex=0;
+      }
+      function nextQuiz(){
+        if(!quizDeck.length||quizIndex>=quizDeck.length)refillQuestions();
+        const q=quizDeck[quizIndex++];
+        lastQuestionText=q.q;
+        return q;
+      }
       function setStatus(s){statusLine.textContent=s;}
       function currentUpgradeLevel(id){
         if(id==="engine")return Math.round((player.speed-370)/75);
@@ -694,23 +860,54 @@ const questions = [
         draw();requestAnimationFrame(frame);
       }
       function keyChange(ev,on){
-        const k=ev.key.toLowerCase(),map={arrowleft:"left",a:"left",arrowright:"right",d:"right",arrowup:"up",w:"up",arrowdown:"down",s:"down"," ":"space"};
+        const k=ev.key.toLowerCase(),map={a:"left",d:"right",w:"up",s:"down"," ":"space"};
         if(map[k]){ev.preventDefault();player.move[map[k]]=on;}
       }
-      document.addEventListener("keydown",ev=>{if(document.fullscreenElement&&phase==="battle")keyChange(ev,true);});
+      function focusAnswer(direction){
+        const items=[...answers.querySelectorAll(".answer:not(:disabled)")];
+        if(!items.length)return;
+        let index=items.indexOf(document.activeElement);
+        if(index<0)index=0;
+        items[(index+direction+items.length)%items.length].focus({preventScroll:true});
+      }
+      document.addEventListener("keydown",ev=>{
+        if(!document.fullscreenElement)return;
+        const k=ev.key.toLowerCase();
+        if(phase==="battle"){
+          if(k==="p"){ev.preventDefault();pauseButton.click();return;}
+          if(k==="r"){ev.preventDefault();resetGame();return;}
+          keyChange(ev,true);return;
+        }
+        if(phase==="research"){
+          if(k==="w"){ev.preventDefault();focusAnswer(-1);return;}
+          if(k==="s"){ev.preventDefault();focusAnswer(1);return;}
+          if(["1","2","3"].includes(k)){ev.preventDefault();answers.querySelectorAll(".answer")[Number(k)-1]?.click();return;}
+          if(k==="enter"){
+            ev.preventDefault();
+            if(researchNext.classList.contains("visible"))researchNext.click();
+            else (answers.querySelector(".answer:not(:disabled)")||answers.querySelector(".answer"))?.click();
+          }
+          return;
+        }
+        if(phase==="hangar"||phase==="ready"){
+          if(k>="1"&&k<="6"){ev.preventDefault();document.querySelectorAll(".upgrade-card")[Number(k)-1]?.click();return;}
+          if(k==="enter"&&!startButton.disabled){ev.preventDefault();startButton.click();return;}
+          if(k==="r"){ev.preventDefault();resetGame();}
+        }
+      });
       document.addEventListener("keyup",ev=>keyChange(ev,false));
       window.addEventListener("blur",()=>Object.keys(player.move).forEach(k=>player.move[k]=false));
       canvas.addEventListener("pointermove",ev=>{
-        if(!document.fullscreenElement||phase!=="battle")return;
-        const r=canvas.getBoundingClientRect();player.x=(ev.clientX-r.left)/r.width*W;player.x=Math.max(48,Math.min(W-48,player.x));
-        if(ev.pointerType==="touch"){player.y=(ev.clientY-r.top)/r.height*H;player.y=Math.max(H*.56,Math.min(H-54,player.y));}
+        if(ev.pointerType!=="touch"||!document.fullscreenElement||phase!=="battle")return;
+        const r=canvas.getBoundingClientRect();
+        player.x=(ev.clientX-r.left)/r.width*W;player.x=Math.max(48,Math.min(W-48,player.x));
+        player.y=(ev.clientY-r.top)/r.height*H;player.y=Math.max(H*.56,Math.min(H-54,player.y));
       });
       canvas.addEventListener("pointerdown",ev=>{
-        if(!document.fullscreenElement||phase!=="battle")return;
-        canvas.setPointerCapture?.(ev.pointerId);
-        if(ev.pointerType==="touch"){touchPointer=true;player.move.fire=true;}
+        if(ev.pointerType!=="touch"||!document.fullscreenElement||phase!=="battle")return;
+        canvas.setPointerCapture?.(ev.pointerId);touchPointer=true;player.move.fire=true;
       });
-      canvas.addEventListener("pointerup",()=>{touchPointer=false;player.move.fire=false;});
+      canvas.addEventListener("pointerup",ev=>{if(ev.pointerType==="touch"){touchPointer=false;player.move.fire=false;}});
       canvas.addEventListener("pointercancel",()=>{touchPointer=false;player.move.fire=false;});
       document.querySelectorAll("[data-control]").forEach(button=>{
         const control=button.dataset.control;
@@ -742,16 +939,17 @@ const questions = [
         questionText.textContent=q.q;feedback.textContent="Wähle die beste Antwort.";answers.innerHTML="";
         q.a.forEach((text,i)=>{
           const b=document.createElement("button");b.type="button";b.className="answer";
-          b.textContent=String.fromCharCode(65+i)+") "+text;b.addEventListener("click",()=>answerQuestion(i,b));answers.append(b);
+          b.dataset.answerIndex=i;b.textContent=String.fromCharCode(65+i)+") "+text;b.addEventListener("click",()=>answerQuestion(i,b));answers.append(b);
         });
+        answers.querySelector(".answer")?.focus({preventScroll:true});
       }
       function answerQuestion(index,button){
         if(answerLocked)return;const q=researchPool[questionNo];
-        if(index!==q.correct){button.classList.add("wrong");button.disabled=true;feedback.textContent="Noch nicht. "+q.why;return;}
+        if(index!==q.correct){button.classList.add("wrong");button.disabled=true;feedback.textContent="Noch nicht. "+q.why;answers.querySelector(".answer:not(:disabled)")?.focus({preventScroll:true});return;}
         answerLocked=true;buildPoints+=2;
         answers.querySelectorAll("button").forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add("correct");});
         updateHud();feedback.textContent="Richtig! +2 Upgrade-Punkte. Spar für starke Waffen oder wähle günstige Extras.";
-        researchNext.textContent=questionNo<2?"Nächste Frage →":"Ergebnisse ansehen →";researchNext.classList.add("visible");
+        researchNext.textContent=questionNo<2?"Nächste Frage →":"Ergebnisse ansehen →";researchNext.classList.add("visible");researchNext.focus({preventScroll:true});
       }
       function endGame(){
         gameOver=true;phase="gameover";paused=false;updatePhase();
