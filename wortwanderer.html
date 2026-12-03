@@ -545,6 +545,19 @@
       #gameRoot:fullscreen .launch-hint{min-height:30px;padding:0 7px;font-size:.58rem}
       #gameRoot:fullscreen .flight-hud{padding-top:112px}
     }
+    /* The battle canvas fills the fullscreen viewport; no leftover letterbox band. */
+    #gameRoot:fullscreen .battle-layout,
+    #gameRoot:fullscreen .battlefield-card,
+    #gameRoot:fullscreen .canvas-wrap{position:absolute!important;inset:0!important;width:100%!important;height:100dvh!important;max-height:none!important;min-height:0!important}
+    #gameRoot:fullscreen .battle-layout{z-index:1!important;display:block!important;overflow:hidden}
+    #gameRoot:fullscreen .battlefield-card{display:block!important;border:0!important;background:transparent!important}
+    #gameRoot:fullscreen .canvas-wrap{display:block!important;padding:0!important;overflow:hidden!important;background:#070b15!important}
+    #gameRoot:fullscreen #battleCanvas{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;object-fit:fill!important;background:#070b15}
+    #gameRoot:fullscreen .flight-hud{position:absolute!important;inset:0!important;height:100%!important}
+    #gameRoot:fullscreen .flight-hud-top{padding-top:2px}
+    #gameRoot:fullscreen .upgrade-shop{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+    #gameRoot:fullscreen .upgrade-card{grid-template-columns:22px minmax(0,1fr) auto;gap:4px}
+    #gameRoot:fullscreen .highscore-box{padding:7px;margin-top:8px}
   </style>
 </head>
 <body>
@@ -648,6 +661,8 @@
           <button class="upgrade-card" type="button" data-upgrade="drone"><span class="upgrade-icon">✦</span><span><strong>Begleitdroide</strong><small>Zusätzlicher automatischer Beschuss</small></span><span class="upgrade-price">4 P</span></button>
           <button class="upgrade-card" type="button" data-upgrade="cannon"><span class="upgrade-icon">◆</span><span><strong>Plasmakanone</strong><small>Mehr Schaden pro Treffer</small></span><span class="upgrade-price">5 P</span></button>
           <button class="upgrade-card" type="button" data-upgrade="repair"><span class="upgrade-icon">+</span><span><strong>Reparaturkit</strong><small>Stellt einen Hüllenpunkt wieder her</small></span><span class="upgrade-price">2 P</span></button>
+          <button class="upgrade-card" type="button" data-upgrade="rockets"><span class="upgrade-icon">➤</span><span><strong>Lenkraketen</strong><small>Automatisch zielende Raketen · ab Welle 2</small></span><span class="upgrade-price">5 P</span></button>
+          <button class="upgrade-card" type="button" data-upgrade="reactor"><span class="upgrade-icon">✚</span><span><strong>Reaktorpanzer</strong><small>Zusätzliche Schiffshülle · ab Welle 2</small></span><span class="upgrade-price">4 P</span></button>
         </div>
         <div class="upgrade-tags" id="upgradeTags" aria-label="Aktive Upgrades"></div>
 
@@ -676,39 +691,607 @@
   <script>
     (() => {
 const questions = [
-        {grade:5,topic:"Wortarten",q:"Welches Wort ist ein Substantiv?",a:["laufen","freundlich","Abenteuer"],correct:2,why:"„Abenteuer“ bezeichnet etwas und wird als Substantiv großgeschrieben."},
-        {grade:5,topic:"Satzglieder",q:"Wer ist das Subjekt im Satz: „Der kleine Hund jagt den Ball“?",a:["der kleine Hund","jagt","den Ball"],correct:0,why:"Das Subjekt antwortet auf die Frage „Wer oder was jagt?“."},
-        {grade:5,topic:"Märchen",q:"Welcher Satz klingt typisch für ein Märchen?",a:["Am nächsten Dienstag beginnt der Unterricht.","Es war einmal ein König.","Laut Wetterbericht regnet es."],correct:1,why:"„Es war einmal“ ist eine typische Märcheneinleitung."},
-        {grade:5,topic:"Rechtschreibung",q:"Welches Wort ist richtig geschrieben?",a:["Fahrrad","Farrad","Fahrradt"],correct:0,why:"Das Wort wird mit h und doppeltem r geschrieben: Fahrrad."},
-        {grade:6,topic:"Wortarten",q:"Welches Wort ist ein Adjektiv?",a:["springen","leuchtend","Laterne"],correct:1,why:"„Leuchtend“ beschreibt eine Eigenschaft."},
-        {grade:6,topic:"Zeitformen",q:"In welcher Zeitform steht „Wir lasen ein spannendes Buch“?",a:["Präsens","Präteritum","Futur I"],correct:1,why:"„Lasen“ ist die Präteritumform von „lesen“."},
-        {grade:6,topic:"Direkte Rede",q:"Welche Zeichensetzung ist richtig?",a:["Mila sagt: „Ich komme später.“","Mila sagt „Ich komme später“.","Mila sagt, „Ich komme später.“"],correct:0,why:"Vor der wörtlichen Rede steht hier ein Doppelpunkt; der Satzpunkt steht in den Anführungszeichen."},
-        {grade:6,topic:"Zusammenfassen",q:"Was gehört in eine sachliche Inhaltsangabe?",a:["Die wichtigsten Ereignisse in eigenen Worten","Jede Einzelheit und jede wörtliche Rede","Die persönliche Bewertung aller Figuren"],correct:0,why:"Eine Inhaltsangabe fasst die wesentlichen Ereignisse knapp und sachlich zusammen."},
-        {grade:7,topic:"Satzgefüge",q:"Wo muss ein Komma stehen?",a:["Ich hoffe dass du kommst.","Ich hoffe, dass du kommst.","Ich, hoffe dass du kommst."],correct:1,why:"Nebensätze werden mit Komma vom Hauptsatz abgetrennt."},
-        {grade:7,topic:"Wortarten",q:"Welches Wort ist ein Pronomen?",a:["sie","schön","gestern"],correct:0,why:"„Sie“ kann als Pronomen ein Nomen ersetzen."},
-        {grade:7,topic:"Ballade",q:"Was ist typisch für eine Ballade?",a:["Sie verbindet erzählende, lyrische und dramatische Elemente.","Sie besteht ausschließlich aus Regieanweisungen.","Sie enthält immer nur einen einzigen Reim."],correct:0,why:"Die Ballade verbindet Merkmale der Epik, Lyrik und Dramatik."},
-        {grade:7,topic:"Sprachbilder",q:"Welches Beispiel ist eine Personifikation?",a:["Der Wind flüstert durch die Bäume.","Der Wind ist stark.","Ein starker Wind weht."],correct:0,why:"Dem Wind wird menschliches Sprechen zugeschrieben."},
-        {grade:8,topic:"Satzglieder",q:"Welches Satzglied ist „wegen des Sturms“ in „Wegen des Sturms blieb die Fähre im Hafen“?",a:["Temporaladverbial","Kausaladverbial","Lokaladverbial"],correct:1,why:"Die Wortgruppe nennt den Grund: Warum blieb die Fähre im Hafen?"}, 
-        {grade:8,topic:"Erzählperspektive",q:"Woran erkennst du eine Ich-Erzählung?",a:["Die erzählende Figur spricht von sich mit „ich“.","Jede Figur wird von außen beschrieben.","Der Text enthält keine Gedanken."],correct:0,why:"In der Ich-Erzählung ist die Erzählinstanz selbst als „ich“ im Text präsent."},
-        {grade:8,topic:"Berichten",q:"Was ist für einen sachlichen Bericht besonders wichtig?",a:["Eine klare Reihenfolge und genaue Informationen","Viele persönliche Gefühle","Ein überraschendes Ende"],correct:0,why:"Ein Bericht informiert sachlich und geordnet über ein Ereignis."},
-        {grade:8,topic:"Rhetorik",q:"Was ist eine Metapher?",a:["Ein bildhafter Ausdruck ohne „wie“","Ein Vergleich mit „wie“","Eine Frage, die keine Antwort erwartet"],correct:0,why:"Die Metapher überträgt eine Bedeutung bildhaft, zum Beispiel „ein Meer aus Lichtern“."},
-        {grade:9,topic:"Drama",q:"Wie heißt die Regieanweisung in einem Drama?",a:["Eine Anweisung zum Spiel oder zur Bühne","Eine Zusammenfassung des letzten Kapitels","Ein Reim am Ende des Auftritts"],correct:0,why:"Regieanweisungen beschreiben beispielsweise Bewegungen, Gesten oder Bühnenbild."},
-        {grade:9,topic:"Figurencharakterisierung",q:"Was ist ein indirekter Hinweis auf eine Figur?",a:["Der Erzähler nennt ausdrücklich ihre Eigenschaften.","Du erschließt ihre Eigenschaft aus ihren Handlungen.","Eine Überschrift nennt ihren Namen."],correct:1,why:"Bei der indirekten Charakterisierung leitest du Eigenschaften aus Verhalten, Sprache oder Wirkung ab."},
-        {grade:9,topic:"Argumentation",q:"Welche Reihenfolge ist für ein begründetes Argument überzeugend?",a:["Behauptung – Begründung – Beispiel","Beispiel – Schluss – Behauptung","Gefühl – Behauptung – Wiederholung"],correct:0,why:"Ein Argument wird durch Begründung und Beispiel nachvollziehbar gestützt."},
-        {grade:9,topic:"Satzgefüge",q:"Welcher Satz enthält einen Relativsatz?",a:["Das Buch, das du mir empfohlen hast, ist spannend.","Ich lese heute, weil es regnet.","Morgen fahre ich nach Leipzig."],correct:0,why:"„das du mir empfohlen hast“ bezieht sich auf das Nomen „Buch“."},
-        {grade:10,topic:"Gedichtanalyse",q:"Was bezeichnet das lyrische Ich?",a:["Die sprechende Stimme im Gedicht","Immer die Autorin oder den Autor persönlich","Die Hauptfigur eines Dramas"],correct:0,why:"Das lyrische Ich ist die Stimme des Gedichts; es darf nicht automatisch mit der Autorperson gleichgesetzt werden."},
-        {grade:10,topic:"Dramenanalyse",q:"Was zeigt ein Konflikt im Drama?",a:["Unterschiedliche Interessen oder Ziele, die aufeinandertreffen","Die Zahl der Aufzüge","Nur den Ort der Handlung"],correct:0,why:"Dramatische Konflikte entstehen, wenn Interessen, Werte oder Ziele kollidieren."},
-        {grade:10,topic:"Stilmittel",q:"Welches Beispiel ist eine rhetorische Frage?",a:["Wer möchte nicht in Frieden leben?","Wann beginnt die Pause?","Wie spät ist es?"],correct:0,why:"Die rhetorische Frage erwartet keine echte Antwort; sie verstärkt eine Aussage."},
-        {grade:10,topic:"Erörterung",q:"Was leistet ein Gegenargument in einer Erörterung?",a:["Es zeigt eine andere Position, die geprüft und abgewogen wird.","Es ersetzt die eigene These.","Es wiederholt nur den Schluss."],correct:0,why:"Ein Gegenargument macht die Abwägung differenzierter."},
-        {grade:11,topic:"Sprachgebrauch",q:"Was bewirkt eine Antithese?",a:["Sie stellt gegensätzliche Gedanken gegenüber.","Sie reiht mehrere gleichartige Begriffe aneinander.","Sie lässt ein Satzglied aus."],correct:0,why:"Die Antithese schärft einen Gegensatz, etwa „arm und reich“."},
-        {grade:11,topic:"Erzähltheorie",q:"Was bedeutet „unzuverlässiges Erzählen“?",a:["Die Darstellung lässt Zweifel an der Deutung oder Glaubwürdigkeit der Erzählinstanz entstehen.","Der Text hat keine Erzählinstanz.","Die Handlung wird ausschließlich rückwärts erzählt."],correct:0,why:"Lesende müssen Aussagen der Erzählinstanz kritisch prüfen."},
-        {grade:11,topic:"Gedichtanalyse",q:"Was ist ein Enjambement?",a:["Ein Satz läuft über das Versende hinaus weiter.","Ein Gedicht hat keinen Titel.","Zwei Wörter reimen sich am Zeilenende."],correct:0,why:"Beim Enjambement wird der Satz über die Versgrenze hinweg fortgeführt."},
-        {grade:11,topic:"Interpretation",q:"Welche Aussage ist eine tragfähige Deutungshypothese?",a:["Sie formuliert eine überprüfbare Gesamtdeutung, die am Text belegt wird.","Sie nennt nur das Thema in einem Wort.","Sie fasst den Schluss des Textes nach."],correct:0,why:"Eine Deutungshypothese gibt eine begründbare Lesart vor, die du im Text überprüfst."},
-        {grade:12,topic:"Rhetorik",q:"Was ist eine Klimax?",a:["Eine stufenweise Steigerung","Eine Gegenüberstellung von Gegensätzen","Eine Wiederholung am Satzanfang"],correct:0,why:"Die Klimax steigert Ausdrücke oder Gedanken, zum Beispiel „gut, besser, am besten“."},
-        {grade:12,topic:"Textanalyse",q:"Was bedeutet es, eine Deutung am Text zu plausibilisieren?",a:["Sie mit passenden Textbelegen und nachvollziehbaren Schlussfolgerungen zu stützen.","Sie möglichst originell zu formulieren.","Sie durch eine Inhaltsangabe zu ersetzen."],correct:0,why:"Eine plausible Interpretation verbindet Textbelege mit nachvollziehbarer Analyse."},
-        {grade:12,topic:"Literaturgeschichte",q:"Was bezeichnet eine Literaturepoche?",a:["Einen Zeitraum mit typischen literarischen und kulturellen Merkmalen","Die Lebenszeit einer einzelnen Figur","Die Reihenfolge der Kapitel eines Romans"],correct:0,why:"Epochen fassen wiederkehrende Merkmale einer historischen Zeit zusammen."},
-        {grade:12,topic:"Argumentation",q:"Was ist bei einer materialgestützten Erörterung zentral?",a:["Materialien gezielt auszuwerten und in die eigene Argumentation einzubauen.","Alle Materialien nacheinander vollständig abzuschreiben.","Nur die eigene Meinung ohne Belege zu formulieren."],correct:0,why:"Die Materialien liefern Informationen und Perspektiven, die du für deine eigene Argumentation nutzt."}
-      ];
+        {
+                "grade": 5,
+                "topic": "Wortarten",
+                "q": "Welches Wort ist ein Nomen?",
+                "a": [
+                        "freundlich",
+                        "Abenteuer",
+                        "springen"
+                ],
+                "correct": 1,
+                "why": "„Abenteuer“ ist ein Nomen und wird großgeschrieben."
+        },
+        {
+                "grade": 5,
+                "topic": "Satzglieder",
+                "q": "Wer oder was jagt im Satz „Der kleine Hund jagt den Ball“?",
+                "a": [
+                        "der kleine Hund",
+                        "jagt",
+                        "den Ball"
+                ],
+                "correct": 0,
+                "why": "Das Subjekt nennt, wer handelt."
+        },
+        {
+                "grade": 5,
+                "topic": "Märchen",
+                "q": "Welcher Satz beginnt mit einer typischen Märchenformel?",
+                "a": [
+                        "Am Dienstag beginnt die Schule.",
+                        "Es war einmal ein König.",
+                        "Laut Wetterbericht regnet es."
+                ],
+                "correct": 1,
+                "why": "„Es war einmal“ ist eine typische Märcheneinleitung."
+        },
+        {
+                "grade": 5,
+                "topic": "Rechtschreibung",
+                "q": "Wie wird das Wort richtig geschrieben?",
+                "a": [
+                        "Fahrrad",
+                        "Farrad",
+                        "Fahrradt"
+                ],
+                "correct": 0,
+                "why": "Die richtige Schreibweise ist „Fahrrad“."
+        },
+        {
+                "grade": 5,
+                "topic": "Wortarten",
+                "q": "Welches Wort ist im Satz „Mia malt ein Bild“ das Verb?",
+                "a": [
+                        "Mia",
+                        "malt",
+                        "Bild"
+                ],
+                "correct": 1,
+                "why": "„Malt“ bezeichnet die Handlung."
+        },
+        {
+                "grade": 5,
+                "topic": "Artikel",
+                "q": "Welcher Artikel passt: ___ Abenteuer?",
+                "a": [
+                        "der",
+                        "die",
+                        "das"
+                ],
+                "correct": 2,
+                "why": "Es heißt „das Abenteuer“."
+        },
+        {
+                "grade": 5,
+                "topic": "Satzzeichen",
+                "q": "Welches Satzzeichen steht am Ende einer direkten Frage?",
+                "a": [
+                        "Punkt",
+                        "Fragezeichen",
+                        "Doppelpunkt"
+                ],
+                "correct": 1,
+                "why": "Eine direkte Frage endet mit einem Fragezeichen."
+        },
+        {
+                "grade": 5,
+                "topic": "Adjektive",
+                "q": "Welche Wortgruppe besteht nur aus Adjektiven?",
+                "a": [
+                        "leise, freundlich, mutig",
+                        "laufen, leise, springen",
+                        "Freund, mutig, Schule"
+                ],
+                "correct": 0,
+                "why": "Alle drei Wörter beschreiben Eigenschaften."
+        },
+        {
+                "grade": 5,
+                "topic": "Satzglieder",
+                "q": "Welches Satzglied ist „den Apfel“ im Satz „Lena isst den Apfel“?",
+                "a": [
+                        "Subjekt",
+                        "Prädikat",
+                        "Akkusativobjekt"
+                ],
+                "correct": 2,
+                "why": "„Wen oder was isst Lena?“ – den Apfel."
+        },
+        {
+                "grade": 5,
+                "topic": "Rechtschreibung",
+                "q": "Welcher Satz ist richtig geschrieben?",
+                "a": [
+                        "Am morgen fahren wir los.",
+                        "Am Morgen fahren wir los.",
+                        "Am morgen Fahren wir los."
+                ],
+                "correct": 1,
+                "why": "Das Nomen „Morgen“ und der Satzanfang werden großgeschrieben."
+        },
+        {
+                "grade": 6,
+                "topic": "Adjektive",
+                "q": "Welches Wort ist im Satz „Der alte Baum steht am Weg“ ein Adjektiv?",
+                "a": [
+                        "Baum",
+                        "alte",
+                        "steht"
+                ],
+                "correct": 1,
+                "why": "„Alte“ beschreibt den Baum."
+        },
+        {
+                "grade": 6,
+                "topic": "Zeitformen",
+                "q": "In welcher Zeitform steht „Wir lasen ein spannendes Buch“?",
+                "a": [
+                        "Präsens",
+                        "Präteritum",
+                        "Futur I"
+                ],
+                "correct": 1,
+                "why": "„Lasen“ ist die Präteritumform von „lesen“."
+        },
+        {
+                "grade": 6,
+                "topic": "Direkte Rede",
+                "q": "Welche Zeichensetzung ist richtig?",
+                "a": [
+                        "Mila sagt: „Ich komme später.“",
+                        "Mila sagt „Ich komme später“.",
+                        "Mila sagt, „Ich komme später.“"
+                ],
+                "correct": 0,
+                "why": "Vor der wörtlichen Rede steht hier ein Doppelpunkt."
+        },
+        {
+                "grade": 6,
+                "topic": "Zusammenfassen",
+                "q": "Was gehört in eine sachliche Inhaltsangabe?",
+                "a": [
+                        "Die wichtigsten Ereignisse knapp in eigenen Worten",
+                        "Jede Einzelheit und jede wörtliche Rede",
+                        "Die persönliche Bewertung aller Figuren"
+                ],
+                "correct": 0,
+                "why": "Eine Inhaltsangabe fasst das Wesentliche knapp und sachlich zusammen."
+        },
+        {
+                "grade": 6,
+                "topic": "Kommasetzung",
+                "q": "Welcher Satz trennt den dass-Nebensatz mit einem Komma richtig ab?",
+                "a": [
+                        "Nora weiß dass der Bus später kommt.",
+                        "Nora weiß, dass der Bus später kommt.",
+                        "Nora, weiß dass der Bus später kommt."
+                ],
+                "correct": 1,
+                "why": "Der Nebensatz mit „dass“ wird durch ein Komma abgetrennt."
+        },
+        {
+                "grade": 6,
+                "topic": "Satzglieder",
+                "q": "Welches Satzglied ist „den Ball“ in „Der Junge wirft den Ball“?",
+                "a": [
+                        "Subjekt",
+                        "Prädikat",
+                        "Akkusativobjekt"
+                ],
+                "correct": 2,
+                "why": "„Wen oder was wirft der Junge?“ – den Ball."
+        },
+        {
+                "grade": 6,
+                "topic": "Rechtschreibung",
+                "q": "Welches Wort passt: „___ ihr schon fertig?“",
+                "a": [
+                        "Seit",
+                        "Seid",
+                        "Seid's"
+                ],
+                "correct": 1,
+                "why": "„Seid“ ist die Verbform von „sein“ bei „ihr“."
+        },
+        {
+                "grade": 6,
+                "topic": "Großschreibung",
+                "q": "Welches Wort ist in „Die Kinder spielen draußen“ ein Nomen?",
+                "a": [
+                        "spielen",
+                        "draußen",
+                        "Kinder"
+                ],
+                "correct": 2,
+                "why": "„Kinder“ bezeichnet Personen und ist ein Nomen."
+        },
+        {
+                "grade": 6,
+                "topic": "Wortarten",
+                "q": "Welches Wort ist im Satz „Wir fahren morgen nach Dresden“ ein Adverb?",
+                "a": [
+                        "fahren",
+                        "morgen",
+                        "Dresden"
+                ],
+                "correct": 1,
+                "why": "„Morgen“ gibt an, wann wir fahren."
+        },
+        {
+                "grade": 6,
+                "topic": "Satzbau",
+                "q": "Welcher Satz steht im Futur I?",
+                "a": [
+                        "Wir reisen morgen ab.",
+                        "Wir reisten gestern ab.",
+                        "Wir werden morgen abreisen."
+                ],
+                "correct": 2,
+                "why": "Futur I wird mit „werden“ und Infinitiv gebildet."
+        },
+        {
+                "grade": 7,
+                "topic": "Pronomen",
+                "q": "Auf wen bezieht sich „Sie“? „Mia kommt später. Sie bringt das Buch mit.“",
+                "a": [
+                        "auf Mia",
+                        "auf das Buch",
+                        "auf später"
+                ],
+                "correct": 0,
+                "why": "Das Pronomen „Sie“ ersetzt hier den Namen Mia."
+        },
+        {
+                "grade": 7,
+                "topic": "Ballade",
+                "q": "Was ist typisch für eine Ballade?",
+                "a": [
+                        "Sie verbindet erzählende, lyrische und dramatische Elemente.",
+                        "Sie besteht nur aus Regieanweisungen.",
+                        "Sie enthält immer nur einen einzigen Reim."
+                ],
+                "correct": 0,
+                "why": "Die Ballade verbindet Merkmale der Epik, Lyrik und Dramatik."
+        },
+        {
+                "grade": 7,
+                "topic": "Sprachbilder",
+                "q": "Welcher Satz enthält eine Personifikation?",
+                "a": [
+                        "Der Wind flüstert durch die Bäume.",
+                        "Der Wind ist stark.",
+                        "Ein starker Wind weht."
+                ],
+                "correct": 0,
+                "why": "Dem Wind wird menschliches Sprechen zugeschrieben."
+        },
+        {
+                "grade": 7,
+                "topic": "Kommasetzung",
+                "q": "Welcher Satz trennt den weil-Nebensatz mit einem Komma richtig ab?",
+                "a": [
+                        "Ich bleibe zu Hause weil ich krank bin.",
+                        "Ich bleibe zu Hause, weil ich krank bin.",
+                        "Ich, bleibe zu Hause weil ich krank bin."
+                ],
+                "correct": 1,
+                "why": "Der mit „weil“ eingeleitete Nebensatz wird abgetrennt."
+        },
+        {
+                "grade": 7,
+                "topic": "Indirekte Rede",
+                "q": "Welche Form des Konjunktivs I passt zur Aussage „Ich bin krank“?",
+                "a": [
+                        "Er sagt, er ist krank.",
+                        "Er sagt, er sei krank.",
+                        "Er sagt: er wäre krank."
+                ],
+                "correct": 1,
+                "why": "Der Konjunktiv I von „sein“ lautet „sei“."
+        },
+        {
+                "grade": 7,
+                "topic": "Satzarten",
+                "q": "Welcher Satz ist eine Aufforderung?",
+                "a": [
+                        "Du räumst dein Zimmer auf.",
+                        "Räum bitte dein Zimmer auf!",
+                        "Räumst du dein Zimmer auf?"
+                ],
+                "correct": 1,
+                "why": "Der Imperativ drückt eine Aufforderung aus."
+        },
+        {
+                "grade": 7,
+                "topic": "Vergleich",
+                "q": "Welcher Satz enthält einen Vergleich mit „wie“?",
+                "a": [
+                        "Der See glänzt wie ein Spiegel.",
+                        "Der See glänzt hell.",
+                        "Der glänzende See ist ruhig."
+                ],
+                "correct": 0,
+                "why": "Der Vergleich wird mit „wie“ gebildet."
+        },
+        {
+                "grade": 7,
+                "topic": "Wortarten",
+                "q": "Welches Wort ist im Satz „Die aufmerksame Schülerin liest“ ein Adjektiv?",
+                "a": [
+                        "Die",
+                        "aufmerksame",
+                        "liest"
+                ],
+                "correct": 1,
+                "why": "„Aufmerksame“ beschreibt die Schülerin."
+        },
+        {
+                "grade": 7,
+                "topic": "Satzgefüge",
+                "q": "Welcher Satz enthält einen Nebensatz?",
+                "a": [
+                        "Die Sonne scheint und die Vögel singen.",
+                        "Die Vögel singen, obwohl es regnet.",
+                        "Die Vögel singen laut."
+                ],
+                "correct": 1,
+                "why": "„Obwohl es regnet“ ist ein Nebensatz."
+        },
+        {
+                "grade": 7,
+                "topic": "Kommasetzung",
+                "q": "Wo steht das Komma richtig?",
+                "a": [
+                        "Wenn es dunkel wird gehen wir nach Hause.",
+                        "Wenn es dunkel wird, gehen wir nach Hause.",
+                        "Wenn, es dunkel wird gehen wir nach Hause."
+                ],
+                "correct": 1,
+                "why": "Der vorangestellte Nebensatz wird durch ein Komma abgetrennt."
+        },
+        {
+                "grade": 8,
+                "topic": "Satzglieder",
+                "q": "Welche Funktion hat „wegen des Sturms“? „Wegen des Sturms blieb die Fähre im Hafen.“",
+                "a": [
+                        "Temporaladverbial",
+                        "Kausaladverbial",
+                        "Lokaladverbial"
+                ],
+                "correct": 1,
+                "why": "Die Wortgruppe nennt den Grund: Warum blieb die Fähre im Hafen?"
+        },
+        {
+                "grade": 8,
+                "topic": "Erzählperspektive",
+                "q": "Woran erkennst du eine Ich-Erzählung?",
+                "a": [
+                        "Die erzählende Stimme spricht von sich mit „ich“.",
+                        "Jede Figur wird nur von außen beschrieben.",
+                        "Der Text enthält keine Gedanken."
+                ],
+                "correct": 0,
+                "why": "In einer Ich-Erzählung ist die Erzählinstanz als „ich“ präsent."
+        },
+        {
+                "grade": 8,
+                "topic": "Berichten",
+                "q": "Was ist für einen sachlichen Bericht wichtig?",
+                "a": [
+                        "Eine klare Reihenfolge und genaue Informationen",
+                        "Viele persönliche Gefühle",
+                        "Ein überraschendes Ende"
+                ],
+                "correct": 0,
+                "why": "Ein Bericht informiert sachlich und geordnet über ein Ereignis."
+        },
+        {
+                "grade": 8,
+                "topic": "Sprachbilder",
+                "q": "Welcher Ausdruck ist eine Metapher?",
+                "a": [
+                        "ein Meer aus Lichtern",
+                        "hell wie ein Stern",
+                        "das Licht ist hell"
+                ],
+                "correct": 0,
+                "why": "Die Lichter werden bildhaft als „Meer“ bezeichnet."
+        },
+        {
+                "grade": 8,
+                "topic": "Relativsatz",
+                "q": "Welcher Satz enthält einen Relativsatz, der ein Nomen näher bestimmt?",
+                "a": [
+                        "Der Hund, der am Fenster steht, bellt.",
+                        "Der Hund bellt, weil es klingelt.",
+                        "Der Hund bellt laut."
+                ],
+                "correct": 0,
+                "why": "„Der am Fenster steht“ bezieht sich auf „der Hund“."
+        },
+        {
+                "grade": 8,
+                "topic": "Indirekte Rede",
+                "q": "Welche Form des Konjunktivs I passt zur Aussage „Ich bin bereit“?",
+                "a": [
+                        "Sie sagt, sie ist bereit.",
+                        "Sie sagt, sie sei bereit.",
+                        "Sie sagt, sie wäre bereit gewesen."
+                ],
+                "correct": 1,
+                "why": "Der Konjunktiv I von „sein“ lautet „sei“."
+        },
+        {
+                "grade": 8,
+                "topic": "Aktiv und Passiv",
+                "q": "Wie lautet der Satz im Passiv: „Der Hausmeister repariert das Tor“?",
+                "a": [
+                        "Das Tor wird vom Hausmeister repariert.",
+                        "Der Hausmeister wird das Tor reparieren.",
+                        "Das Tor repariert den Hausmeister."
+                ],
+                "correct": 0,
+                "why": "Im Präsens Passiv steht „werden“ mit dem Partizip II."
+        },
+        {
+                "grade": 8,
+                "topic": "Argumentation",
+                "q": "Wozu dient ein Beispiel in einem Argument?",
+                "a": [
+                        "Es veranschaulicht die Begründung.",
+                        "Es ersetzt immer die These.",
+                        "Es führt ein neues Thema ein."
+                ],
+                "correct": 0,
+                "why": "Ein Beispiel macht die Begründung nachvollziehbar."
+        },
+        {
+                "grade": 8,
+                "topic": "Wortarten",
+                "q": "Welches Wort ist im Satz „Obwohl es regnet, spielen die Kinder“ eine Konjunktion?",
+                "a": [
+                        "Obwohl",
+                        "regnet",
+                        "Kinder"
+                ],
+                "correct": 0,
+                "why": "„Obwohl“ leitet den Nebensatz ein."
+        },
+        {
+                "grade": 8,
+                "topic": "Satzbau",
+                "q": "Welcher Satz enthält eine Infinitivgruppe mit „um … zu“?",
+                "a": [
+                        "Sie spart Geld, um ein Fahrrad zu kaufen.",
+                        "Sie spart Geld und kauft ein Fahrrad.",
+                        "Sie spart Geld, weil sie ein Fahrrad möchte."
+                ],
+                "correct": 0,
+                "why": "Die Infinitivgruppe lautet „um ein Fahrrad zu kaufen“."
+        },
+        {
+                "grade": 9,
+                "topic": "Drama",
+                "q": "Was ist eine Regieanweisung in einem Drama?",
+                "a": [
+                        "Eine Anweisung zum Spiel oder zur Bühne",
+                        "Eine Zusammenfassung des letzten Kapitels",
+                        "Ein Reim am Ende des Auftritts"
+                ],
+                "correct": 0,
+                "why": "Regieanweisungen beschreiben etwa Gesten, Bewegungen oder Bühnenbild."
+        },
+        {
+                "grade": 9,
+                "topic": "Figurencharakterisierung",
+                "q": "Was ist ein indirekter Hinweis auf eine Figur?",
+                "a": [
+                        "Der Erzähler nennt ausdrücklich ihre Eigenschaften.",
+                        "Du erschließt ihre Eigenschaft aus ihren Handlungen.",
+                        "Eine Überschrift nennt ihren Namen."
+                ],
+                "correct": 1,
+                "why": "Du leitest die Eigenschaft aus Verhalten, Sprache oder Wirkung ab."
+        },
+        {
+                "grade": 9,
+                "topic": "Argumentation",
+                "q": "Welche Reihenfolge ergibt ein nachvollziehbares Argument?",
+                "a": [
+                        "Behauptung – Begründung – Beispiel",
+                        "Beispiel – Schluss – Behauptung",
+                        "Gefühl – Behauptung – Wiederholung"
+                ],
+                "correct": 0,
+                "why": "Begründung und Beispiel stützen die Behauptung."
+        },
+        {
+                "grade": 9,
+                "topic": "Relativsatz",
+                "q": "Welcher Satz enthält einen Relativsatz?",
+                "a": [
+                        "Das Buch, das du empfiehlst, klingt spannend.",
+                        "Ich lese, weil es draußen regnet.",
+                        "Morgen fahre ich nach Leipzig."
+                ],
+                "correct": 0,
+                "why": "„Das du empfiehlst“ bezieht sich auf das Nomen „Buch“."
+        },
+        {
+                "grade": 9,
+                "topic": "Deutungshypothese",
+                "q": "Was leistet eine Deutungshypothese?",
+                "a": [
+                        "Sie formuliert eine überprüfbare Gesamtdeutung des Textes.",
+                        "Sie nennt nur das Thema in einem Wort.",
+                        "Sie erzählt den Schluss nach."
+                ],
+                "correct": 0,
+                "why": "Die Deutungshypothese wird im Text überprüft und belegt."
+        },
+        {
+                "grade": 9,
+                "topic": "Dramatischer Konflikt",
+                "q": "Wodurch entsteht ein dramatischer Konflikt?",
+                "a": [
+                        "Unterschiedliche Interessen oder Ziele treffen aufeinander.",
+                        "Die Zahl der Aufzüge ändert sich.",
+                        "Eine Figur betritt die Bühne."
+                ],
+                "correct": 0,
+                "why": "Im Konflikt kollidieren Interessen, Werte oder Ziele."
+        },
+        {
+                "grade": 9,
+                "topic": "Rhetorik",
+                "q": "Welcher Ausdruck enthält eine Antithese?",
+                "a": [
+                        "Die einen gewinnen, die anderen verlieren.",
+                        "Sie ging schnell, leise und vorsichtig.",
+                        "Das Licht flackerte."
+                ],
+                "correct": 0,
+                "why": "Die Antithese stellt Gegensätze gegenüber."
+        },
+        {
+                "grade": 9,
+                "topic": "Textbelege",
+                "q": "Wozu nutzt du beim Interpretieren ein Zitat aus dem Text?",
+                "a": [
+                        "Um eine Deutung mit einer Textstelle zu belegen",
+                        "Um den Text möglichst lang abzuschreiben",
+                        "Um die Inhaltsangabe zu ersetzen"
+                ],
+                "correct": 0,
+                "why": "Ein passendes Zitat stützt deine Deutung am Text."
+        },
+        {
+                "grade": 9,
+                "topic": "Indirekte Rede",
+                "q": "Welche Form steht im Konjunktiv I?",
+                "a": [
+                        "Er sagt, er sei müde.",
+                        "Er sagt, er war müde.",
+                        "Er sagt, er wäre müde gewesen."
+                ],
+                "correct": 0,
+                "why": "„Sei“ ist der Konjunktiv I von „sein“."
+        },
+        {
+                "grade": 9,
+                "topic": "Gegenargument",
+                "q": "Was leistet ein Gegenargument in einer Erörterung?",
+                "a": [
+                        "Es zeigt eine andere Position, die geprüft und abgewogen wird.",
+                        "Es ersetzt die eigene These.",
+                        "Es wiederholt nur den Schluss."
+                ],
+                "correct": 0,
+                "why": "Ein Gegenargument ermöglicht eine differenzierte Abwägung."
+        }
+];
 
 
       // Ergänzender Fragenpool Deutsch, Klassen 5–9. Klasse 9 orientiert sich am sächsischen Lehrplan: Lesen und Verstehen, Drama, Argumentieren, Bewerbung, journalistische Texte, Kommunikation und Sprachreflexion.
@@ -788,9 +1371,11 @@ const questions = [
         shield:{name:"Schildzelle",cost:3,max:5,desc:"Fängt einen Treffer ab",apply:()=>{player.shields++;}},
         drone:{name:"Begleitdroide",cost:4,max:1,desc:"Automatischer Beschuss",apply:()=>{player.drone=true;}},
         cannon:{name:"Plasmakanone",cost:5,max:3,desc:"Mehr Schaden",apply:()=>{player.damage++;}},
-        repair:{name:"Reparaturkit",cost:2,max:5,desc:"Stellt einen Hüllenpunkt wieder her",apply:()=>{player.hull=Math.min(player.maxHull,player.hull+1);}}
+        repair:{name:"Reparaturkit",cost:2,max:5,desc:"Stellt einen Hüllenpunkt wieder her",apply:()=>{player.hull=Math.min(player.maxHull,player.hull+1);}},
+        rockets:{name:"Lenkraketen",cost:5,max:3,unlockWave:2,desc:"Automatisch zielende Raketen",apply:()=>{player.rocketLevel++;}},
+        reactor:{name:"Reaktorpanzer",cost:4,max:2,unlockWave:2,desc:"Erhöht die maximale Schiffshülle",apply:()=>{player.reactorLevel++;player.maxHull++;player.hull++;}}
       };
-      const player={x:W/2,y:H-118,speed:370,weaponLevel:0,damage:1,shields:0,drone:false,hull:5,maxHull:5,invulnerable:0,fireCooldown:0,move:{left:false,right:false,up:false,down:false,fire:false}};
+      const player={x:W/2,y:H-118,speed:370,weaponLevel:0,damage:1,shields:0,drone:false,rocketLevel:0,reactorLevel:0,rocketCooldown:1.5,hull:5,maxHull:5,invulnerable:0,fireCooldown:0,move:{left:false,right:false,up:false,down:false,fire:false}};
       let wave=0,buildPoints=4,kills=0,enemies=[],shots=[],enemyShots=[],effects=[],stars=[],quizDeck=[],quizIndex=0,questionNo=0,researchPool=[];
       let phase="hangar",paused=false,gameOver=false,spawnLeft=0,spawnTimer=0,enemySerial=0,lastTime=0,scroll=0,answerLocked=false,waveElapsed=0,researchAdvanceTimer=null,runScore=0,scoreSaved=false;
       let touchPointer=false,gamepadFire=false,gamepadMove={left:false,right:false,up:false,down:false},sectorFlash=0;
@@ -820,6 +1405,8 @@ const questions = [
         if(id==="drone")return player.drone?1:0;
         if(id==="cannon")return player.damage-1;
         if(id==="repair")return 0;
+        if(id==="rockets")return player.rocketLevel;
+        if(id==="reactor")return player.reactorLevel;
       }
       function updateHud(){
         waveValue.textContent=wave;hullValue.textContent=player.hull+" / "+player.maxHull+(player.shields?"  ◈"+player.shields:"");
@@ -838,9 +1425,10 @@ const questions = [
         laserMeter.style.width=Math.min(100,(player.weaponLevel+1)*25)+"%";
         document.querySelectorAll(".upgrade-card").forEach(b=>{
           const id=b.dataset.upgrade,u=upgrades[id],level=currentUpgradeLevel(id);
-          b.disabled=phase==="battle"||phase==="research"||phase==="gameover"||buildPoints<u.cost||level>=u.max||(id==="repair"&&player.hull>=player.maxHull);
+          const locked=u.unlockWave&&wave+1<u.unlockWave;
+          b.disabled=!!locked||phase==="battle"||phase==="research"||phase==="gameover"||buildPoints<u.cost||level>=u.max||(id==="repair"&&player.hull>=player.maxHull);
           const price=b.querySelector(".upgrade-price");
-          price.textContent=level>=u.max?"MAX":u.cost+" P";
+          price.textContent=locked?"AB WELLE "+u.unlockWave:level>=u.max?"MAX":u.cost+" P";
         });
       }
       function updatePhase(){
@@ -858,7 +1446,7 @@ const questions = [
       function buyUpgrade(id){
         if(!document.fullscreenElement||!(phase==="hangar"||phase==="ready"))return;
         const u=upgrades[id],level=currentUpgradeLevel(id);
-        if(buildPoints<u.cost||level>=u.max||(id==="repair"&&player.hull>=player.maxHull))return;
+        if((u.unlockWave&&wave+1<u.unlockWave)||buildPoints<u.cost||level>=u.max||(id==="repair"&&player.hull>=player.maxHull))return;
         buildPoints-=u.cost;u.apply();addTag(u.name+(id==="drone"?"":" "+(level+1)));
         updateHud();setStatus(u.name+" aktiviert. Verbleibende Upgrade-Punkte: "+buildPoints+".");
       }
@@ -913,19 +1501,39 @@ const questions = [
       function startWave(){
         if(!document.fullscreenElement||gameOver)return;
         wave++;waveElapsed=0;phase="battle";paused=false;spawnLeft=7+wave*3;spawnTimer=.45;enemies=[];shots=[];enemyShots=[];effects=[];
-        sectorFlash=.8;updatePhase();setStatus("Staffel "+wave+": "+spawnLeft+" Droiden nähern sich. Steuere deinen Jäger und feuere mit der Leertaste.");
+        sectorFlash=.8;updatePhase();
+        setStatus(wave===2?"Staffel 2: Neue Abfangjäger und Raketenjäger sind im Anflug.":"Staffel "+wave+": "+spawnLeft+" Droiden nähern sich. Steuere mit WASD und feuere mit der Leertaste.");
         lastTime=performance.now();
       }
       function spawnEnemy(){
         const boss=wave%5===0&&spawnLeft===1;
-        const kind=boss?"boss":Math.floor(Math.random()*3);
-        const size=boss?76:kind===2?54:42;
-        const hp=(2+Math.floor((wave-1)*.65))*(boss?10:1);
-        enemies.push({id:++enemySerial,x:70+Math.random()*(W-140),y:-size-Math.random()*100,size,hp,maxHp:hp,speed:(58+wave*8)*(boss?.56:1),kind,boss,fireTimer:1.2+Math.random()*1.8,phase:Math.random()*Math.PI*2,dead:false});
+        const roll=Math.random();
+        const kind=boss?"boss":wave<2?Math.floor(roll*3):roll<.2?3:roll<.42?4:Math.floor(Math.random()*3);
+        const size=boss?76:kind===2||kind===4?54:kind===3?46:42;
+        const baseHp=2+Math.floor((wave-1)*.65);
+        const hp=boss?baseHp*10:Math.ceil(baseHp*(kind===4?1.7:kind===3?1.35:1));
+        const speed=(58+wave*8)*(boss?.56:kind===3?1.5:kind===4?.9:1);
+        enemies.push({id:++enemySerial,x:70+Math.random()*(W-140),y:-size-Math.random()*100,size,hp,maxHp:hp,speed,kind,boss,fireTimer:1.2+Math.random()*1.8,phase:Math.random()*Math.PI*2,dead:false});
         spawnLeft--;
       }
       function addExplosion(x,y,color,count){
         for(let i=0;i<count;i++)effects.push({x,y,vx:(Math.random()-.5)*190,vy:(Math.random()-.5)*190,life:.3+Math.random()*.55,max:.85,size:3+Math.random()*6,color});
+      }
+      function guideMissile(missile,target,dt){
+        if(!target)return;
+        const speed=missile.speed||Math.hypot(missile.vx,missile.vy)||220;
+        const angle=Math.atan2(missile.vy,missile.vx),desired=Math.atan2(target.y-missile.y,target.x-missile.x);
+        const delta=Math.atan2(Math.sin(desired-angle),Math.cos(desired-angle));
+        const next=angle+Math.max(-missile.turnRate*dt,Math.min(missile.turnRate*dt,delta));
+        missile.vx=Math.cos(next)*speed;missile.vy=Math.sin(next)*speed;
+      }
+      function fireGuidedRocket(){
+        const targets=enemies.filter(e=>!e.dead);
+        if(!targets.length)return;
+        const target=targets.reduce((best,e)=>Math.hypot(e.x-player.x,e.y-player.y)<Math.hypot(best.x-player.x,best.y-player.y)?e:best,targets[0]);
+        const speed=440,angle=Math.atan2(target.y-player.y,target.x-player.x);
+        shots.push({x:player.x,y:player.y-28,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,damage:2+player.rocketLevel,color:"#ffd25a",rocket:true,homing:true,targetId:target.id,speed,turnRate:2.5});
+        player.rocketCooldown=Math.max(1.8,4.2-player.rocketLevel*.5);
       }
       function firePlayer(){
         const level=player.weaponLevel;
@@ -955,21 +1563,34 @@ const questions = [
         scroll+=dt*(100+wave*17);
         player.invulnerable=Math.max(0,player.invulnerable-dt);
         player.fireCooldown-=dt;
+        player.rocketCooldown=Math.max(0,player.rocketCooldown-dt);
         const m=player.move;
         let dx=(m.right||gamepadMove.right?1:0)-(m.left||gamepadMove.left?1:0),dy=(m.down||gamepadMove.down?1:0)-(m.up||gamepadMove.up?1:0);
         const norm=Math.hypot(dx,dy)||1;player.x+=dx/norm*player.speed*dt;player.y+=dy/norm*player.speed*dt;
         player.x=Math.max(48,Math.min(W-48,player.x));player.y=Math.max(H*.56,Math.min(H-54,player.y));
         if((m.fire||gamepadFire||m.space)&&player.fireCooldown<=0){firePlayer();player.fireCooldown=player.weaponLevel>=3?.19:.27;}
+        if(player.rocketLevel>0&&player.rocketCooldown<=0)fireGuidedRocket();
         spawnTimer-=dt;if(spawnLeft>0&&spawnTimer<=0){spawnEnemy();spawnTimer=Math.max(.35,.8-wave*.012);}
         for(const e of enemies){
           e.phase+=dt*2;e.x+=Math.sin(e.phase)*dt*(40+wave*3);e.y+=e.speed*dt;
           e.x=Math.max(e.size/2,Math.min(W-e.size/2,e.x));
-          e.fireTimer-=dt;if(e.fireTimer<=0&&e.y>20&&e.y<H*.58){enemyShots.push({x:e.x,y:e.y+e.size*.35,vx:(player.x-e.x)*.12,vy:190+wave*7,damage:1});e.fireTimer=e.boss?1.05:2.3+Math.random()*1.3;}
+          e.fireTimer-=dt;if(e.fireTimer<=0&&e.y>20&&e.y<H*.58){
+            const homing=e.kind===4&&wave>=2,speed=homing?210+wave*5:190+wave*7;
+            enemyShots.push({x:e.x,y:e.y+e.size*.35,vx:homing?0:(player.x-e.x)*.12,vy:speed,damage:1,homing,speed,turnRate:homing?1.25:0});
+            e.fireTimer=e.boss?1.05:homing?2.7+Math.random()*.7:2.3+Math.random()*1.3;
+          }
           if(e.y>H-42){e.dead=true;hitPlayer(1);}
         }
-        for(const s of shots){s.x+=s.vx*dt;s.y+=s.vy*dt;}
+        for(const s of shots){
+          if(s.homing){
+            let target=enemies.find(e=>e.id===s.targetId&&!e.dead);
+            if(!target)target=enemies.filter(e=>!e.dead).sort((a,b)=>Math.hypot(a.x-s.x,a.y-s.y)-Math.hypot(b.x-s.x,b.y-s.y))[0];
+            guideMissile(s,target,dt);
+          }
+          s.x+=s.vx*dt;s.y+=s.vy*dt;
+        }
         shots=shots.filter(s=>s.y>-20);
-        for(const s of enemyShots){s.x+=s.vx*dt;s.y+=s.vy*dt;}
+        for(const s of enemyShots){if(s.homing)guideMissile(s,player,dt);s.x+=s.vx*dt;s.y+=s.vy*dt;}
         enemyShots=enemyShots.filter(s=>s.y<H+20);
         for(const s of shots){
           for(const e of enemies){
@@ -1004,7 +1625,7 @@ const questions = [
         updateHud();
       }
       function getRunScore(){
-        return wave*500+kills*75+buildPoints*25+player.hull*150+player.shields*35+player.weaponLevel*80+(player.drone?180:0);
+        return wave*500+kills*75+buildPoints*25+player.hull*150+player.shields*35+player.weaponLevel*80+player.rocketLevel*120+player.reactorLevel*100+(player.drone?180:0);
       }
       function endGame(){
         gameOver=true;phase="gameover";paused=false;runScore=getRunScore();scoreSaved=false;
@@ -1016,7 +1637,7 @@ const questions = [
       function resetGame(){
         clearTimeout(researchAdvanceTimer);researchAdvanceTimer=null;
         saveScoreButton.disabled=true;highscoreNote.textContent="Nach einem Flug kannst du dein Ergebnis eintragen.";
-        wave=0;waveElapsed=0;buildPoints=4;kills=0;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.hull=5;player.maxHull=5;player.invulnerable=0;player.fireCooldown=0;
+        wave=0;waveElapsed=0;buildPoints=4;kills=0;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.rocketLevel=0;player.reactorLevel=0;player.rocketCooldown=1.5;player.hull=5;player.maxHull=5;player.invulnerable=0;player.fireCooldown=0;
         enemies=[];shots=[];enemyShots=[];effects=[];spawnLeft=0;spawnTimer=0;enemySerial=0;questionNo=0;researchPool=[];answerLocked=false;paused=false;gameOver=false;phase="hangar";
         Object.keys(player.move).forEach(k=>player.move[k]=false);
         researchPanel.classList.remove("visible");upgradeTags.innerHTML="";
@@ -1058,6 +1679,49 @@ const questions = [
         ctx.fillStyle=glow;ctx.fillRect(-11,20,7,9);ctx.fillRect(4,20,7,9);
         ctx.fillStyle="#fff";ctx.fillRect(-3,-43,6,6);ctx.restore();
       }
+      function drawEnemyShip(e){
+        const scale=e.size/58,palette={
+          0:{wing:"#8d3348",hull:"#c94d5e",glass:"#ffd1a6"},
+          1:{wing:"#6d3d78",hull:"#ab55aa",glass:"#f6a7ff"},
+          2:{wing:"#984b2c",hull:"#d77a3e",glass:"#ffe095"},
+          3:{wing:"#255b77",hull:"#48a6bd",glass:"#b9f4ff"},
+          4:{wing:"#70502b",hull:"#d5a64b",glass:"#fff0a5"}
+        };
+        const colors=palette[e.kind]||palette[0];
+        ctx.save();ctx.translate(e.x,e.y);ctx.scale(scale,scale);
+        ctx.shadowColor=colors.hull;ctx.shadowBlur=e.kind>=3?12:5;
+        ctx.fillStyle=colors.wing;
+        if(e.kind===0){
+          ctx.beginPath();ctx.moveTo(-30,-16);ctx.lineTo(-8,-8);ctx.lineTo(0,25);ctx.lineTo(8,-8);ctx.lineTo(30,-16);ctx.lineTo(22,12);ctx.lineTo(8,7);ctx.lineTo(0,31);ctx.lineTo(-8,7);ctx.lineTo(-22,12);ctx.closePath();ctx.fill();
+        }else if(e.kind===1){
+          ctx.beginPath();ctx.moveTo(-38,-13);ctx.lineTo(-12,-7);ctx.lineTo(-4,16);ctx.lineTo(0,27);ctx.lineTo(4,16);ctx.lineTo(12,-7);ctx.lineTo(38,-13);ctx.lineTo(26,11);ctx.lineTo(10,8);ctx.lineTo(0,31);ctx.lineTo(-10,8);ctx.lineTo(-26,11);ctx.closePath();ctx.fill();
+        }else if(e.kind===2||e.kind===4){
+          ctx.fillRect(-34,-9,16,30);ctx.fillRect(18,-9,16,30);
+          ctx.fillRect(-40,10,9,13);ctx.fillRect(31,10,9,13);
+          ctx.beginPath();ctx.moveTo(-18,-16);ctx.lineTo(-9,-7);ctx.lineTo(-6,25);ctx.lineTo(0,33);ctx.lineTo(6,25);ctx.lineTo(9,-7);ctx.lineTo(18,-16);ctx.lineTo(13,15);ctx.lineTo(-13,15);ctx.closePath();ctx.fill();
+        }else{
+          ctx.beginPath();ctx.moveTo(-27,-13);ctx.lineTo(-8,-4);ctx.lineTo(0,32);ctx.lineTo(8,-4);ctx.lineTo(27,-13);ctx.lineTo(16,12);ctx.lineTo(7,8);ctx.lineTo(0,34);ctx.lineTo(-7,8);ctx.lineTo(-16,12);ctx.closePath();ctx.fill();
+        }
+        ctx.fillStyle=colors.hull;ctx.beginPath();ctx.moveTo(-9,-9);ctx.lineTo(9,-9);ctx.lineTo(7,16);ctx.lineTo(0,29);ctx.lineTo(-7,16);ctx.closePath();ctx.fill();
+        ctx.fillStyle="#1a1721";ctx.fillRect(-5,0,10,13);
+        ctx.fillStyle=colors.glass;ctx.fillRect(-3,2,6,7);
+        ctx.fillStyle=colors.hull;ctx.fillRect(-27,-14,8,6);ctx.fillRect(19,-14,8,6);
+        if(e.kind===4){
+          ctx.fillStyle="#ffcf4a";ctx.fillRect(-32,20,5,11);ctx.fillRect(27,20,5,11);
+        }
+        ctx.fillStyle=e.kind>=3?"#8af5ff":"#ff6a63";ctx.fillRect(-10,-13,6,5);ctx.fillRect(4,-13,6,5);
+        ctx.restore();
+      }
+      function drawMissileProjectile(s,friendly){
+        const angle=Math.atan2(s.vy,s.vx)+Math.PI/2;
+        ctx.save();ctx.translate(s.x,s.y);ctx.rotate(angle);
+        const main=friendly?"#ffd25a":"#ff5b66";
+        ctx.shadowBlur=10;ctx.shadowColor=main;ctx.fillStyle=main;
+        ctx.beginPath();ctx.moveTo(0,-12);ctx.lineTo(5,3);ctx.lineTo(3,10);ctx.lineTo(-3,10);ctx.lineTo(-5,3);ctx.closePath();ctx.fill();
+        ctx.fillStyle=friendly?"#fff0ab":"#ffd2b5";ctx.fillRect(-2,-6,4,8);
+        ctx.fillStyle=friendly?"#ff8b38":"#ff873e";ctx.beginPath();ctx.moveTo(-3,9);ctx.lineTo(0,17+Math.random()*3);ctx.lineTo(3,9);ctx.closePath();ctx.fill();
+        ctx.restore();
+      }
       function drawBoss(e){
         const x=e.x,y=e.y,s=e.size;
         ctx.fillStyle="#461b35";ctx.beginPath();ctx.moveTo(x,y-s*.45);ctx.lineTo(x+s*.5,y-s*.25);ctx.lineTo(x+s*.68,y+s*.05);ctx.lineTo(x+s*.42,y+s*.3);ctx.lineTo(x+s*.18,y+s*.2);ctx.lineTo(x,y+s*.42);ctx.lineTo(x-s*.18,y+s*.2);ctx.lineTo(x-s*.42,y+s*.3);ctx.lineTo(x-s*.68,y+s*.05);ctx.lineTo(x-s*.5,y-s*.25);ctx.closePath();ctx.fill();
@@ -1074,11 +1738,11 @@ const questions = [
       function draw(){
         const now=performance.now();drawBackground(.016);
         if(phase==="battle"){
-          enemies.forEach(e=>{if(e.boss)drawBoss(e);else drawShip(e.x,e.y,.78+e.kind*.12,"enemy",false);
+          enemies.forEach(e=>{if(e.boss)drawBoss(e);else drawEnemyShip(e);
             if(!e.boss){ctx.fillStyle="#1d2330";ctx.fillRect(e.x-e.size*.5,e.y-e.size*.64,e.size,4);ctx.fillStyle="#ff5b69";ctx.fillRect(e.x-e.size*.49,e.y-e.size*.63,(e.size-2)*Math.max(0,e.hp/e.maxHp),2);}
           });
-          shots.forEach(s=>{ctx.save();ctx.shadowBlur=14;ctx.shadowColor=s.color;ctx.fillStyle=s.color;ctx.fillRect(s.x-2,s.y-11,4,18);ctx.restore();});
-          enemyShots.forEach(s=>{ctx.save();ctx.shadowBlur=12;ctx.shadowColor="#ff455d";ctx.fillStyle="#ff5867";ctx.fillRect(s.x-3,s.y-4,6,12);ctx.restore();});
+          shots.forEach(s=>{if(s.rocket)drawMissileProjectile(s,true);else{ctx.save();ctx.shadowBlur=14;ctx.shadowColor=s.color;ctx.fillStyle=s.color;ctx.fillRect(s.x-2,s.y-11,4,18);ctx.restore();}});
+          enemyShots.forEach(s=>{if(s.homing)drawMissileProjectile(s,false);else{ctx.save();ctx.shadowBlur=12;ctx.shadowColor="#ff455d";ctx.fillStyle="#ff5867";ctx.fillRect(s.x-3,s.y-4,6,12);ctx.restore();}});
           if(player.drone){/* escort craft drawn with the player */}
           drawPlayer();
           ctx.fillStyle="rgba(9,13,23,.66)";ctx.fillRect(W-188,18,168,39);
@@ -1203,7 +1867,7 @@ const questions = [
         researchNext.textContent=questionNo<2?"Nächste Frage →":"Ergebnisse ansehen →";researchNext.classList.add("visible");researchNext.focus({preventScroll:true});
       }
       function getRunScore(){
-        return wave*500+kills*75+buildPoints*25+player.hull*150+player.shields*35+player.weaponLevel*80+(player.drone?180:0);
+        return wave*500+kills*75+buildPoints*25+player.hull*150+player.shields*35+player.weaponLevel*80+player.rocketLevel*120+player.reactorLevel*100+(player.drone?180:0);
       }
       function endGame(){
         gameOver=true;phase="gameover";paused=false;runScore=getRunScore();scoreSaved=false;
@@ -1215,13 +1879,13 @@ const questions = [
       function resetGame(){
         clearTimeout(researchAdvanceTimer);researchAdvanceTimer=null;
         saveScoreButton.disabled=true;highscoreNote.textContent="Nach einem Flug kannst du dein Ergebnis eintragen.";
-        wave=0;waveElapsed=0;buildPoints=4;kills=0;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.hull=5;player.maxHull=5;player.invulnerable=0;player.fireCooldown=0;
+        wave=0;waveElapsed=0;buildPoints=4;kills=0;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.rocketLevel=0;player.reactorLevel=0;player.rocketCooldown=1.5;player.hull=5;player.maxHull=5;player.invulnerable=0;player.fireCooldown=0;
         enemies=[];shots=[];enemyShots=[];effects=[];spawnLeft=0;spawnTimer=0;enemySerial=0;questionNo=0;researchPool=[];answerLocked=false;paused=false;gameOver=false;phase="hangar";
         Object.keys(player.move).forEach(k=>player.move[k]=false);
         researchPanel.classList.remove("visible");upgradeTags.innerHTML="";updatePhase();
         setStatus("Im Hangar hast du 4 Upgrade-Punkte. Starte die erste Staffel, wenn dein Jäger bereit ist.");
       }
-      for(let i=0;i<130;i++)stars.push({x:Math.random()*W,y:Math.random()*H,size:Math.random()*2+1,speed:26+Math.random()*160,a:.25+Math.random()*.75,color:Math.random()<.14?"#8aeaff":"#fff"});
+      for(let i=0;i<260;i++)stars.push({x:Math.random()*W,y:Math.random()*H,size:Math.random()*2+1,speed:26+Math.random()*160,a:.25+Math.random()*.75,color:Math.random()<.14?"#8aeaff":"#fff"});
       gradeFilter.value="all";refillQuestions();renderHighScores();updatePhase();lastTime=performance.now();requestAnimationFrame(frame);
     })();
   </script>
