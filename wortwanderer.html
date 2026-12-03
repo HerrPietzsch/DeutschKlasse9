@@ -517,22 +517,27 @@
     .highscore-list li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .highscore-list li strong{color:#ffc857;white-space:nowrap}
     @media(max-width:680px){#gameRoot:fullscreen .topbar{min-height:60px;padding-inline:10px}#gameRoot:fullscreen #battleCanvas{max-height:calc(100vh - 285px)}}
-    /* Keep flight controls in their own row; never float them over the brand bar. */
-    #gameRoot:fullscreen .topbar{flex:0 0 52px;min-height:52px;padding-inline:16px}
-    #gameRoot:fullscreen .game-intro{
-      position:relative;inset:auto;z-index:auto;flex:0 0 auto;margin:0;padding:4px 2px;
-      border:0;background:transparent;box-shadow:none
+    /* Keep the campaign controls above the full-screen battlefield. */
+    #gameRoot:fullscreen .topbar{
+      position:absolute;z-index:30;top:0;left:0;right:0;height:48px;min-height:48px;
+      padding-inline:16px
     }
-    #gameRoot:fullscreen .control-row{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px}
+    #gameRoot:fullscreen .game-intro{
+      position:absolute;z-index:31;top:51px;left:clamp(12px,2vw,24px);right:auto;
+      margin:0;padding:0;border:0;background:transparent;box-shadow:none
+    }
+    #gameRoot:fullscreen .control-row{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:8px}
     #gameRoot:fullscreen .control-row button,#gameRoot:fullscreen .control-row select{
-      min-height:38px;padding:7px 12px;font-size:.74rem;line-height:1.15
+      min-height:36px;padding:6px 11px;font-size:.72rem;line-height:1.15
     }
     #gameRoot:fullscreen .control-row select{max-width:170px}
+    #gameRoot:fullscreen .flight-hud{padding-top:100px}
     @media(max-width:600px){
-      #gameRoot:fullscreen .topbar{flex-basis:46px;min-height:46px}
-      #gameRoot:fullscreen .game-intro{top:auto;left:auto;right:auto}
-      #gameRoot:fullscreen .control-row{justify-content:flex-start}
-      #gameRoot:fullscreen .control-row button,#gameRoot:fullscreen .control-row select{font-size:.62rem;padding:5px 8px}
+      #gameRoot:fullscreen .topbar{height:44px;min-height:44px;padding-inline:8px}
+      #gameRoot:fullscreen .game-intro{top:48px;left:8px;right:8px}
+      #gameRoot:fullscreen .control-row{flex-wrap:wrap;gap:5px}
+      #gameRoot:fullscreen .control-row button,#gameRoot:fullscreen .control-row select{font-size:.6rem;padding:4px 6px;min-height:30px}
+      #gameRoot:fullscreen .flight-hud{padding-top:112px}
     }
   </style>
 </head>
