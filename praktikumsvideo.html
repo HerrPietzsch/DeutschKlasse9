@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffce00">
+  <meta name="theme-color" content="#101010">
   <meta name="description" content="Auftrag, Anforderungen und Bewertungskriterien für dein Praktikumsvideo.">
   <title>Praktikumsvideo · Deutsch Klasse 9</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
   <script src="site.js" defer></script>
 </head>
-<body>
+<body class="film-page">
   <div class="topbar">
     <button class="menu-button" type="button" data-menu-toggle aria-controls="siteNav" aria-expanded="false">Menü</button>
     <a class="topbar-title" href="index.html">Deutsch Klasse 9</a>
@@ -28,19 +31,29 @@
     <p class="sidebar-note">Aufgaben, Texte und Materialien für deinen Deutschunterricht.</p>
   </nav>
 
-  <main class="page page-narrow">
+  <main class="page page-narrow film-layout">
     <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="index.html">Kursübersicht</a><span>›</span><span>Praktikumsvideo</span></nav>
-    <header class="hero page-hero">
+    <header class="hero page-hero film-hero">
       <div class="hero-copy">
         <p class="eyebrow">Praktikum · Rückblick und Gestaltung</p>
-        <h1>Dein Praktikum.<br>Dein Film. Deine Geschichte.</h1>
+        <h1>Dein Praktikum.<br><span>Dein Film.</span><br>Deine Geschichte.</h1>
         <p>Zeige, was du erlebt hast, was du gelernt hast und wie du deine Erfahrungen einschätzt.</p>
+        <div class="film-route" aria-label="Videoaufbau"><span>Betrieb</span><b>·</b><span>Tätigkeit</span><b>·</b><span>Beruf</span><b>·</b><span>Reflexion</span></div>
+      </div>
+      <div class="film-hero-art" aria-hidden="true">
+        <span class="film-dots">● &nbsp; ● &nbsp; ● &nbsp; ● &nbsp; ●</span>
+        <span class="film-number">05<br><i>—</i><br>07</span>
+        <span class="film-art-note">MINUTEN<br>DEIN FILM</span>
+        <span class="film-orbit film-orbit-one"></span>
+        <span class="film-orbit film-orbit-two"></span>
+        <span class="film-corner-mark">REC&nbsp; ●</span>
       </div>
     </header>
 
-    <section class="notice" aria-label="Umfang und Abgabe">
-      <strong>Umfang: ca. 5–7 Minuten</strong><br>
-      Das fertige Video gibst du in der zweiten Woche nach dem Praktikum ab: <strong>18. Dezember 2026.</strong>
+    <section class="notice film-deadline" aria-label="Umfang und Abgabe">
+      <div class="film-date"><strong>18</strong><span>DEZ<br>2026</span></div>
+      <div class="film-deadline-copy"><p class="eyebrow">Abgabe · zweite Woche nach dem Praktikum</p><strong>Gib dein fertiges Video bis zum 18. Dezember 2026 ab.</strong></div>
+      <div class="film-duration"><span>LAUFZEIT</span><strong>05—07<br>MIN.</strong></div>
     </section>
 
     <section aria-labelledby="inhalt-heading">
@@ -49,7 +62,7 @@
         <p>Baue dein Video so auf, dass ein klares und vollständiges Bild deines Praktikums entsteht.</p>
       </div>
       <div class="card-grid">
-        <article class="card">
+        <article class="card film-card">
           <span class="card-kicker">1 · Betrieb</span>
           <h2>Stelle deinen Praktikumsbetrieb vor</h2>
           <p>Erkläre, in welchem Betrieb und in welcher Abteilung du dein Praktikum gemacht hast.</p>
@@ -77,7 +90,7 @@
         <h2 id="kriterien-heading">Worauf bei der Bewertung geachtet wird</h2>
         <p>Nutze diese Punkte als Checkliste, während du dein Video planst und überarbeitest.</p>
       </div>
-      <div class="panel check-panel">
+      <div class="panel check-panel film-rubric film-rubric-wide">
         <h2>Inhaltliche Vollständigkeit</h2>
         <ul>
           <li>Alle wichtigen Informationen über Betrieb, Abteilung und Tätigkeiten sind enthalten.</li>
@@ -87,7 +100,7 @@
         </ul>
       </div>
       <div class="card-grid">
-        <article class="panel check-panel">
+        <article class="panel check-panel film-rubric">
           <h2>Reflexionstiefe</h2>
           <ul>
             <li>Du reflektierst deine Erfahrungen, statt nur Tätigkeiten aufzuzählen.</li>
@@ -126,10 +139,10 @@
       </div>
     </section>
 
-    <section class="homework">
-      <div class="homework-label">Zeitplan</div>
+    <section class="homework film-timeline">
+      <div class="homework-label"><span>Produktionsplan</span><strong>02<br>WOCHEN</strong></div>
       <div>
-        <h2>Plane die Arbeit in zwei Wochen</h2>
+        <h2>Dein Film entsteht Schritt für Schritt</h2>
         <p><strong>Woche 1 nach dem Praktikum:</strong> Erstelle dein Video.<br>
         <strong>Woche 2 nach dem Praktikum:</strong> Gib das fertige Video ab. Abgabetermin: <strong>18.12.2026.</strong></p>
       </div>
