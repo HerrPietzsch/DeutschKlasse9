@@ -411,3 +411,19 @@ footer a { color: var(--green-deep); }
   .hero { border-left-width: 6px; }
   .deck-controls { background: rgba(48,56,52,.97); }
 }
+
+
+/* Gelb bleibt Akzent; Präsentationsflächen nutzen Weiß und Hellgrau. */
+.slide-yellow { background:#f5f6f3; color:var(--ink); border-top-color:var(--green); }
+.slide-cover { background:linear-gradient(115deg,#e5e9e5 0%,#f4f5f3 68%,#dce5de 100%); border-left:9px solid var(--green); }
+.slide-cover .slide-kicker { color:var(--green-deep); }
+.cover-mark { color:var(--yellow); }
+.cover-mark span:nth-child(2) { color:var(--green); }
+.cover-route span { background:var(--green-deep); color:#fff; }
+.clean-yellow { background:#f5f6f3; color:var(--ink); border-bottom-color:var(--green); }
+.clean-cover { background:linear-gradient(115deg,#e5e9e5 0%,#f4f5f3 68%,#dce5de 100%); border-left:9px solid var(--green); }
+.clean-cover .clean-label { color:var(--green-deep); }
+.clean-cover .cover-route span { background:var(--green-deep); color:#fff; }
+.clean-slide { border-bottom-color:var(--green); }
+.lesson-mark { background:var(--green); color:#fff; }
+@media (max-width:760px) { .slide-cover,.clean-cover { border-left-width:6px; } }
