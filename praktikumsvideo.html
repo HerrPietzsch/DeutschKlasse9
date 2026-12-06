@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101010">
-  <meta name="description" content="Auftrag, Anforderungen und Bewertungskriterien für dein Praktikumsvideo.">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Auftrag, Zeitplan und Bewertungskriterien für dein Praktikumsvideo.">
   <title>Praktikumsvideo · Deutsch Klasse 9</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="praktikumsvideo.css">
   <script src="site.js" defer></script>
 </head>
 <body class="film-page">
@@ -33,122 +34,148 @@
 
   <main class="page page-narrow film-layout">
     <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="index.html">Kursübersicht</a><span>›</span><span>Praktikumsvideo</span></nav>
-    <header class="hero page-hero film-hero">
-      <div class="hero-copy">
-        <p class="eyebrow">Praktikum · Rückblick und Gestaltung</p>
-        <h1>Dein Praktikum.<br><span>Dein Film.</span><br>Deine Geschichte.</h1>
-        <p>Zeige, was du erlebt hast, was du gelernt hast und wie du deine Erfahrungen einschätzt.</p>
-        <div class="film-route" aria-label="Videoaufbau"><span>Betrieb</span><b>·</b><span>Tätigkeit</span><b>·</b><span>Beruf</span><b>·</b><span>Reflexion</span></div>
+
+    <header class="film-hero">
+      <div class="film-hero-copy">
+        <p class="film-eyebrow"><span class="film-dots" aria-hidden="true">●　●　●　●　●</span> Praktikum · Videoauftrag</p>
+        <h1>Dein Praktikum.<br><span>Dein Film.</span></h1>
+        <p>Erzähle, was du erlebt hast, was du gelernt hast und wie du deine Erfahrungen einschätzt.</p>
+        <div class="film-route" aria-label="Inhalte des Videos"><span>Betrieb</span><b>·</b><span>Tätigkeit</span><b>·</b><span>Beruf</span><b>·</b><span>Reflexion</span></div>
       </div>
       <div class="film-hero-art" aria-hidden="true">
-        <span class="film-dots">● &nbsp; ● &nbsp; ● &nbsp; ● &nbsp; ●</span>
-        <span class="film-number">05<br><i>—</i><br>07</span>
-        <span class="film-art-note">MINUTEN<br>DEIN FILM</span>
         <span class="film-orbit film-orbit-one"></span>
         <span class="film-orbit film-orbit-two"></span>
-        <span class="film-corner-mark">REC&nbsp; ●</span>
+        <span class="film-number">05<br><i>—</i><br>07</span>
+        <span class="film-art-note">MINUTEN<br>DEIN FILM</span>
+        <span class="film-rec">REC <b>●</b></span>
       </div>
     </header>
 
-    <section class="notice film-deadline" aria-label="Umfang und Abgabe">
-      <div class="film-date"><strong>18</strong><span>DEZ<br>2026</span></div>
-      <div class="film-deadline-copy"><p class="eyebrow">Abgabe · zweite Woche nach dem Praktikum</p><strong>Gib dein fertiges Video bis zum 18. Dezember 2026 ab.</strong></div>
-      <div class="film-duration"><span>LAUFZEIT</span><strong>05—07<br>MIN.</strong></div>
-    </section>
-
-    <section aria-labelledby="inhalt-heading">
-      <div class="section-heading">
-        <h2 id="inhalt-heading">Das gehört in dein Video</h2>
-        <p>Baue dein Video so auf, dass ein klares und vollständiges Bild deines Praktikums entsteht.</p>
+    <section class="film-facts" aria-label="Umfang und Abgabe">
+      <div class="film-fact">
+        <span class="film-fact-label">Laufzeit</span>
+        <strong>5–7 Minuten</strong>
       </div>
-      <div class="card-grid">
-        <article class="card film-card">
-          <span class="card-kicker">1 · Betrieb</span>
-          <h2>Stelle deinen Praktikumsbetrieb vor</h2>
-          <p>Erkläre, in welchem Betrieb und in welcher Abteilung du dein Praktikum gemacht hast.</p>
-        </article>
-        <article class="card">
-          <span class="card-kicker">2 · Tätigkeit</span>
-          <h2>Beschreibe deine Aufgaben</h2>
-          <p>Zeige, welche Tätigkeiten zu deinem Praktikumsalltag gehörten und was du dabei erlebt hast.</p>
-        </article>
-        <article class="card">
-          <span class="card-kicker">3 · Berufsbild</span>
-          <h2>Informiere über einen Beruf</h2>
-          <p>Erkläre den erforderlichen Werdegang für ein Berufsbild, das du im Praktikum kennengelernt hast.</p>
-        </article>
-        <article class="card">
-          <span class="card-kicker">4 · Reflexion</span>
-          <h2>Ziehe ein begründetes Fazit</h2>
-          <p>Reflektiere deine Praktikumserfahrungen: Was hat dich überrascht, was hast du gelernt und wie hat sich dein Blick auf den Beruf verändert?</p>
-        </article>
+      <div class="film-fact film-fact-date">
+        <span class="film-date-block"><strong>18</strong><span>DEZ<br>2026</span></span>
+        <span><span class="film-fact-label">Abgabe · zweite Woche nach dem Praktikum</span><strong>Freitag, 18. Dezember 2026</strong></span>
       </div>
     </section>
 
-    <section aria-labelledby="kriterien-heading">
-      <div class="section-heading">
-        <h2 id="kriterien-heading">Worauf bei der Bewertung geachtet wird</h2>
-        <p>Nutze diese Punkte als Checkliste, während du dein Video planst und überarbeitest.</p>
+    <section class="film-section" aria-labelledby="auftrag-heading">
+      <div class="film-section-heading">
+        <p class="film-kicker">01 / Inhalt</p>
+        <h2 id="auftrag-heading">Das gehört in dein Video</h2>
+        <p>Ordne deine Inhalte logisch: vom Praktikumsbetrieb über deine Aufgaben bis zu deiner persönlichen Reflexion.</p>
       </div>
-      <div class="panel check-panel film-rubric film-rubric-wide">
-        <h2>Inhaltliche Vollständigkeit</h2>
-        <ul>
-          <li>Alle wichtigen Informationen über Betrieb, Abteilung und Tätigkeiten sind enthalten.</li>
-          <li>Der Aufbau ist logisch: Betrieb vorstellen, Aufgaben beschreiben, Erfahrungen reflektieren.</li>
-          <li>Dein Video vermittelt ein vollständiges und klares Bild vom Praktikumsalltag.</li>
-          <li>Tätigkeitsbericht, Ergänzungsfragen und Video sind vollständig und pünktlich abgegeben.</li>
-        </ul>
+      <div class="film-task-grid">
+        <article class="film-card">
+          <span class="film-card-number">01</span>
+          <p class="film-card-kicker">Der Betrieb</p>
+          <h3>Wo warst du?</h3>
+          <p>Stelle den Betrieb und die Abteilung vor, in der du dein Praktikum gemacht hast.</p>
+        </article>
+        <article class="film-card">
+          <span class="film-card-number">02</span>
+          <p class="film-card-kicker">Dein Alltag</p>
+          <h3>Was hast du getan?</h3>
+          <p>Beschreibe typische Aufgaben und Tätigkeiten und vermittle ein klares Bild deines Praktikumsalltags.</p>
+        </article>
+        <article class="film-card">
+          <span class="film-card-number">03</span>
+          <p class="film-card-kicker">Ein Berufsbild</p>
+          <h3>Wie kommt man in diesen Beruf?</h3>
+          <p>Informiere über den erforderlichen Werdegang für ein Berufsbild, das du kennengelernt hast.</p>
+        </article>
+        <article class="film-card">
+          <span class="film-card-number">04</span>
+          <p class="film-card-kicker">Dein Fazit</p>
+          <h3>Was nimmst du mit?</h3>
+          <p>Reflektiere deine Erfahrungen: Was hast du gelernt? Was hat sich an deinem Blick auf Beruf, Arbeit und dich selbst verändert?</p>
+        </article>
       </div>
-      <div class="card-grid">
-        <article class="panel check-panel film-rubric">
-          <h2>Reflexionstiefe</h2>
+    </section>
+
+    <section class="film-section" aria-labelledby="bewertung-heading">
+      <div class="film-section-heading">
+        <p class="film-kicker">02 / Checkliste</p>
+        <h2 id="bewertung-heading">Worauf bei der Bewertung geachtet wird</h2>
+        <p>Nutze die Kriterien beim Planen und Überarbeiten. Ein gutes Video verbindet klare Informationen mit einer persönlichen, begründeten Rückschau.</p>
+      </div>
+      <div class="film-rubric-grid">
+        <article class="film-rubric film-rubric-wide">
+          <span class="film-rubric-number">01</span>
+          <h3>Inhaltliche Vollständigkeit</h3>
+          <ul>
+            <li>Betrieb, Abteilung und Tätigkeiten werden verständlich vorgestellt.</li>
+            <li>Der Aufbau ist logisch: Betrieb, Aufgaben, Reflexion.</li>
+            <li>Das Video vermittelt ein vollständiges und klares Bild des Praktikumsalltags.</li>
+            <li>Tätigkeitsbericht, Ergänzungsfragen und Video werden vollständig und pünktlich abgegeben.</li>
+          </ul>
+        </article>
+        <article class="film-rubric">
+          <span class="film-rubric-number">02</span>
+          <h3>Reflexionstiefe</h3>
           <ul>
             <li>Du reflektierst deine Erfahrungen, statt nur Tätigkeiten aufzuzählen.</li>
-            <li>Du benennst klar, welche Fähigkeiten du entwickelt oder verbessert hast.</li>
+            <li>Du benennst entwickelte oder verbesserte Fähigkeiten.</li>
             <li>Du bewertest Tätigkeiten und Eindrücke kritisch und begründest dein Urteil.</li>
-            <li>Du zeigst, was sich an deinem Blick auf Beruf, Arbeit und dich selbst verändert hat.</li>
+            <li>Du zeigst, wie sich dein Blick auf Beruf, Arbeit und dich selbst verändert hat.</li>
           </ul>
         </article>
-        <article class="panel check-panel">
-          <h2>Sprache und Vortrag</h2>
+        <article class="film-rubric">
+          <span class="film-rubric-number">03</span>
+          <h3>Sprache und Vortrag</h3>
           <ul>
             <li>Du sprichst deutlich, flüssig und verständlich.</li>
-            <li>Deine Sprache ist klar und sachlich, bleibt aber persönlich.</li>
-            <li>Du bildest vollständige, nachvollziehbar strukturierte Sätze.</li>
-            <li>Dein Vortrag wirkt vorbereitet, natürlich und sicher, nicht abgelesen.</li>
+            <li>Deine Sprache ist klar und sachlich, zugleich persönlich.</li>
+            <li>Deine Sätze sind vollständig und nachvollziehbar aufgebaut.</li>
+            <li>Dein Vortrag wirkt vorbereitet und sicher, aber nicht abgelesen.</li>
           </ul>
         </article>
-        <article class="panel check-panel">
-          <h2>Kreativität und Gestaltung</h2>
+        <article class="film-rubric">
+          <span class="film-rubric-number">04</span>
+          <h3>Kreativität und Gestaltung</h3>
           <ul>
-            <li>Dein Video hat eine eigene Idee oder eine erkennbare Struktur.</li>
+            <li>Dein Video hat eine eigene Idee oder erkennbare Struktur.</li>
             <li>Bilder, Musik, Übergänge oder Texteinblendungen unterstützen den Inhalt.</li>
-            <li>Der Aufbau ist abwechslungsreich und übersichtlich; alles bleibt gut verständlich.</li>
-            <li>Dein persönlicher Stil wird erkennbar und der Zeitrahmen von 5–7 Minuten eingehalten.</li>
+            <li>Der Aufbau ist abwechslungsreich, übersichtlich und verständlich.</li>
+            <li>Dein persönlicher Stil wird erkennbar; die Laufzeit bleibt bei 5–7 Minuten.</li>
           </ul>
         </article>
-        <article class="panel check-panel">
-          <h2>Medien und Technik</h2>
+        <article class="film-rubric">
+          <span class="film-rubric-number">05</span>
+          <h3>Medien und Technik</h3>
           <ul>
             <li>Ton, Bild und gegebenenfalls Musik sind passend eingesetzt.</li>
-            <li>Du nutzt Medien gezielt, um Inhalte zu veranschaulichen.</li>
-            <li>Schnitt, Übergänge und Bildgestaltung unterstützen den roten Faden.</li>
+            <li>Medien veranschaulichen deine Inhalte gezielt.</li>
+            <li>Schnitt, Übergänge und Bildgestaltung stärken den roten Faden.</li>
             <li>Du beachtest Datenschutz und Urheberrechte konsequent.</li>
           </ul>
         </article>
       </div>
     </section>
 
-    <section class="homework film-timeline">
-      <div class="homework-label"><span>Produktionsplan</span><strong>02<br>WOCHEN</strong></div>
-      <div>
-        <h2>Dein Film entsteht Schritt für Schritt</h2>
-        <p><strong>Woche 1 nach dem Praktikum:</strong> Erstelle dein Video.<br>
-        <strong>Woche 2 nach dem Praktikum:</strong> Gib das fertige Video ab. Abgabetermin: <strong>18.12.2026.</strong></p>
+    <section class="film-section film-schedule" aria-labelledby="zeitplan-heading">
+      <div class="film-section-heading">
+        <p class="film-kicker">03 / Zeitplan</p>
+        <h2 id="zeitplan-heading">Plane die Arbeit in zwei Wochen</h2>
+      </div>
+      <div class="film-week-grid">
+        <article class="film-week">
+          <span class="film-week-no">WOCHE 01</span>
+          <h3>Video erstellen</h3>
+          <p>Erstelle dein Video in der Woche nach dem Praktikum.</p>
+        </article>
+        <article class="film-week film-week-final">
+          <span class="film-week-no">WOCHE 02</span>
+          <h3>Video abgeben</h3>
+          <p>Gib das fertige Video spätestens am <strong>18. Dezember 2026</strong> ab.</p>
+        </article>
       </div>
     </section>
 
-    <footer><a href="index.html">Zur Kursübersicht</a></footer>
+    <footer><a href="index.html">← Zur Kursübersicht</a><span>Deutsch Klasse 9 · Praktikumsvideo</span></footer>
   </main>
 </body>
 </html>
