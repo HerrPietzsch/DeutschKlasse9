@@ -178,3 +178,44 @@
 @media (prefers-reduced-motion: reduce) {
   .film-page * { scroll-behavior: auto !important; }
 }
+
+
+/* Praktikumsvideo: gleiche ruhige Grau-Grün-Gelb-Weiß-Palette wie die Kursseiten. */
+.film-page { --film-black:#f0f2ef; --film-dark:#e5e9e5; --film-white:#303834; --film-muted:#66716a; --film-line:#d6ddd7; background:#f0f2ef; color:#303834; font-family:inherit; }
+.film-page .topbar { background:#fff; border-bottom:3px solid #55725f; box-shadow:0 4px 18px rgba(48,56,52,.08); }
+.film-page .menu-button { border:1px solid #55725f; background:#55725f; color:#fff; }
+.film-page .topbar-title { color:#303834; font-family:inherit; font-weight:800; }
+.film-page .topbar-crumb { color:#66716a; }
+.film-page .sidebar { background:#3e5948; border-right:4px solid #dfc64f; }
+.film-page .sidebar-title { color:#f0d66b; }
+.film-page .sidebar a:hover,.film-page .sidebar a[aria-current="page"] { color:#3e5948; background:#f5efd8; border-left-color:#dfc64f; }
+.film-page .sidebar-note { color:#e2e8e3; }
+.film-page .crumbs { color:#66716a; }
+.film-page .crumbs a { color:#3e5948; }
+.film-hero { border:0; border-left:9px solid #55725f; background:linear-gradient(115deg,#e5e9e5,#f4f5f3 72%,#dce5de); box-shadow:none; }
+.film-hero::before { display:none; }
+.film-hero h1 { color:#303834; font-family:inherit; font-weight:900; text-shadow:none; }
+.film-hero h1 span { color:#55725f; }
+.film-eyebrow,.film-kicker,.film-dots,.film-route { color:#3e5948; }
+.film-hero-copy > p:not(.film-eyebrow) { color:#505b54; }
+.film-route span { border-color:#aab8ad; background:#fff; }
+.film-route b { color:#55725f; }
+.film-hero-art { color:#55725f; }
+.film-orbit { border-color:rgba(85,114,95,.35); }
+.film-number { color:#dfc64f; }
+.film-number i { color:#3e5948; }
+.film-art-note,.film-rec { color:#3e5948; }
+.film-rec b { color:#55725f; }
+.film-fact,.film-card,.film-rubric,.film-week { background:#fff; border-color:#d6ddd7; box-shadow:0 5px 18px rgba(48,56,52,.055); color:#303834; }
+.film-fact + .film-fact { border-left-color:#d6ddd7; }
+.film-fact-label,.film-week-no { color:#55725f; }
+.film-fact > strong,.film-fact-date > span:last-child > strong { color:#303834; }
+.film-date-block { background:#f5efd8; color:#3e5948; }
+.film-date-block strong { color:#303834; }
+.film-section-heading h2,.film-card h3,.film-rubric h3,.film-week h3 { color:#3e5948; }
+.film-section-heading > p:last-child,.film-card > p:last-child,.film-week p { color:#505b54; }
+.film-card-number,.film-rubric-number { background:#55725f; color:#fff; }
+.film-card-kicker { color:#55725f; }
+.film-rubric li::marker,.film-week p strong { color:#55725f; }
+.film-page footer,.film-page footer a { color:#3e5948; }
+@media (max-width:720px) { .film-hero { border-left-width:6px; } }
