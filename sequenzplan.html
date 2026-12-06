@@ -7,6 +7,18 @@
   <title>Sequenzplan · Deutsch Klasse 9</title>
   <link rel="stylesheet" href="site.css">
   <script src="site.js" defer></script>
+  <style>
+    .sequence-intro { margin: 0 0 1.4rem; font-size: 1.15rem; line-height: 1.65; }
+    .sequence-wrap { overflow-x: auto; }
+    .sequence-table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    .sequence-table th, .sequence-table td { padding: 1rem 1.15rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(15,15,15,.13); }
+    .sequence-table th { font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; background: #ffce00; color: #111; }
+    .sequence-table td { font-size: 1.05rem; line-height: 1.5; }
+    .sequence-table tbody tr:nth-child(even) { background: rgba(15,15,15,.035); }
+    .sequence-table td:last-child, .sequence-table th:last-child { width: 150px; white-space: nowrap; font-weight: 800; }
+    .sequence-total { display: flex; justify-content: space-between; gap: 1rem; align-items: center; margin-top: 1.2rem; padding: 1rem 1.2rem; background: #111; color: #ffce00; font-weight: 800; }
+    @media (max-width: 640px) { .sequence-table th, .sequence-table td { padding: .8rem; } .sequence-total { align-items: flex-start; flex-direction: column; } }
+  </style>
 </head>
 <body>
   <div class="topbar"><button class="menu-button" type="button" data-menu-toggle aria-controls="siteNav" aria-expanded="false">Menü</button><a class="topbar-title" href="index.html">Deutsch Klasse 9</a><span class="topbar-spacer"></span><span class="topbar-crumb">Sequenzplan</span></div>
@@ -14,8 +26,32 @@
   <main class="page page-narrow">
     <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="lerngebiet.html">Andorra</a><span>›</span><span>Sequenzplan</span></nav>
     <header class="hero page-hero"><div class="hero-copy"><p class="eyebrow">Aktueller Lernbereich · Andorra</p><h1>Sequenzplan</h1><p>Themenfolge und Stundenumfang</p></div></header>
-    <section class="panel"><h2>Die Themenübersicht wird ergänzt</h2><p class="muted">Die erste Stunde und der Leseauftrag stehen bereits unter <a href="einzelstunden.html">Einzelstunden</a>. Die Themenfolge der sechs Unterrichtswochen wird hier ergänzt.</p></section>
-    <footer><a href="lerngebiet.html">Zurück zum Lernbereich</a></footer>
+    <section class="panel">
+      <p class="sequence-intro">In dieser Sequenz erschließt du Max Frischs Drama <em>Andorra</em>, untersuchst seine Figuren und Gestaltung und entwickelst eine begründete Deutung.</p>
+      <div class="sequence-wrap">
+        <table class="sequence-table">
+          <thead><tr><th scope="col">Thema</th><th scope="col">Umfang</th></tr></thead>
+          <tbody>
+            <tr><td>Drama und Parabel: Lesehypothesen, Exposition, Handlungsraum und Figurenkonstellation</td><td>2 UStd.</td></tr>
+            <tr><td>Andris Selbstbild und Fremdbild; Familie, Liebe und Abhängigkeit</td><td>2 UStd.</td></tr>
+            <tr><td>Vorurteile und Stereotype in Sprache und Handlung; Zeugenaussagen und Selbstentlastung</td><td>2 UStd.</td></tr>
+            <tr><td>Szenen im Handlungszusammenhang; Gesprächsverlauf und Regieanweisungen</td><td>2 UStd.</td></tr>
+            <tr><td>Mitläufertum und moralische Verantwortung; Handlung, Figuren und dramatische Mittel sichern</td><td>2 UStd.</td></tr>
+            <tr><td>Motive und Symbole; Schuld, Wahrheit und die Figur des Lehrers</td><td>2 UStd.</td></tr>
+            <tr><td>Historischer und politischer Kontext; Dramentext und Inszenierung vergleichen</td><td>2 UStd.</td></tr>
+            <tr><td>Szenisches Interpretieren; Gegenwartsbezug des Dramas</td><td>2 UStd.</td></tr>
+            <tr><td>Literarisches Gespräch zu <em>Andorra</em>; Perspektivwechsel und Lesetagebuch</td><td>2 UStd.</td></tr>
+            <tr><td>Szeneninterpretation planen; analytische Absätze verfassen und Textstellen zitieren</td><td>2 UStd.</td></tr>
+            <tr><td>Gesamtdeutung entwickeln; eine unbekannte Szene probeweise interpretieren</td><td>2 UStd.</td></tr>
+            <tr><td>Interpretation überprüfen und gezielt vorbereiten; eine Dramenszene interpretieren</td><td>2 UStd.</td></tr>
+            <tr><td>Rückmeldungen nutzen und Texte überarbeiten; gestaltende Interpretation aus einer Figurenperspektive</td><td>2 UStd.</td></tr>
+            <tr><td>Deutungen bündeln; Vorurteil und Verantwortung beurteilen und den Lernbereich abschließen</td><td>2 UStd.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sequence-total"><span>Gesamtumfang</span><span>28 Unterrichtsstunden</span></div>
+    </section>
+    <footer><a href="lerngebiet.html">Zurück zum Lernbereich</a> · <a href="einzelstunden.html">Zu den Einzelstunden</a></footer>
   </main>
 </body>
 </html>
