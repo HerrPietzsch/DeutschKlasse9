@@ -75,6 +75,8 @@
             <p><strong>Figurenrede</strong><br>Was die Figuren sagen.</p>
             <p><strong>Regieanweisung</strong><br>Hinweise zum Spiel, zu Gestik, Mimik oder Situation.</p>
           </div>
+          <a class="audible-open" href="https://www.audible.de/webplayer?asin=B00IKMGJP0&amp;contentDeliveryType=SinglePartBook&amp;isSample=false&amp;ref_=a_libraryItem_cloudplayer_B00IKMGJP0&amp;overrideLph=false&amp;initialCPLaunch=true" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span><span>Hörbeispiel bei Audible öffnen</span><span aria-hidden="true">↗</span></a>
+          <p class="audible-hint">Der Audible-Webplayer öffnet sich in einem neuen Tab.</p>
         </div>
       </section>
 
@@ -132,6 +134,12 @@
   </main>
 
   <style>
+
+    .audible-open { display:inline-flex; align-items:center; gap:12px; margin-top:20px; padding:13px 17px; background:var(--yellow); color:var(--black); font-size:clamp(1rem,1.3vw,1.2rem); font-weight:850; text-decoration:none; transition:background .15s ease, transform .15s ease; }
+    .audible-open:hover { background:#fff; color:#111; transform:translateY(-2px); }
+    .audible-open:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+    .audible-hint { margin:9px 0 0; color:#ddd; font-size:.88rem; line-height:1.4; }
+
     .cover-trigger { display:block; width:100%; margin:0; padding:0; border:0; background:transparent; cursor:zoom-in; }
     .cover-trigger:focus-visible { outline:5px solid var(--yellow); outline-offset:5px; }
     .cover-dialog { position:fixed; box-sizing:border-box; width:min(88vw,1000px); height:min(92vh,1100px); max-width:none; max-height:none; margin:auto; padding:clamp(24px,4vw,48px); border:0; background:#fff; color:#111; box-shadow:0 20px 70px rgba(0,0,0,.5); text-align:center; }
