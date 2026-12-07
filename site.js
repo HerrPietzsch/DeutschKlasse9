@@ -62,7 +62,22 @@
     '<header class="tool-panel-head"><strong data-panel-title></strong><button type="button" data-tool-close aria-label="Werkzeug schließen">×</button></header>' +
     '<section class="tool-panel-content" data-tool-content="clock" hidden><output class="toolbox-clock" data-live-clock>--:--:--</output><p>Aktuelle Uhrzeit</p></section>' +
     '<section class="tool-panel-content" data-tool-content="timer" hidden><div class="toolbox-row"><label for="toolTimerMinutes">Minuten</label><input id="toolTimerMinutes" data-timer-minutes type="number" min="1" max="120" value="5"></div><output class="toolbox-timer" data-timer-display>05:00</output><div class="toolbox-row"><button type="button" data-timer-start>Start</button><button type="button" data-timer-pause>Pause</button><button type="button" data-timer-reset>Zurücksetzen</button></div></section>' +
-    '<section class="tool-panel-content" data-tool-content="wheel" hidden><label for="toolWheelNames">Namenliste · ein Name pro Zeile</label><textarea id="toolWheelNames" data-wheel-names rows="4" placeholder="Namen hier eintragen"></textarea><div class="wheel-wrap"><canvas data-wheel-canvas width="300" height="300" aria-label="Glücksrad"></canvas><span class="wheel-pointer" aria-hidden="true">▼</span></div><button type="button" data-wheel-spin>Glücksrad drehen</button><output class="wheel-result" data-wheel-result aria-live="polite"></output><small>Zum Start und beim Ergebnis erklingt ein kurzer, spielerischer Ton.</small></section>';
+    '<section class="tool-panel-content" data-tool-content="wheel" hidden><label for="toolWheelNames">Namenliste · ein Name pro Zeile</label><textarea id="toolWheelNames" data-wheel-names rows="4" placeholder="Namen hier eintragen"></textarea><div class="wheel-wrap"><canvas data-wheel-canvas width="600" height="600" aria-label="Glücksrad"></canvas><span class="wheel-pointer" aria-hidden="true">▼</span></div><button type="button" data-wheel-spin>Glücksrad drehen</button><output class="wheel-result" data-wheel-result aria-live="polite"></output><small>Zum Start und beim Ergebnis erklingt ein kurzer, spielerischer Ton.</small></section>' +
+    '<section class="tool-panel-content" data-tool-content="groups" hidden><label for="toolGroupNames">Namenliste · ein Name pro Zeile</label><textarea id="toolGroupNames" data-group-names rows="5" placeholder="Namen hier eintragen"></textarea><div class="toolbox-row"><label for="toolGroupCount">Anzahl der Gruppen</label><input id="toolGroupCount" data-group-count type="number" min="2" max="20" value="4"><button type="button" data-save-group-names>Namen speichern</button><button type="button" data-groups-generate>Gruppen bilden</button></div><p data-group-status aria-live="polite"></p><div class="group-results" data-group-results aria-live="polite"></div></section>';
+  const toolStyle = document.createElement("style");
+  toolStyle.textContent = `
+    .presentation-tool-panel[data-open-tool="wheel"]{width:min(900px,calc(100vw - 32px))}
+    .presentation-tool-panel[data-open-tool="groups"]{width:min(1000px,calc(100vw - 32px))}
+    .wheel-wrap{position:relative;width:min(600px,78vw);margin:18px auto}
+    .wheel-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%}
+    .wheel-pointer{position:absolute;z-index:1;top:-10px;left:50%;transform:translateX(-50%);font-size:clamp(28px,4vw,48px);line-height:1;color:#ffce00;filter:drop-shadow(0 2px 2px #111)}
+    .group-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:12px;margin-top:14px}
+    .group-results article{padding:12px 16px;border:1px solid #444;border-top:4px solid #ffce00;background:#181818;color:#fff;overflow-wrap:anywhere;font:600 1.15rem/1.5 system-ui}
+    .group-results h3{font-size:1.2rem;margin:0 0 .45rem;color:#ffce00}
+    .toolbox-row [data-group-count]{width:90px}
+    [data-group-status]{min-height:1.4em;font-weight:700;color:#236747}
+  `;
+  document.head.append(toolStyle);
   document.body.append(panel);
   const panelTitle = panel.querySelector("[data-panel-title]");
   const panelContents = Array.from(panel.querySelectorAll("[data-tool-content]"));
@@ -75,7 +90,8 @@
     if (!panel.hidden && panel.dataset.openTool === name) { closePanel(); return; }
     panel.hidden = false;
     panel.dataset.openTool = name;
-    panelTitle.textContent = label;
+    panelTitle.textContent = name === "groups" ? "Gruppengenerator" : label;
+    if (name === "groups") groupNamesField.value = namesField.value;
     panelContents.forEach(section => { section.hidden = section.dataset.toolContent !== name; });
     toolButtons.forEach(item => item.setAttribute("aria-expanded", String(item === button)));
   };
@@ -85,7 +101,8 @@
     { name:"clock", label:"Uhr", icon:"◷" },
     { name:"timer", label:"Timer", icon:"⏱" },
     { name:"notes", label:"Notizen", icon:"✎" },
-    { name:"wheel", label:"Glücksrad", icon:"◉" }
+    { name:"wheel", label:"Glücksrad", icon:"◉" },
+    { name:"groups", label:"Gruppen", icon:"▦" }
   ];
   const exitButton = controls.querySelector("[data-exit]");
   if (exitButton) { exitButton.textContent = "Beenden"; exitButton.setAttribute("aria-label", "Präsentation beenden"); }
@@ -138,6 +155,48 @@
   paintTimer();
 
   const namesField = panel.querySelector("[data-wheel-names]");
+  const groupNamesField = panel.querySelector("[data-group-names]");
+  const groupCountField = panel.querySelector("[data-group-count]");
+  const groupResults = panel.querySelector("[data-group-results]");
+  const groupStatus = panel.querySelector("[data-group-status]");
+  const groupNamesKey = "deutsch9-gruppen:" + location.pathname;
+  try { groupNamesField.value = localStorage.getItem(groupNamesKey) || localStorage.getItem("deutsch9-rad:" + location.pathname) || ""; } catch (error) {}
+  groupNamesField.addEventListener("input", () => {
+    namesField.value = groupNamesField.value;
+    namesField.dispatchEvent(new Event("input"));
+    groupResults.replaceChildren(); groupStatus.textContent = "";
+  });
+  namesField.addEventListener("input", () => { groupNamesField.value = namesField.value; });
+  panel.querySelector("[data-save-group-names]").addEventListener("click", () => {
+    try { localStorage.setItem(groupNamesKey, groupNamesField.value); groupStatus.textContent = "Namenliste gespeichert."; }
+    catch (error) { groupStatus.textContent = "Speichern ist in diesem Browser nicht verfügbar."; }
+  });
+  panel.querySelector("[data-groups-generate]").addEventListener("click", () => {
+    if (!groupCountField.reportValidity()) return;
+    const names = groupNamesField.value.split(/\\r?\\n/).map(name => name.trim()).filter(Boolean);
+    if (names.length < 2) { groupStatus.textContent = "Trage mindestens zwei Namen ein."; return; }
+    try { localStorage.setItem(groupNamesKey, groupNamesField.value); } catch (error) {}
+    const count = Math.min(groupCountField.valueAsNumber, names.length);
+    groupCountField.value = count;
+    for (let i = names.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [names[i], names[j]] = [names[j], names[i]];
+    }
+    const cards = Array.from({length: count}, (_, index) => {
+      const card = document.createElement("article");
+      const heading = document.createElement("h3");
+      heading.textContent = "Gruppe " + (index + 1);
+      card.append(heading);
+      return card;
+    });
+    names.forEach((name, index) => {
+      const member = document.createElement("div");
+      member.textContent = name;
+      cards[index % count].append(member);
+    });
+    groupResults.replaceChildren(...cards);
+    groupStatus.textContent = names.length + " Personen wurden auf " + count + " Gruppen verteilt.";
+  });
   const canvas = panel.querySelector("[data-wheel-canvas]");
   const ctx = canvas.getContext("2d");
   const result = panel.querySelector("[data-wheel-result]");
@@ -149,24 +208,24 @@
   const wheelNames = () => namesField.value.split(/\r?\n/).map(name => name.trim()).filter(Boolean);
   const drawWheel = () => {
     const list = wheelNames();
-    ctx.clearRect(0,0,300,300);
+    ctx.clearRect(0,0,600,600);
     if (!list.length) {
-      ctx.beginPath(); ctx.arc(150,150,144,0,Math.PI*2); ctx.fillStyle="#eee"; ctx.fill();
-      ctx.fillStyle="#111"; ctx.font="800 18px Montserrat, sans-serif"; ctx.textAlign="center"; ctx.fillText("Namen eintragen",150,156); return;
+      ctx.beginPath(); ctx.arc(300,300,288,0,Math.PI*2); ctx.fillStyle="#eee"; ctx.fill();
+      ctx.fillStyle="#111"; ctx.font="800 18px Montserrat, sans-serif"; ctx.textAlign="center"; ctx.fillText("Namen eintragen",300,312); return;
     }
     const arc = Math.PI*2/list.length;
     list.forEach((name,index) => {
       const start = -Math.PI/2 + index*arc;
-      ctx.beginPath(); ctx.moveTo(150,150); ctx.arc(150,150,144,start,start+arc); ctx.closePath();
+      ctx.beginPath(); ctx.moveTo(300,300); ctx.arc(300,300,288,start,start+arc); ctx.closePath();
       ctx.fillStyle = palette[index%palette.length]; ctx.fill();
       ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.stroke();
-      ctx.save(); ctx.translate(150,150); ctx.rotate(start+arc/2);
+      ctx.save(); ctx.translate(300,300); ctx.rotate(start+arc/2);
       ctx.textAlign="right"; ctx.textBaseline="middle";
       ctx.fillStyle = palette[index%palette.length]==="#111111" ? "#fff" : "#111";
-      ctx.font = "800 " + Math.max(9,Math.min(15,150/list.length)) + "px Montserrat, sans-serif";
-      ctx.fillText(name.slice(0,20),130,0); ctx.restore();
+      ctx.font = "800 " + Math.max(18,Math.min(30,300/list.length)) + "px Montserrat, sans-serif";
+      ctx.fillText(name.slice(0,20),260,0); ctx.restore();
     });
-    ctx.beginPath(); ctx.arc(150,150,19,0,Math.PI*2); ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle="#111"; ctx.lineWidth=3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(300,300,38,0,Math.PI*2); ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle="#111"; ctx.lineWidth=3; ctx.stroke();
   };
   namesField.addEventListener("input", () => {
     try { localStorage.setItem("deutsch9-rad:" + location.pathname, namesField.value); } catch (error) {}
