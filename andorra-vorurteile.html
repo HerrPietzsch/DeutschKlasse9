@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffce00">
+  <meta name="description" content="Andorra-Unterrichtsstunde zu Vorurteilen in Bild 3.">
+  <title>Andri und die Urteile der anderen · Deutsch Klasse 9</title>
+  <link rel="stylesheet" href="site.css?v=20261207-andorra-14">
+  <script src="site.js?v=20261207-andorra-14" defer></script>
+  <style>
+
+    .clean-cover h1 { margin-bottom:10px; font-size:clamp(2rem,3.8vw,4.6rem); font-weight:900; }
+    .clean-lesson-title { margin:0 0 18px; font-size:clamp(1.45rem,2.1vw,2.4rem); font-weight:750; letter-spacing:-.04em; line-height:1.15; }
+    .presentation-active .clean-cover h1 { margin-bottom:12px; font-size:clamp(2.4rem,4.6vw,5.2rem); }
+    .presentation-active .clean-cover .clean-lesson-title { margin:0 0 24px; font-size:clamp(1.8rem,3vw,3.4rem); }
+    .clean-deck { gap:16px; }
+    .clean-slide { grid-template-columns:minmax(0,1fr) minmax(150px,210px); gap:26px; min-height:340px; padding:32px 38px; border-bottom-width:4px; }
+    .clean-slide h1, .clean-slide h2 { margin-bottom:16px; font-size:clamp(1.8rem,2.5vw,3rem); letter-spacing:-.04em; line-height:1.08; }
+    .clean-label { margin-bottom:12px; font-size:.85rem; }
+    .clean-subtitle { font-size:clamp(1.05rem,1.5vw,1.35rem); }
+    .lesson-mark { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:180px; background:#ffce00; color:#111; font-weight:900; }
+    .lesson-mark span { font-size:1rem; letter-spacing:.12em; }
+    .lesson-mark b { font-size:5rem; line-height:1; }
+    .task-format { font-size:clamp(1.05rem,1.45vw,1.4rem); line-height:1.45; }
+    .goal-statement { max-width:900px; margin:14px 0 0; padding:16px 18px; border-left:5px solid #ffce00; background:#f3f3ef; color:#111; font-size:clamp(1.08rem,1.5vw,1.35rem); line-height:1.5; }
+    .question-card { max-width:920px; margin:0; font-size:clamp(1.25rem,2vw,2rem); font-weight:800; line-height:1.3; }
+    .clean-route { margin-top:16px; font-size:clamp(.85rem,1vw,1rem); line-height:1.5; }
+    .clean-note-grid { gap:12px; margin-top:18px; }
+    .clean-note-grid p { padding:12px 14px; font-size:clamp(.9rem,1vw,1rem); }
+    .clean-statuses { gap:8px; margin-top:16px; }
+    .clean-statuses span { padding:8px 10px; font-size:.8rem; }
+    .clean-starter, .clean-reminder { margin-top:16px; font-size:clamp(1rem,1.2vw,1.2rem); line-height:1.45; }
+    .room-scale { align-self:center; display:flex; align-items:center; gap:5px; font-weight:900; font-size:1.2rem; }
+    .room-scale i { display:block; width:12px; height:42px; border-radius:8px; background:#111; opacity:.2; }
+    .room-scale i:nth-of-type(5) { height:62px; opacity:.5; }
+    .relation-legend, .reading-card { align-self:center; display:grid; gap:9px; }
+    .relation-legend span { padding:9px 12px; border:2px solid #111; border-radius:999px; font-weight:800; text-align:center; }
+    .reading-card { width:min(100%,210px); padding:18px; background:#111; color:#fff; text-align:center; }
+    .reading-card span { font-size:.72rem; font-weight:800; letter-spacing:.1em; }
+    .reading-card b { color:#ffce00; font-size:2.4rem; }
+    .reading-card small { font-size:.85rem; line-height:1.4; }
+    .schema-slide { grid-template-columns:1fr; }
+    .schema-intro { margin:0 0 12px; font-size:1.15rem; }
+    .board-schema { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+    .board-schema > div { display:flex; flex-direction:column; gap:8px; padding:12px 14px; background:#202020; border-left:4px solid #ffce00; }
+    .board-schema b { color:#ffce00; font-size:1.5rem; }
+    .board-schema strong, .board-schema span, .board-schema small { display:block; }
+    .board-schema strong { margin-bottom:5px; color:#ffce00; font-size:1rem; }
+    .board-schema span { font-size:.9rem; line-height:1.38; }
+    .board-schema small { font-size:inherit; line-height:inherit; }
+    .evidence-model { display:grid; grid-template-columns:1fr 1fr; gap:5px 16px; margin-top:12px; padding:11px 14px; background:#ffce00; color:#111; font-size:.9rem; }
+    .evidence-model strong, .evidence-model small { grid-column:1/-1; }
+    .evidence-model small { font-size:.78rem; }
+    .presentation-active .clean-slide h1, .presentation-active .clean-slide h2 { margin-bottom:24px; font-size:clamp(2.5rem,4.4vw,5.2rem); letter-spacing:-.05em; line-height:1.05; }
+    .presentation-active .clean-subtitle { font-size:clamp(1.45rem,2.4vw,2.5rem); }
+    .presentation-active .task-format { font-size:clamp(1.35rem,2.25vw,2.2rem); line-height:1.4; }
+    .presentation-active .goal-statement { font-size:clamp(1.3rem,1.8vw,1.8rem); }
+    .presentation-active .question-card { font-size:clamp(1.7rem,2.8vw,2.8rem); }
+    .presentation-active .clean-route { font-size:clamp(1rem,1.4vw,1.3rem); }
+    .presentation-active .board-schema span { font-size:clamp(.92rem,1.08vw,1.1rem); }
+    .presentation-active .board-schema strong { font-size:clamp(1rem,1.2vw,1.2rem); }
+    .presentation-active .board-schema b { font-size:2rem; }
+    .presentation-active .evidence-model { font-size:clamp(1rem,1.2vw,1.25rem); }
+    @media (max-width:760px) {
+      .clean-slide, .clean-cover { grid-template-columns:minmax(0,1fr) 88px; min-height:auto; padding:22px 18px; gap:14px; align-items:center; }
+      .clean-slide h1, .clean-slide h2 { font-size:clamp(1.5rem,5vw,2.2rem); }
+      .clean-cover h1 { margin-bottom:8px; font-size:clamp(1.65rem,6.3vw,2.45rem); }
+      .clean-cover .clean-lesson-title { margin-bottom:12px; font-size:clamp(1.15rem,4.6vw,1.7rem); }
+      .presentation-active .clean-cover h1 { font-size:clamp(2rem,7.5vw,3.1rem); }
+      .presentation-active .clean-cover .clean-lesson-title { font-size:clamp(1.4rem,5.5vw,2rem); }
+      .clean-main { max-width:none; }
+      .clean-subtitle { font-size:1rem; }
+      .lesson-mark { width:80px; min-height:96px; }
+      .lesson-mark span { font-size:.55rem; }
+      .lesson-mark b { font-size:3rem; }
+      .task-format { font-size:1rem; }
+      .goal-statement { padding:12px; font-size:1rem; }
+      .question-card { font-size:1.2rem; }
+      .clean-route { font-size:.8rem; }
+      .clean-note-grid { grid-template-columns:1fr; }
+      .clean-statuses span { font-size:.7rem; }
+      .room-scale { gap:3px; }
+      .room-scale i { width:5px; height:25px; }
+      .room-scale i:nth-of-type(5) { height:38px; }
+      .relation-legend { width:88px; font-size:.7rem; }
+      .relation-legend span { padding:5px 3px; }
+      .reading-card { width:84px; padding:8px 4px; }
+      .reading-card span { font-size:.5rem; }
+      .reading-card b { font-size:1.6rem; }
+      .reading-card small { font-size:.62rem; }
+       .board-schema { grid-template-columns:1fr; }
+      .board-schema > div { padding:8px 10px; }
+      .evidence-model { grid-template-columns:1fr; font-size:.8rem; }
+      .evidence-model strong, .evidence-model small { grid-column:auto; }
+      .presentation-active .clean-slide { padding:24px 18px 90px; align-content:start; }
+      .presentation-active .clean-slide h1, .presentation-active .clean-slide h2 { font-size:clamp(2rem,7.5vw,3.3rem); }
+      .presentation-active .task-format { font-size:clamp(1.2rem,4.8vw,1.65rem); }
+      .presentation-active .board-schema span { font-size:1rem; }
+      .presentation-active .board-schema b { font-size:1.5rem; }
+    }
+
+
+    .solution-slide { grid-template-columns:1fr; }
+    .solution-intro { margin:0 0 18px; font-size:clamp(1rem,1.3vw,1.25rem); }
+    .solution-map { display:grid; gap:14px; max-width:1100px; }
+    .map-row { display:grid; grid-template-columns:minmax(120px,1fr) minmax(270px,1.4fr) minmax(120px,1fr); align-items:center; gap:12px; }
+    .map-person { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:70px; padding:10px; background:#ffce00; color:#111; text-align:center; }
+    .map-person b, .map-branch b { font-size:clamp(1rem,1.4vw,1.4rem); letter-spacing:.04em; }
+    .map-person small { font-size:.82rem; }
+    .map-connection { display:flex; align-items:center; gap:12px; color:#fff; text-align:center; }
+    .map-connection strong { color:#ffce00; font-size:2.6rem; }
+    .map-connection span { flex:1; padding:9px 12px; border-top:2px solid #ffce00; border-bottom:2px solid #ffce00; font-weight:700; line-height:1.35; }
+    .map-connection small { color:#ffce00; font-weight:500; }
+    .map-branches { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .map-branch { display:grid; grid-template-columns:auto auto 1fr auto; align-items:center; gap:9px; padding:12px; background:#222; border-left:4px solid #ffce00; font-size:.9rem; }
+    .map-branch strong { color:#ffce00; font-size:1.5rem; }
+    .map-branch span { line-height:1.35; }
+    .map-branch-warm { border-left-color:#8fd7c2; }
+    .map-footnote { margin:0; padding:9px 12px; border:1px dashed #aaa; font-size:.86rem; }
+    .solution-compare { display:grid; grid-template-columns:1fr 1fr; gap:18px; max-width:1150px; }
+    .solution-card { padding:clamp(16px,2vw,26px); }
+    .solution-card-clear { border:4px solid #158266; background:#e9f6f1; }
+    .solution-card-open { border:4px dashed #a87900; background:#fff6d8; }
+    .solution-label { font-size:.78rem; font-weight:900; letter-spacing:.08em; }
+    .mini-pair { display:flex; align-items:center; justify-content:center; gap:14px; margin:18px 0; }
+    .mini-pair b { padding:10px 13px; background:#111; color:#fff; font-size:1rem; }
+    .mini-pair strong { color:#111; font-size:2rem; }
+    .solution-card p { margin:0; font-size:clamp(.95rem,1.2vw,1.2rem); line-height:1.4; }
+    .solution-foot { color:#111; }
+    .weather-mark { align-self:center; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#111; font-size:2.3rem; }
+    .weather-mark b { color:#1b334d; font-size:5rem; line-height:1; transform:rotate(-8deg); }
+    .presentation-active .solution-intro { font-size:clamp(1.1rem,1.4vw,1.4rem); }
+    .presentation-active .map-person b, .presentation-active .map-branch b { font-size:clamp(1.2rem,1.6vw,1.6rem); }
+    .presentation-active .map-branch, .presentation-active .solution-card p { font-size:clamp(1rem,1.2vw,1.2rem); }
+    .presentation-active .map-footnote { font-size:clamp(.85rem,1vw,1rem); }
+    @media (max-width:760px) {
+      .map-row { grid-template-columns:minmax(85px,1fr) minmax(140px,1.6fr) minmax(85px,1fr); gap:5px; }
+      .map-person { min-height:58px; padding:6px; }
+      .map-person small { font-size:.65rem; }
+      .map-connection { gap:3px; flex-direction:column; }
+      .map-connection strong { font-size:1.5rem; line-height:1; }
+      .map-connection span { padding:5px 3px; font-size:.72rem; }
+      .map-branches, .solution-compare { grid-template-columns:1fr; }
+      .map-branch { grid-template-columns:auto auto 1fr; padding:8px; font-size:.72rem; }
+      .map-branch b:last-child { display:none; }
+      .map-footnote { font-size:.72rem; }
+      .solution-card { padding:14px; }
+      .presentation-active .solution-compare { gap:10px; }
+      .weather-mark { display:none; }
+    }
+  
+    /* Das Hefterschema nutzt im Präsentationsmodus die gesamte Folienfläche. */
+    .presentation-active .schema-slide {
+      grid-template-columns:1fr;
+      align-content:center;
+      padding:4vh 5vw 11vh;
+    }
+    .presentation-active .schema-slide .clean-main {
+      width:100%;
+      max-width:none;
+    }
+    .presentation-active .schema-slide h2 {
+      max-width:none;
+      margin-bottom:1.8vh;
+      font-size:clamp(3rem,4.25vw,5.25rem);
+      line-height:1.02;
+    }
+    .presentation-active .schema-slide .schema-intro {
+      margin-bottom:2vh;
+      font-size:clamp(1.1rem,1.55vw,1.6rem);
+    }
+    .presentation-active .schema-slide .board-schema {
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:1.2vw;
+    }
+    .presentation-active .schema-slide .board-schema > div {
+      min-height:34vh;
+      justify-content:center;
+      padding:2.2vw;
+    }
+    .presentation-active .schema-slide .board-schema b {
+      font-size:clamp(2rem,3vw,3rem);
+    }
+    .presentation-active .schema-slide .board-schema strong {
+      margin-bottom:1vh;
+      font-size:clamp(1.4rem,1.8vw,1.9rem);
+    }
+    .presentation-active .schema-slide .board-schema span {
+      font-size:clamp(1.1rem,1.55vw,1.65rem);
+      line-height:1.36;
+    }
+    .presentation-active .schema-slide .evidence-model {
+      grid-template-columns:1fr 1fr;
+      gap:1vh 2vw;
+      margin-top:1.5vh;
+      padding:1.5vh 1.6vw;
+      font-size:clamp(1rem,1.3vw,1.4rem);
+      line-height:1.35;
+    }
+    .presentation-active .schema-slide .evidence-model small {
+      font-size:clamp(.85rem,1vw,1.05rem);
+    }
+    @media (max-width:760px) {
+      .presentation-active .schema-slide {
+        padding:24px 18px 90px;
+        align-content:start;
+      }
+      .presentation-active .schema-slide h2 {
+        font-size:clamp(2rem,7.5vw,3.3rem);
+      }
+      .presentation-active .schema-slide .board-schema {
+        grid-template-columns:1fr;
+        gap:8px;
+      }
+      .presentation-active .schema-slide .board-schema > div {
+        min-height:0;
+        padding:12px;
+      }
+      .presentation-active .schema-slide .board-schema span {
+        font-size:1rem;
+      }
+      .presentation-active .schema-slide .evidence-model {
+        grid-template-columns:1fr;
+        font-size:.9rem;
+      }
+    }
+
+
+    /* Pädagogischer Puffer: szenische Deutung mit Textbeleg. */
+    .stage-prompt { align-self:center; justify-self:center; width:min(100%,360px); padding:22px 18px; border:2px solid #111; background:#fff1a8; color:#111; text-align:center; }
+    .stage-prompt > span { font-size:.78rem; font-weight:900; letter-spacing:.12em; }
+    .stage-line { display:flex; align-items:center; justify-content:center; gap:9px; margin:22px 0 14px; }
+    .stage-line b { padding:10px 12px; background:#111; color:#ffce00; font-size:clamp(.85rem,1.15vw,1.1rem); }
+    .stage-line i { width:52px; border-top:3px dashed #111; }
+    .stage-prompt small { font-size:clamp(.85rem,1vw,1rem); font-weight:700; }
+    .presentation-active .stage-prompt { width:min(100%,440px); padding:clamp(20px,2.4vw,36px); }
+    .presentation-active .stage-prompt > span { font-size:clamp(.9rem,1.1vw,1.1rem); }
+    .presentation-active .stage-line { gap:14px; margin:30px 0 20px; }
+    .presentation-active .stage-line b { padding:14px 18px; font-size:clamp(1rem,1.35vw,1.4rem); }
+    .presentation-active .stage-line i { width:clamp(45px,5vw,85px); }
+    .presentation-active .stage-prompt small { font-size:clamp(1rem,1.2vw,1.2rem); }
+    @media (max-width:760px) { .stage-prompt { display:none; } }
+
+  
+    /* Klare Leseführung für die Lösung der Figurenkarte. */
+    .relation-cards { display:grid; gap:12px; width:100%; max-width:1100px; }
+    .relation-card { display:grid; grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr); align-items:center; gap:18px; padding:14px 16px; background:#202020; border-left:6px solid #ffce00; }
+    .relation-pair { display:grid; grid-template-columns:minmax(82px,1fr) auto minmax(82px,1fr); align-items:center; gap:8px; }
+    .relation-pair span { padding:8px 10px; background:#ffce00; color:#111; font-size:clamp(.9rem,1.2vw,1.15rem); font-weight:900; text-align:center; }
+    .relation-pair b { color:#ffce00; font-size:clamp(1.5rem,2vw,2rem); text-align:center; }
+    .relation-detail { font-size:clamp(1rem,1.3vw,1.2rem); line-height:1.35; }
+    .relation-detail p { margin:5px 0 0; }
+    .relation-source { color:#ffce00; font-size:.8em; font-weight:900; letter-spacing:.04em; text-transform:uppercase; }
+    .relation-example { display:grid; grid-template-columns:1fr; gap:4px; }
+    .relation-example p { margin:0 0 5px; font-size:clamp(.95rem,1.2vw,1.1rem); line-height:1.3; }
+    .relation-card-pater { border-left-color:#8fd7c2; }
+    .relation-footnote { margin:0; padding:10px 12px; border:1px dashed #aaa; font-size:clamp(.9rem,1.05vw,1rem); line-height:1.35; }
+    .presentation-active .relation-detail { font-size:clamp(1.15rem,1.45vw,1.4rem); }
+    .presentation-active .relation-pair span { padding:10px 12px; font-size:clamp(1.05rem,1.25vw,1.25rem); }
+    .presentation-active .relation-example p { font-size:clamp(1rem,1.2vw,1.2rem); }
+    .presentation-active .relation-footnote { font-size:clamp(.95rem,1vw,1.05rem); }
+    @media (max-width:760px) {
+      .relation-card { grid-template-columns:1fr; gap:9px; padding:11px; }
+      .relation-pair { grid-template-columns:minmax(72px,1fr) auto minmax(72px,1fr); }
+      .relation-pair span { padding:7px 6px; font-size:.9rem; }
+      .relation-detail,.relation-example p { font-size:.95rem; }
+    }
+  
+
+    .blooket-logo{display:block;width:min(100%,260px);height:auto;margin:0 auto 16px}
+    .blooket-open{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;background:#ffce00;color:#111;font-weight:900;text-decoration:none}
+    .blooket-open:hover{background:#111;color:#ffce00}
+    .route-prompt{margin-top:16px;padding:16px 18px;background:#f3f3ef;border-left:5px solid #ffce00;font-size:clamp(1.05rem,1.35vw,1.3rem);line-height:1.45}
+    .route-aside{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:18px;background:#111;color:#ffce00;text-align:center;font-size:clamp(1rem,1.3vw,1.25rem);font-weight:900}
+    .route-aside span{display:block;color:#fff;font-size:.8rem;font-weight:600}
+    .evidence-table{width:100%;margin-top:14px;border-collapse:collapse;font-size:clamp(.9rem,1.15vw,1.1rem)}
+    .evidence-table th,.evidence-table td{width:33.33%;padding:12px;border:1px solid #777;vertical-align:top;text-align:left}
+    .evidence-table th{background:#ffce00;color:#111;font-size:.9em}
+    .evidence-table td{height:74px;background:#fff}
+    .interpretation-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+    .interpretation-options article{padding:16px;background:#f3f3ef;border-top:5px solid #ffce00}
+    .interpretation-options h3{margin:0 0 8px;font-size:clamp(1rem,1.3vw,1.3rem)}
+    .interpretation-options p{margin:0;font-size:clamp(.9rem,1.1vw,1.05rem);line-height:1.45}
+    .blooket-hint{margin-top:8px;font-size:.92rem;color:#666}
+    @media(max-width:700px){.interpretation-options{grid-template-columns:1fr}.evidence-table th,.evidence-table td{padding:8px}.evidence-table td{height:52px}}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <button class="menu-button" type="button" data-menu-toggle aria-controls="siteNav" aria-expanded="false">Menü</button>
+    <a class="topbar-title" href="index.html">Deutsch Klasse 9</a>
+    <span class="topbar-spacer"></span><span class="topbar-crumb">Andorra · Vorurteile in Bild 3</span>
+    <button class="present-button" type="button" data-start>Präsentation starten</button>
+  </div>
+  <nav class="sidebar" id="siteNav" aria-label="Hauptnavigation" hidden>
+    <p class="sidebar-title">Kursnavigation</p>
+    <a href="index.html">Kursübersicht</a><a href="lern.html">Lernbereiche</a>
+    <a href="lerngebiet.html">Andorra</a><a href="sequenzplan.html">Sequenzplan</a>
+    <a href="einzelstunden.html" aria-current="page">Stunden &amp; Tafelbilder</a><a href="lexikon.html">Lexikon</a>
+  </nav>
+
+  <main class="page page-narrow lesson-page">
+    <nav class="crumbs" aria-label="Brotkrumennavigation">
+      <a href="lerngebiet.html">Andorra</a><span>›</span><a href="einzelstunden.html">Stunden &amp; Tafelbilder</a><span>›</span><span>Andri und die Urteile der anderen</span>
+    </nav>
+    <div class="lesson-toolbar">
+      <div><span class="lesson-tag">Montag · 14.12.2026</span><span class="lesson-tag lesson-tag-dark">45 Minuten</span></div>
+      <button class="present-button present-button-large" type="button" data-start>Präsentationsmodus starten</button>
+    </div>
+
+    <div class="clean-deck" id="lessonDeck" aria-live="polite">
+      <section class="clean-slide clean-cover is-active" data-slide aria-labelledby="slide-title">
+        <div class="clean-main">
+          <h1 id="slide-title">III. Max Frisch – Andorra</h1>
+          <h2 class="clean-lesson-title">3. Vorurteile in Bild 3</h2>
+          <p class="clean-subtitle">Wie wird Andri durch fremde Urteile festgelegt – und wie wirkt sich das auf ihn aus?</p>
+        </div>
+        <div class="cover-frame lesson-mark" aria-hidden="true"><span>ANDORRA</span><b>3</b></div>
+      </section>
+
+      <section class="clean-slide clean-white" data-slide aria-labelledby="slide-blooket">
+        <div class="clean-main">
+          <h2 id="slide-blooket">Dein Wissen zu den Leseaufträgen</h2>
+          <p class="task-format">1. Öffne das Blooket und beantworte die Fragen zu den gelesenen Bildern. (EA. höchstens 7 Min.)</p>
+          <a class="blooket-open" href="https://play.blooket.com/host?id=6b0ff94d8a5216aa5f8a0bbf" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span><span>Blooket starten</span></a>
+          <p class="blooket-hint">Das Spiel endet nach spätestens sieben Minuten.</p>
+        </div>
+        <figure class="small-cover-frame"><img class="blooket-logo" src="assets/blooket-logo.webp" alt="Blooket"></figure>
+      </section>
+
+      <section class="clean-slide clean-yellow" data-slide aria-labelledby="slide-ziel">
+        <div class="clean-main">
+          <h2 id="slide-ziel">Wie kommen wir zu einer begründeten Deutung?</h2>
+          <p class="question-card">Wie wird Andri in Bild 3 durch fremde Urteile festgelegt – und wie wirkt sich das auf ihn aus?</p>
+          <p class="route-prompt">Schau dir die Stundenfrage an. Welche Schritte müssen wir absolvieren, damit wir sie am Ende richtig beantworten können? (UG. 5 Min.)</p>
+        </div>
+        <aside class="route-aside" aria-label="Arbeitsweg entwickeln">FRAGE <span>Welche Zwischenschritte brauchen wir?</span> → DEUTUNG</aside>
+      </section>
+
+      <section class="clean-slide clean-black" data-slide aria-labelledby="slide-lesen">
+        <div class="clean-main">
+          <h2 id="slide-lesen">Wer beurteilt Andri – und wie?</h2>
+          <p class="task-format">2. Untersuche Bild 3. Markiere wertende Äußerungen und passende Regieanweisungen. Notiere, wer Andri beurteilt, welches Urteil geäußert wird und wie Andri reagiert. (EA. 11 Min.)</p>
+          <div class="clean-note-grid">
+            <p><strong>Textbeobachtung</strong><br>Was wird gesagt oder gezeigt?</p>
+            <p><strong>Deutung</strong><br>Welches Urteil über Andri wird sichtbar?</p>
+          </div>
+          <p class="clean-reminder">Arbeite im digitalen Text auf deinem iPad. Trenne, was du findest, von dem, was du daraus schließt.</p>
+        </div>
+      </section>
+
+      <section class="clean-slide clean-white" data-slide aria-labelledby="slide-analyse">
+        <div class="clean-main">
+          <h2 id="slide-analyse">Vom Urteil zur Wirkung</h2>
+          <p class="task-format">3. Analysiert zu zweit den Zusammenhang zwischen der Äußerung, dem darin erkennbaren Vorurteil und Andris Reaktion. Sichert einen passenden Textbeleg. (PA. 10 Min.)</p>
+          <table class="evidence-table">
+            <thead><tr><th>Äußerung oder Handlung</th><th>Vorannahme über Andri</th><th>Wirkung auf Andri</th></tr></thead>
+            <tbody><tr><td></td><td></td><td></td></tr></tbody>
+          </table>
+          <p class="clean-reminder">Markiert die Textstelle direkt auf dem iPad. Nutzt den Beleg, um eure Deutung zu erklären.</p>
+        </div>
+      </section>
+
+      <section class="clean-slide clean-yellow" data-slide aria-labelledby="slide-gespraech">
+        <div class="clean-main">
+          <h2 id="slide-gespraech">Welche Deutung trägt der Text?</h2>
+          <p class="task-format">4. Vergleicht eure Deutungen. Beurteilt, ob Andri das Urteil der anderen übernimmt oder sich dagegen wehrt. Begründet eure Einschätzung mit Textbelegen. (UG. 9 Min.)</p>
+          <div class="interpretation-options">
+            <article><h3>Andri übernimmt das Urteil</h3><p>Welche Äußerung oder Reaktion stützt diese Lesart?</p></article>
+            <article><h3>Andri wehrt sich dagegen</h3><p>Welche Äußerung oder Reaktion stützt diese Lesart?</p></article>
+          </div>
+          <p class="clean-reminder">Eine Deutung überzeugt, wenn sie den Textbeleg erklärt und eine andere Lesart berücksichtigt.</p>
+        </div>
+      </section>
+
+      <section class="clean-slide clean-black" data-slide data-notebook-task="Schreibe deine Antwort auf die Stundenfrage in zwei bis drei belegten Sätzen in deinen Hefter." aria-labelledby="slide-sicherung">
+        <div class="clean-main">
+          <h2 id="slide-sicherung">Wie wird Andri durch fremde Urteile geprägt?</h2>
+          <p class="task-format">5. Beantworte die Stundenfrage in zwei bis drei Sätzen. Nutze einen Textbeleg und erkläre, was er über Andris Reaktion zeigt. (EA. 3 Min.)</p>
+          <div class="clean-note-grid">
+            <p><strong>Dein Urteil</strong><br>Wie wirkt das fremde Urteil auf Andri?</p>
+            <p><strong>Dein Beleg</strong><br>Welche Stelle trägt deine Deutung?</p>
+          </div>
+        </div>
+        <aside class="lesson-mark" aria-label="Antwort sichern"><span>URTEIL</span><b>+</b><span>TEXTBELEG</span></aside>
+      </section>
+    </div>
+
+    <div class="deck-controls" data-controls hidden aria-label="Präsentationssteuerung">
+      <button type="button" data-prev aria-label="Vorherige Folie">← Zurück</button>
+      <span class="deck-count" data-count aria-live="polite">1 / 7</span>
+      <button type="button" data-next aria-label="Nächste Folie">Weiter →</button>
+      <button type="button" data-exit>Präsentation beenden</button>
+    </div>
+    <p class="keyboard-hint">Präsentationsmodus: mit ←/→ oder Leertaste wechseln, mit Esc beenden.</p>
+    <footer><a href="einzelstunden.html">Zur Stundenübersicht</a> · <a href="lerngebiet.html">Zum Lernbereich Andorra</a></footer>
+  </main>
+  <script>
+
+    (() => {
+      const slides = Array.from(document.querySelectorAll("[data-slide]"));
+      const controls = document.querySelector("[data-controls]");
+      const count = document.querySelector("[data-count]");
+      let current = 0;
+      let active = false;
+      const paint = () => {
+        slides.forEach((slide, index) => {
+          slide.classList.toggle("is-active", index === current);
+          slide.setAttribute("aria-hidden", String(active && index !== current));
+        });
+        if (count) count.textContent = (current + 1) + " / " + slides.length;
+      };
+      const start = () => {
+        active = true;
+        current = 0;
+        document.body.classList.add("presentation-active");
+        if (controls) controls.hidden = false;
+        paint();
+        if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+      };
+      const stop = () => {
+        active = false;
+        document.body.classList.remove("presentation-active");
+        if (controls) controls.hidden = true;
+        slides.forEach(slide => slide.setAttribute("aria-hidden", "false"));
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      };
+      const move = direction => {
+        if (!active) return;
+        current = Math.max(0, Math.min(slides.length - 1, current + direction));
+        paint();
+      };
+      document.querySelectorAll("[data-start]").forEach(button => button.addEventListener("click", start));
+      document.querySelector("[data-prev]").addEventListener("click", () => move(-1));
+      document.querySelector("[data-next]").addEventListener("click", () => move(1));
+      document.querySelector("[data-exit]").addEventListener("click", stop);
+      document.addEventListener("keydown", event => {
+        if (!active) return;
+        if (event.key === "ArrowRight" || event.key === " " || event.key === "PageDown") {
+          event.preventDefault(); move(1);
+        } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+          event.preventDefault(); move(-1);
+        } else if (event.key === "Escape") stop();
+      });
+      document.addEventListener("fullscreenchange", () => {
+        if (!document.fullscreenElement && active) {
+          active = false;
+          document.body.classList.remove("presentation-active");
+          if (controls) controls.hidden = true;
+          slides.forEach(slide => slide.setAttribute("aria-hidden", "false"));
+        }
+      });
+      paint();
+    })();
+  
+  </script>
+</body>
+</html>
