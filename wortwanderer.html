@@ -504,17 +504,6 @@
     #gameRoot .topbar-title{font-size:clamp(1rem,1.35vw,1.3rem)}
     #gameRoot .topbar-crumb{font-size:clamp(.72rem,.9vw,.9rem)}
         #gameRoot:fullscreen .topbar{min-height:74px}
-    .highscore-box{margin-top:12px;padding:10px;border:1px solid rgba(101,232,255,.25);background:#091321}
-    .highscore-box h3{margin:0 0 8px;color:#dff7ff;font-size:.88rem;letter-spacing:.08em;text-transform:uppercase}
-    .highscore-entry{display:flex;gap:6px}
-    .highscore-entry input{min-width:0;flex:1;padding:8px;border:1px solid #40556c;background:#101b2a;color:#fff;font:inherit}
-    .highscore-entry button{padding:8px 10px;border:1px solid #65e8ff;background:#183245;color:#eafaff;font:inherit;font-weight:800;cursor:pointer}
-    .highscore-entry button:disabled{opacity:.45;cursor:not-allowed}
-    .highscore-note{margin:7px 0;color:#91a9bd;font-size:.68rem}
-    .highscore-list{margin:0;padding:0;list-style:none;display:grid;gap:4px}
-    .highscore-list li{display:flex;justify-content:space-between;gap:8px;color:#d7e6f4;font-size:.74rem}
-    .highscore-list li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .highscore-list li strong{color:#ffc857;white-space:nowrap}
     @media(max-width:680px){#gameRoot:fullscreen .topbar{min-height:60px;padding-inline:10px}}
     /* Keep the campaign controls above the full-screen battlefield. */
     #gameRoot:fullscreen .topbar{
@@ -556,8 +545,10 @@
     #gameRoot:fullscreen .flight-hud{position:absolute!important;inset:0!important;height:100%!important}
     #gameRoot:fullscreen .flight-hud-top{padding-top:2px}
     #gameRoot:fullscreen .upgrade-shop{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+    .short-answer{width:100%;padding:12px;border:1px solid rgba(101,232,255,.38);background:#0b1521;color:#f2f8ff;font:inherit;font-size:1rem}
+    .short-answer:focus{outline:2px solid #65e8ff;outline-offset:2px}
+    .task-submit{margin-top:8px;padding:10px 14px;border:1px solid #65e8ff;background:#163246;color:#eafaff;font:inherit;font-weight:850;cursor:pointer}
     #gameRoot:fullscreen .upgrade-card{grid-template-columns:22px minmax(0,1fr) auto;gap:4px}
-    #gameRoot:fullscreen .highscore-box{padding:7px;margin-top:8px}
   </style>
 </head>
 <body>
@@ -638,6 +629,7 @@
               <div class="flight-instrument"><div><span>LASERSTUFE</span><strong id="flightLaser">01</strong></div><div class="flight-meter laser-meter"><i id="laserMeter"></i></div></div>
               <div class="flight-instrument compact-instrument"><span>BEGLEITDROIDE</span><strong id="flightDrone">OFF</strong></div>
               <div class="flight-instrument compact-instrument"><span>DROIDEN ZERSTÖRT</span><strong id="flightKills">000</strong></div>
+              <div class="flight-instrument compact-instrument"><span>REPARATURKITS · E</span><strong id="flightRepair">00</strong></div>
             </div>
           </section></div>
         <div class="touch-controls" aria-label="Touchsteuerung">
@@ -666,14 +658,7 @@
         </div>
         <div class="upgrade-tags" id="upgradeTags" aria-label="Aktive Upgrades"></div>
 
-        <section class="highscore-box" aria-labelledby="highscoreTitle">
-          <h3 id="highscoreTitle">Bestenliste</h3>
-          <div class="highscore-entry"><label class="sr-only" for="pilotName">Pilotname</label><input id="pilotName" maxlength="14" placeholder="Pilotname" autocomplete="nickname"><button id="saveScoreButton" type="button" disabled>Ergebnis sichern</button></div>
-          <p class="highscore-note" id="highscoreNote">Nach einem Flug kannst du dein Ergebnis eintragen.</p>
-          <ol class="highscore-list" id="highscoreList" aria-live="polite"></ol>
-        </section>
-
-        <div class="status-line" id="statusLine" aria-live="polite">Im Hangar hast du 4 Upgrade-Punkte. Starte die erste Staffel, wenn dein Jäger bereit ist.</div>
+                <div class="status-line" id="statusLine" aria-live="polite">Im Hangar hast du 4 Upgrade-Punkte. Starte die erste Staffel, wenn dein Jäger bereit ist.</div>
       </aside>
     </section>
             <section class="research-panel" id="researchPanel" aria-live="polite">
@@ -1358,11 +1343,10 @@ const questions = [
       const gameRoot=$("gameRoot"),fullscreenGate=$("fullscreenGate"),fullscreenButton=$("fullscreenButton"),fullscreenMessage=$("fullscreenMessage");
       const startButton=$("startButton"),launchHint=$("launchHint"),pauseButton=$("pauseButton"),resetButton=$("resetButton");
       const gradeFilter=$("gradeFilter"),phasePill=$("phasePill"),waveValue=$("waveValue"),hullValue=$("hullValue"),pointsValue=$("pointsValue"),killsValue=$("killsValue");
-      const flightCredits=$("flightCredits"),flightTime=$("flightTime"),flightWave=$("flightWave"),flightObjectives=$("flightObjectives"),flightHull=$("flightHull"),flightShield=$("flightShield"),flightLaser=$("flightLaser"),flightDrone=$("flightDrone"),flightKills=$("flightKills");
+      const flightCredits=$("flightCredits"),flightTime=$("flightTime"),flightWave=$("flightWave"),flightObjectives=$("flightObjectives"),flightHull=$("flightHull"),flightShield=$("flightShield"),flightLaser=$("flightLaser"),flightDrone=$("flightDrone"),flightKills=$("flightKills"),flightRepair=$("flightRepair");
       const hullMeter=$("hullMeter"),shieldMeter=$("shieldMeter"),laserMeter=$("laserMeter");
       const researchPanel=$("researchPanel"),gradeBadge=$("gradeBadge"),researchTitle=$("researchTitle"),researchSub=$("researchSub");
       const questionText=$("questionText"),answers=$("answers"),feedback=$("feedback"),researchNext=$("researchNext"),statusLine=$("statusLine"),upgradeTags=$("upgradeTags");
-      const pilotName=$("pilotName"),saveScoreButton=$("saveScoreButton"),highscoreNote=$("highscoreNote"),highscoreList=$("highscoreList");
 
       const W=canvas.width,H=canvas.height;
       const upgrades={
@@ -1375,11 +1359,22 @@ const questions = [
         rockets:{name:"Lenkraketen",cost:5,max:3,unlockWave:2,desc:"Automatisch zielende Raketen",apply:()=>{player.rocketLevel++;}},
         reactor:{name:"Reaktorpanzer",cost:4,max:2,unlockWave:2,desc:"Erhöht die maximale Schiffshülle",apply:()=>{player.reactorLevel++;player.maxHull++;player.hull++;}}
       };
-      const player={x:W/2,y:H-118,speed:370,weaponLevel:0,damage:1,shields:0,drone:false,rocketLevel:0,reactorLevel:0,rocketCooldown:1.5,hull:6,maxHull:6,invulnerable:0,fireCooldown:0,move:{left:false,right:false,up:false,down:false,fire:false}};
+      const player={x:W/2,y:H-118,speed:370,weaponLevel:0,damage:1,shields:0,drone:false,rocketLevel:0,reactorLevel:0,rocketCooldown:1.5,repairKits:0,hull:6,maxHull:6,invulnerable:0,fireCooldown:0,move:{left:false,right:false,up:false,down:false,fire:false}};
       let wave=0,buildPoints=4,kills=0,enemies=[],shots=[],enemyShots=[],effects=[],stars=[],quizDeck=[],quizIndex=0,questionNo=0,researchPool=[];
-      let phase="hangar",paused=false,gameOver=false,spawnLeft=0,spawnTimer=0,enemySerial=0,lastTime=0,scroll=0,answerLocked=false,waveElapsed=0,researchAdvanceTimer=null,runScore=0,scoreSaved=false;
+      let phase="hangar",paused=false,gameOver=false,spawnLeft=0,spawnTimer=0,enemySerial=0,lastTime=0,scroll=0,answerLocked=false,waveElapsed=0,researchAdvanceTimer=null;
+      let level2Obstacles=[],level2Elapsed=0,level2Passed=0,level2Spawned=0,level2SpawnTimer=0,level2TaskCount=0,level2TaskLocked=false,level2RewardIndex=0,level2CurrentTask=null;
       let touchPointer=false,gamepadFire=false,gamepadMove={left:false,right:false,up:false,down:false},sectorFlash=0;
 
+      const level2TextTasks=[
+        {q:"Tippe das Prädikat im Satz „Mia liest ein Buch.“",answers:["liest"],why:"„Liest“ bezeichnet die Handlung und ist das Prädikat."},
+        {q:"Ergänze den Konjunktiv I: „Er sagt, er ___ müde.“",answers:["sei"],why:"Der Konjunktiv I von „sein“ lautet „sei“."},
+        {q:"Tippe das Akkusativobjekt: „Lena wirft den Ball.“",answers:["den ball"],why:"„Wen oder was wirft Lena?“ – den Ball."},
+        {q:"Ergänze das Präteritum: „Wir ___ nach Hause.“ (gehen)",answers:["gingen"],why:"Das Präteritum von „gehen“ lautet „gingen“."},
+        {q:"Welches Stilmittel steckt in „Der Wind flüstert“?",answers:["personifikation"],why:"Dem Wind wird eine menschliche Handlung zugeschrieben."},
+        {q:"Setze das Relativpronomen ein: „Das Buch, ___ ich lese, ist spannend.“",answers:["das"],why:"„Das“ bezieht sich auf das sächliche Nomen „Buch“."},
+        {q:"Tippe das Subjekt im Satz „Die schnelle Katze schläft.“",answers:["die schnelle katze","katze"],why:"Die Katze ist es, die schläft."},
+        {q:"Welches Wort ist in „Der Zug fährt langsam“ ein Adverb?",answers:["langsam"],why:"„Langsam“ beschreibt, wie der Zug fährt."}
+      ];
       function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
       let lastQuestionText="";
       function refillQuestions(){
@@ -1412,29 +1407,33 @@ const questions = [
         waveValue.textContent=wave;hullValue.textContent=player.hull+" / "+player.maxHull+(player.shields?"  ◈"+player.shields:"");
         pointsValue.textContent=buildPoints;killsValue.textContent=kills;
         flightCredits.textContent=String(buildPoints).padStart(4,"0");
-        flightWave.textContent=String(Math.max(1,wave)).padStart(2,"0");
-        flightTime.textContent=String(Math.floor(waveElapsed/60)).padStart(2,"0")+":"+String(Math.floor(waveElapsed%60)).padStart(2,"0");
-        flightObjectives.textContent=String(Math.max(0,spawnLeft+enemies.length)).padStart(3,"0");
+        const isLevel2=phase==="level2"||phase==="level2Quiz";
+        flightWave.textContent=isLevel2?"02":String(Math.max(1,wave)).padStart(2,"0");
+        const visibleTime=isLevel2?level2Elapsed:waveElapsed;
+        flightTime.textContent=String(Math.floor(visibleTime/60)).padStart(2,"0")+":"+String(Math.floor(visibleTime%60)).padStart(2,"0");
+        flightObjectives.textContent=String(isLevel2?Math.max(0,12-level2Passed):Math.max(0,spawnLeft+enemies.length)).padStart(3,"0");
+        flightWave.parentElement.querySelector("span").textContent=isLevel2?"LEVEL":"STAFFEL";
         flightHull.textContent=String(player.hull).padStart(2,"0")+" / "+String(player.maxHull).padStart(2,"0");
         flightShield.textContent=String(player.shields).padStart(2,"0");
         flightLaser.textContent=String(player.weaponLevel+1).padStart(2,"0");
         flightDrone.textContent=player.drone?"ONLINE":"OFF";flightDrone.classList.toggle("online",player.drone);
         flightKills.textContent=String(kills).padStart(3,"0");
+        flightRepair.textContent=String(player.repairKits).padStart(2,"0");
         hullMeter.style.width=(player.hull/player.maxHull*100)+"%";
         shieldMeter.style.width=Math.min(100,player.shields*20)+"%";
         laserMeter.style.width=Math.min(100,(player.weaponLevel+1)*25)+"%";
         document.querySelectorAll(".upgrade-card").forEach(b=>{
           const id=b.dataset.upgrade,u=upgrades[id],level=currentUpgradeLevel(id);
           const locked=u.unlockWave&&wave+1<u.unlockWave;
-          b.disabled=!!locked||phase==="battle"||phase==="research"||phase==="gameover"||buildPoints<u.cost||level>=u.max||(id==="repair"&&player.hull>=player.maxHull);
+          b.disabled=!!locked||!(phase==="hangar"||phase==="ready")||buildPoints<u.cost||level>=u.max||(id==="repair"&&player.hull>=player.maxHull);
           const price=b.querySelector(".upgrade-price");
           price.textContent=locked?"AB WELLE "+u.unlockWave:level>=u.max?"MAX":u.cost+" P";
         });
       }
       function updatePhase(){
         gameRoot.dataset.phase=phase;
-        phasePill.textContent=phase==="hangar"?"Hangar":phase==="battle"?(paused?"Pause":"Staffel "+wave):phase==="research"?"Fragerunde":phase==="ready"?"Bereit für Staffel "+(wave+1):"Jäger beschädigt";
-        startButton.disabled=phase==="battle"||phase==="research"||phase==="gameover";
+        phasePill.textContent=phase==="hangar"?"Hangar":phase==="battle"?(paused?"Pause":"Staffel "+wave):phase==="research"?"Fragerunde":phase==="ready"?"Bereit für Staffel "+(wave+1):phase==="level2"?"Level 2 · Ego-Flug":phase==="level2Quiz"?"Flugprüfung":phase==="victory"?"Mission erfüllt":"Jäger beschädigt";
+        startButton.disabled=!(phase==="hangar"||phase==="ready");
         startButton.textContent=phase==="ready"?"▶ Staffel "+(wave+1)+" starten":"▶ Erste Staffel starten";
         launchHint.textContent=phase==="ready"?"ENTER · STAFFEL "+(wave+1)+" STARTEN":"ENTER · ERSTE STAFFEL STARTEN";
         launchHint.hidden=!(phase==="hangar"||phase==="ready");
@@ -1465,24 +1464,9 @@ const questions = [
         phase="ready";researchPanel.classList.remove("visible");updatePhase();
         setStatus("Du hast "+buildPoints+" Upgrade-Punkte. Kaufe Ausrüstung im Hangar und starte dann Staffel "+(wave+1)+".");
       }
-      researchNext.addEventListener("click",advanceResearch);
-      function getHighScores(){
-        try{return JSON.parse(localStorage.getItem("starfighter-highscores-v1")||"[]").filter(x=>x&&typeof x.name==="string"&&Number.isFinite(x.score));}
-        catch(e){return [];}
-      }
-      function renderHighScores(){
-        const rows=getHighScores().sort((a,b)=>b.score-a.score).slice(0,10);
-        highscoreList.innerHTML="";
-        if(!rows.length){const li=document.createElement("li");li.textContent="Noch keine Einträge";highscoreList.append(li);return;}
-        rows.forEach((row,i)=>{const li=document.createElement("li"),name=document.createElement("span"),score=document.createElement("strong");name.textContent=(i+1)+". "+row.name;score.textContent=row.score.toLocaleString("de-DE");li.append(name,score);highscoreList.append(li);});
-      }
-      saveScoreButton.addEventListener("click",()=>{
-        if(!gameOver||scoreSaved)return;
-        const name=(pilotName.value.trim()||"Pilot").slice(0,14);
-        const rows=getHighScores();rows.push({name,score:runScore,date:new Date().toISOString()});
-        rows.sort((a,b)=>b.score-a.score);localStorage.setItem("starfighter-highscores-v1",JSON.stringify(rows.slice(0,10)));
-        scoreSaved=true;saveScoreButton.disabled=true;highscoreNote.textContent="Gespeichert: "+name+" · "+runScore.toLocaleString("de-DE")+" Punkte.";
-        renderHighScores();
+      researchNext.addEventListener("click",()=>{
+        if(phase==="level2Quiz"){finishLevel2Task();return;}
+        advanceResearch();
       });
       async function enterFullscreen(){
         if(gameRoot.requestFullscreen){
@@ -1636,21 +1620,14 @@ const questions = [
         else{player.hull=Math.max(0,player.hull-damage);player.invulnerable=1.15;addExplosion(player.x,player.y,"#ff725f",18);setStatus("Treffer! Schiffshülle: "+player.hull+" von "+player.maxHull+".");}
         updateHud();
       }
-      function getRunScore(){
-        return wave*500+kills*75+buildPoints*25+player.hull*150+player.shields*35+player.weaponLevel*80+player.rocketLevel*120+player.reactorLevel*100+(player.drone?180:0);
-      }
       function endGame(){
-        gameOver=true;phase="gameover";paused=false;runScore=getRunScore();scoreSaved=false;
-        saveScoreButton.disabled=false;
-        highscoreNote.textContent="Flug beendet · "+runScore.toLocaleString("de-DE")+" Punkte. Trage deinen Pilotnamen ein.";
-        updatePhase();
-        setStatus("Dein Sternenjäger ist beschädigt. Du hast "+wave+" Staffeln überstanden und "+kills+" Droiden abgeschossen. Flugwertung: "+runScore+" Punkte.");
+        gameOver=true;phase="gameover";paused=false;updatePhase();
+        setStatus("Dein Sternenjäger ist beschädigt. Du hast "+wave+" Staffeln überstanden und "+kills+" Droiden abgeschossen.");
       }
       function resetGame(){
         clearTimeout(researchAdvanceTimer);researchAdvanceTimer=null;
-        saveScoreButton.disabled=true;highscoreNote.textContent="Nach einem Flug kannst du dein Ergebnis eintragen.";
-        wave=0;waveElapsed=0;buildPoints=4;kills=0;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.rocketLevel=0;player.reactorLevel=0;player.rocketCooldown=1.5;player.hull=6;player.maxHull=6;player.invulnerable=0;player.fireCooldown=0;
-        enemies=[];shots=[];enemyShots=[];effects=[];spawnLeft=0;spawnTimer=0;enemySerial=0;questionNo=0;researchPool=[];answerLocked=false;paused=false;gameOver=false;phase="hangar";
+        wave=0;waveElapsed=0;buildPoints=4;kills=0;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.rocketLevel=0;player.reactorLevel=0;player.rocketCooldown=1.5;player.repairKits=0;player.hull=6;player.maxHull=6;player.invulnerable=0;player.fireCooldown=0;
+        enemies=[];shots=[];enemyShots=[];effects=[];spawnLeft=0;spawnTimer=0;enemySerial=0;questionNo=0;researchPool=[];answerLocked=false;level2Obstacles=[];level2Elapsed=0;level2Passed=0;level2Spawned=0;level2SpawnTimer=0;level2TaskCount=0;level2TaskLocked=false;level2RewardIndex=0;level2CurrentTask=null;paused=false;gameOver=false;phase="hangar";
         Object.keys(player.move).forEach(k=>player.move[k]=false);
         researchPanel.classList.remove("visible");upgradeTags.innerHTML="";
         updatePhase();setStatus("Im Hangar hast du 4 Upgrade-Punkte. Starte die erste Staffel, wenn dein Jäger bereit ist.");
@@ -1748,7 +1725,10 @@ const questions = [
         if(player.drone){drawShip(player.x-65,player.y+12,.58,"ally",false);drawShip(player.x+65,player.y+12,.58,"ally",false);}
       }
       function draw(){
-        const now=performance.now();drawBackground(.016);
+        const now=performance.now();
+        if(phase==="level2"||phase==="level2Quiz")drawLevel2Scene();
+        else{
+        drawBackground(.016);
         if(phase==="battle"){
           enemies.forEach(e=>{if(e.boss)drawBoss(e);else drawEnemyShip(e);
             if(!e.boss){ctx.fillStyle="#1d2330";ctx.fillRect(e.x-e.size*.5,e.y-e.size*.64,e.size,4);ctx.fillStyle="#ff5b69";ctx.fillRect(e.x-e.size*.49,e.y-e.size*.63,(e.size-2)*Math.max(0,e.hp/e.maxHp),2);}
@@ -1764,11 +1744,12 @@ const questions = [
           ctx.fillStyle="rgba(7,12,22,.78)";ctx.fillRect(W*.5-260,H*.5-70,520,140);
           ctx.strokeStyle="#62e8ff";ctx.strokeRect(W*.5-260,H*.5-70,520,140);
           ctx.textAlign="center";ctx.fillStyle="#ffce00";ctx.font="900 27px Montserrat, sans-serif";
-          const title=phase==="gameover"?"JÄGER BESCHÄDIGT":phase==="research"?"STAFFEL ABGEWEHRT":phase==="ready"?"HANGAR · AUFRÜSTEN":"HANGAR · STARTKLAR";
+          const title=phase==="victory"?"LEVEL 2 GESCHAFFT":phase==="gameover"?"JÄGER BESCHÄDIGT":phase==="research"?"STAFFEL ABGEWEHRT":phase==="ready"?"HANGAR · AUFRÜSTEN":"HANGAR · STARTKLAR";
           ctx.fillText(title,W/2,H/2-13);
           ctx.fillStyle="#e5edf8";ctx.font="700 15px Montserrat, sans-serif";
-          const sub=phase==="gameover"?"Neustart für einen neuen Flug":phase==="research"?"Drei Deutschfragen · Upgrade-Punkte sammeln":phase==="ready"?"Ausrüstung wählen, dann nächste Staffel starten":"Rüste deinen Sternenjäger aus und starte die Staffel";
+          const sub=phase==="victory"?"Du hast den Hindernisparcours geschafft.":phase==="gameover"?"Neustart für einen neuen Flug":phase==="research"?"Drei Deutschfragen · Upgrade-Punkte sammeln":phase==="ready"?"Ausrüstung wählen, dann nächste Staffel starten":"Rüste deinen Sternenjäger aus und starte die Staffel";
           ctx.fillText(sub,W/2,H/2+21);
+        }
         }
         if(sectorFlash>0){ctx.globalAlpha=sectorFlash*.22;ctx.fillStyle="#d8f8ff";ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
         effects.forEach(fx=>{ctx.globalAlpha=Math.max(0,fx.life/fx.max);ctx.fillStyle=fx.color;ctx.fillRect(fx.x,fx.y,fx.size,fx.size);});ctx.globalAlpha=1;
@@ -1776,6 +1757,7 @@ const questions = [
       function frame(time){
         const dt=Math.min(.05,Math.max(0,(time-lastTime)/1000));lastTime=time;
         if(phase==="battle"&&!paused)update(dt,time);
+        else if(phase==="level2")updateLevel2(dt);
         else{scroll+=dt*26;stars.forEach(s=>{s.y+=s.speed*dt*.2;if(s.y>H)s.y=0;});}
         draw();requestAnimationFrame(frame);
       }
@@ -1798,6 +1780,23 @@ const questions = [
           if(k==="r"){ev.preventDefault();resetGame();return;}
           keyChange(ev,true);return;
         }
+        if(phase==="level2"){
+          if(k==="e"){ev.preventDefault();useRepairKit();return;}
+          if(k==="r"){ev.preventDefault();resetGame();return;}
+          keyChange(ev,true);return;
+        }
+        if(phase==="level2Quiz"){
+          if(k==="w"){ev.preventDefault();focusAnswer(-1);return;}
+          if(k==="s"){ev.preventDefault();focusAnswer(1);return;}
+          if(["1","2","3"].includes(k)){ev.preventDefault();answers.querySelectorAll(".answer")[Number(k)-1]?.click();return;}
+          if(k==="enter"){
+            ev.preventDefault();
+            if(researchNext.classList.contains("visible"))researchNext.click();
+            else if(document.getElementById("level2Submit"))document.getElementById("level2Submit").click();
+            else answers.querySelector(".answer")?.click();
+          }
+          return;
+        }
         if(phase==="research"){
           if(k==="w"){ev.preventDefault();focusAnswer(-1);return;}
           if(k==="s"){ev.preventDefault();focusAnswer(1);return;}
@@ -1813,19 +1812,22 @@ const questions = [
           if(k>="1"&&k<="6"){ev.preventDefault();document.querySelectorAll(".upgrade-card")[Number(k)-1]?.click();return;}
           if(k==="enter"&&!startButton.disabled){ev.preventDefault();startButton.click();return;}
           if(k==="r"){ev.preventDefault();resetGame();}
-        }
+        }else if((phase==="gameover"||phase==="victory")&&k==="r"){ev.preventDefault();resetGame();}
       });
       document.addEventListener("keyup",ev=>keyChange(ev,false));
       window.addEventListener("blur",()=>Object.keys(player.move).forEach(k=>player.move[k]=false));
       canvas.addEventListener("pointermove",ev=>{
-        if(ev.pointerType!=="touch"||!document.fullscreenElement||phase!=="battle")return;
+        if(ev.pointerType!=="touch"||!document.fullscreenElement||!(phase==="battle"||phase==="level2"))return;
         const r=canvas.getBoundingClientRect();
-        player.x=(ev.clientX-r.left)/r.width*W;player.x=Math.max(48,Math.min(W-48,player.x));
-        player.y=(ev.clientY-r.top)/r.height*H;player.y=Math.max(H*.56,Math.min(H-54,player.y));
+        player.x=(ev.clientX-r.left)/r.width*W;
+        player.y=(ev.clientY-r.top)/r.height*H;
+        if(phase==="level2"){player.x=Math.max(W*.08,Math.min(W*.92,player.x));player.y=Math.max(H*.56,Math.min(H*.94,player.y));}
+        else{player.x=Math.max(48,Math.min(W-48,player.x));player.y=Math.max(H*.56,Math.min(H-54,player.y));}
       });
       canvas.addEventListener("pointerdown",ev=>{
-        if(ev.pointerType!=="touch"||!document.fullscreenElement||phase!=="battle")return;
-        canvas.setPointerCapture?.(ev.pointerId);touchPointer=true;player.move.fire=true;
+        if(ev.pointerType!=="touch"||!document.fullscreenElement||!(phase==="battle"||phase==="level2"))return;
+        canvas.setPointerCapture?.(ev.pointerId);touchPointer=true;
+        if(phase==="battle")player.move.fire=true;
       });
       canvas.addEventListener("pointerup",ev=>{if(ev.pointerType==="touch"){touchPointer=false;player.move.fire=false;}});
       canvas.addEventListener("pointercancel",()=>{touchPointer=false;player.move.fire=false;});
@@ -1836,7 +1838,172 @@ const questions = [
         button.addEventListener("pointerup",release);button.addEventListener("pointercancel",release);button.addEventListener("lostpointercapture",release);
       });
 
+      function startLevel2(){
+        clearTimeout(researchAdvanceTimer);researchAdvanceTimer=null;
+        level2Obstacles=[];level2Elapsed=0;level2Passed=0;level2Spawned=0;level2SpawnTimer=.8;level2TaskCount=0;level2TaskLocked=false;level2RewardIndex=0;level2CurrentTask=null;
+        enemies=[];shots=[];enemyShots=[];effects=[];phase="level2";paused=false;gameOver=false;
+        player.x=W/2;player.y=H*.76;player.invulnerable=0;
+        Object.keys(player.move).forEach(k=>player.move[k]=false);
+        researchPanel.classList.remove("visible");updatePhase();
+        setStatus("Level 2 beginnt: Weiche mit WASD zwölf Hindernissen aus. Bei den Flugaufgaben erhältst du Schilde oder Reparaturkits.");
+      }
+      function spawnLevel2Obstacle(){
+        if(level2Spawned>=12)return;
+        const types=["asteroid","debris","satellite","energy"];
+        level2Obstacles.push({type:types[Math.floor(Math.random()*types.length)],x:(Math.random()*1.5)-.75,y:(Math.random()-.5)*.8,z:1,size:24+Math.random()*18,speed:.28+Math.random()*.06,spin:Math.random()*Math.PI*2});
+        level2Spawned++;
+      }
+      function projectLevel2Obstacle(o){
+        const p=1-o.z;
+        return {x:W/2+o.x*(55+p*820),y:H*.28+p*H*.52+o.y*p*H*.18,size:o.size*(.18+p*2.35),p};
+      }
+      function drawLevel2Scene(){
+        ctx.fillStyle="#030711";ctx.fillRect(0,0,W,H);
+        const nebula=ctx.createRadialGradient(W*.5,H*.33,20,W*.5,H*.34,H*.86);
+        nebula.addColorStop(0,"rgba(29,96,151,.36)");nebula.addColorStop(.58,"rgba(16,43,82,.2)");nebula.addColorStop(1,"rgba(2,5,14,0)");
+        ctx.fillStyle=nebula;ctx.fillRect(0,0,W,H);
+        stars.forEach(s=>{ctx.globalAlpha=s.a;ctx.fillStyle=s.color;ctx.fillRect(s.x,s.y,s.size,s.size);});ctx.globalAlpha=1;
+        const horizon=H*.28;
+        ctx.strokeStyle="rgba(92,205,255,.23)";ctx.lineWidth=2;
+        for(let i=-6;i<=6;i++){
+          ctx.beginPath();ctx.moveTo(W/2+i*18,horizon);ctx.lineTo(W/2+i*W*.13,H);ctx.stroke();
+        }
+        for(let j=1;j<=12;j++){
+          const t=j/12,yy=horizon+(t*t)*(H-horizon);
+          ctx.globalAlpha=.12+t*.3;ctx.beginPath();ctx.moveTo(W/2-(W*.08+t*W*.42),yy);ctx.lineTo(W/2+(W*.08+t*W*.42),yy);ctx.stroke();
+        }ctx.globalAlpha=1;
+        ctx.strokeStyle="rgba(109,227,255,.54)";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(W*.27,horizon);ctx.lineTo(0,H);ctx.moveTo(W*.73,horizon);ctx.lineTo(W,H);ctx.stroke();
+        level2Obstacles.forEach(o=>{
+          const p=projectLevel2Obstacle(o),x=p.x,y=p.y,s=p.size;
+          ctx.save();ctx.translate(x,y);ctx.rotate(o.spin+(level2Elapsed*.25));
+          if(o.type==="asteroid"){
+            const g=ctx.createRadialGradient(-s*.2,-s*.25,1,0,0,s*.65);g.addColorStop(0,"#c4b8aa");g.addColorStop(.55,"#766f72");g.addColorStop(1,"#292d3a");
+            ctx.fillStyle=g;ctx.beginPath();
+            for(let k=0;k<10;k++){const a=k*Math.PI/5,r=s*(.38+((k*7)%4)*.035);const px=Math.cos(a)*r,py=Math.sin(a)*r;k?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+            ctx.closePath();ctx.fill();ctx.strokeStyle="rgba(255,215,164,.42)";ctx.lineWidth=Math.max(1,s*.035);ctx.stroke();
+          }else if(o.type==="debris"){
+            ctx.fillStyle="#a65448";ctx.fillRect(-s*.38,-s*.15,s*.76,s*.3);ctx.fillStyle="#d18d4e";ctx.fillRect(-s*.14,-s*.42,s*.28,s*.84);ctx.fillStyle="#343945";ctx.fillRect(-s*.28,-s*.3,s*.2,s*.6);
+          }else if(o.type==="satellite"){
+            ctx.fillStyle="#bdcbd5";ctx.fillRect(-s*.16,-s*.16,s*.32,s*.32);ctx.fillStyle="#4cbce1";ctx.fillRect(-s*.72,-s*.2,s*.46,s*.4);ctx.fillRect(s*.26,-s*.2,s*.46,s*.4);ctx.strokeStyle="#fff";ctx.lineWidth=Math.max(2,s*.035);ctx.strokeRect(-s*.16,-s*.16,s*.32,s*.32);
+          }else{
+            ctx.strokeStyle="#ffba52";ctx.shadowColor="#ff8d37";ctx.shadowBlur=s*.24;ctx.lineWidth=Math.max(3,s*.12);ctx.beginPath();ctx.ellipse(0,0,s*.46,s*.7,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle="#ffecab";ctx.fillRect(-s*.09,-s*.09,s*.18,s*.18);
+          }
+          ctx.restore();
+        });
+        // Cockpit frame makes the flight feel first-person without hiding the course.
+        ctx.fillStyle="rgba(3,8,17,.92)";
+        ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,H*.9);ctx.lineTo(W*.18,H*.95);ctx.lineTo(W*.25,H);ctx.closePath();ctx.fill();
+        ctx.beginPath();ctx.moveTo(W,H);ctx.lineTo(W,H*.9);ctx.lineTo(W*.82,H*.95);ctx.lineTo(W*.75,H);ctx.closePath();ctx.fill();
+        ctx.strokeStyle="rgba(101,232,255,.45)";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W*.5,H*.72);ctx.lineTo(W*.5,H*.78);ctx.moveTo(W*.485,H*.75);ctx.lineTo(W*.515,H*.75);ctx.stroke();
+        if(level2Elapsed<6){
+          ctx.fillStyle="rgba(4,12,22,.76)";ctx.fillRect(W*.5-310,105,620,72);
+          ctx.strokeStyle="rgba(101,232,255,.5)";ctx.strokeRect(W*.5-310,105,620,72);
+          ctx.textAlign="center";ctx.fillStyle="#b9f4ff";ctx.font="900 22px Montserrat,sans-serif";ctx.fillText("LEVEL 2 · EGO-FLUG",W/2,135);
+          ctx.fillStyle="#edf6ff";ctx.font="700 15px Montserrat,sans-serif";ctx.fillText("WASD: ausweichen · E: Reparaturkit · Aufgaben bringen Schilde und Kits",W/2,160);
+        }
+      }
+      function startLevel2Task(){
+        phase="level2Quiz";level2TaskLocked=false;level2CurrentTask=null;
+        researchPanel.classList.add("visible");researchNext.classList.remove("visible");
+        researchTitle.textContent="Flugprüfung · Aufgabe "+(level2TaskCount+1)+" von 4";
+        researchSub.textContent="Eine richtige Antwort sichert eine Schildzelle oder ein Reparaturkit.";
+        answers.innerHTML="";feedback.textContent="";
+        const textMode=level2TaskCount%2===1;
+        if(textMode){
+          const q=level2TextTasks[Math.floor(level2TaskCount/2)%level2TextTasks.length];
+          level2CurrentTask={type:"text",q};
+          gradeBadge.textContent="LEVEL 2 · TEXTEINGABE";
+          questionText.textContent=q.q;
+          const input=document.createElement("input");input.type="text";input.id="level2Answer";input.className="short-answer";input.autocomplete="off";input.maxLength=80;input.setAttribute("aria-label","Deine kurze Antwort");input.placeholder="Antwort eintippen …";
+          const button=document.createElement("button");button.type="button";button.id="level2Submit";button.className="task-submit";button.textContent="Antwort prüfen";button.addEventListener("click",submitLevel2Text);
+          answers.append(input,button);input.focus({preventScroll:true});
+        }else{
+          const q=nextQuiz();level2CurrentTask={type:"choice",q};
+          gradeBadge.textContent="Klasse "+q.grade+" · "+q.topic;
+          questionText.textContent=q.q;
+          q.a.forEach((text,i)=>{
+            const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=String.fromCharCode(65+i)+") "+text;
+            b.addEventListener("click",()=>answerLevel2Choice(i,b));answers.append(b);
+          });
+          answers.querySelector(".answer")?.focus({preventScroll:true});
+        }
+        updatePhase();
+      }
+      function grantLevel2Reward(){
+        let reward;
+        if(level2RewardIndex%2===0){player.shields++;reward="Schildzelle";}
+        else{player.repairKits++;reward="Reparaturkit";}
+        level2RewardIndex++;updateHud();return reward;
+      }
+      function resolveLevel2Task(correct,solution,why){
+        if(level2TaskLocked)return;level2TaskLocked=true;
+        if(correct){const reward=grantLevel2Reward();feedback.textContent="Richtig! Du erhältst: "+reward+".";}
+        else feedback.textContent="Noch nicht richtig. Lösung: "+solution+". "+why;
+        answers.querySelectorAll("button,input").forEach(el=>el.disabled=true);
+        researchNext.textContent="Weiterfliegen →";researchNext.classList.add("visible");researchNext.focus({preventScroll:true});
+      }
+      function answerLevel2Choice(index,button){
+        if(level2TaskLocked||level2CurrentTask?.type!=="choice")return;
+        const q=level2CurrentTask.q;
+        answers.querySelectorAll(".answer").forEach((el,i)=>{el.disabled=true;if(i===q.correct)el.classList.add("correct");});
+        if(index!==q.correct)button.classList.add("wrong");
+        resolveLevel2Task(index===q.correct,q.a[q.correct],q.why);
+      }
+      function normalizeTaskAnswer(value){
+        return value.toLocaleLowerCase("de-DE").trim().replace(/[„“”"'!?.,;:]/g,"").replace(/\s+/g," ");
+      }
+      function submitLevel2Text(){
+        if(level2TaskLocked||level2CurrentTask?.type!=="text")return;
+        const q=level2CurrentTask.q,input=document.getElementById("level2Answer");
+        const answer=normalizeTaskAnswer(input.value),correct=q.answers.some(a=>normalizeTaskAnswer(a)===answer);
+        resolveLevel2Task(correct,q.answers[0],q.why);
+      }
+      function finishLevel2Task(){
+        level2TaskCount++;researchPanel.classList.remove("visible");researchNext.classList.remove("visible");
+        if(level2Passed>=12){completeLevel2();return;}
+        phase="level2";updatePhase();setStatus("Kurs halten: Noch "+(12-level2Passed)+" Hindernisse bis zum Ziel.");
+      }
+      function completeLevel2(){
+        gameOver=true;paused=false;phase="victory";researchPanel.classList.remove("visible");updatePhase();
+        setStatus("Level 2 geschafft! Du hast den Hindernisparcours durchflogen.");
+      }
+      function useRepairKit(){
+        if(phase!=="level2"||player.repairKits<=0)return;
+        if(player.hull>=player.maxHull){setStatus("Deine Schiffshülle ist bereits vollständig. Das Reparaturkit bleibt erhalten.");return;}
+        player.repairKits--;player.hull=Math.min(player.maxHull,player.hull+1);updateHud();setStatus("Reparaturkit eingesetzt. Hülle: "+player.hull+" / "+player.maxHull+".");
+      }
+      function updateLevel2(dt){
+        if(phase!=="level2"||gameOver)return;
+        level2Elapsed+=dt;scroll+=dt*210;
+        player.invulnerable=Math.max(0,player.invulnerable-dt);
+        stars.forEach(s=>{s.y+=s.speed*dt*1.5;if(s.y>H){s.y=0;s.x=Math.random()*W;}});
+        const m=player.move;let dx=(m.right?1:0)-(m.left?1:0),dy=(m.down?1:0)-(m.up?1:0);
+        const norm=Math.hypot(dx,dy)||1;player.x+=dx/norm*player.speed*1.7*dt;player.y+=dy/norm*player.speed*1.4*dt;
+        player.x=Math.max(W*.08,Math.min(W*.92,player.x));player.y=Math.max(H*.56,Math.min(H*.94,player.y));
+        level2SpawnTimer-=dt;
+        if(level2Spawned<12&&level2SpawnTimer<=0){spawnLevel2Obstacle();level2SpawnTimer=1.15+Math.random()*.3;}
+        let checkpoint=false;
+        for(const o of level2Obstacles){
+          o.z-=o.speed*dt;o.spin+=dt*.7;
+          if(o.z<=0){
+            const p=projectLevel2Obstacle(o),hitX=Math.abs(player.x-p.x)<p.size*.45+32,hitY=Math.abs(player.y-p.y)<p.size*.45+34;
+            if(hitX&&hitY&&player.invulnerable<=0){
+              if(player.shields>0){player.shields--;setStatus("Schildzelle verbraucht. Weiche weiter aus!");}
+              else{player.hull=Math.max(0,player.hull-1);setStatus("Kollision! Hülle "+player.hull+" / "+player.maxHull+".");}
+              player.invulnerable=1.1;addExplosion(p.x,p.y,"#ff9b50",22);
+            }
+            o.passed=true;level2Passed++;
+            if(level2Passed%3===0)checkpoint=true;
+          }
+        }
+        level2Obstacles=level2Obstacles.filter(o=>!o.passed);
+        updateHud();
+        if(player.hull<=0){endGame();return;}
+        if(checkpoint)startLevel2Task();
+      }
+
       function beginResearch(){
+        if(wave>=3){startLevel2();return;}
         phase="research";paused=false;questionNo=0;answerLocked=false;researchPool=[];
         for(let i=0;i<3;i++)researchPool.push(nextQuiz());
         researchPanel.classList.add("visible");updatePhase();showQuestion();
@@ -1878,27 +2045,20 @@ const questions = [
         feedback.textContent="Richtig! +2 Upgrade-Punkte. Die nächste Frage wartet.";
         researchNext.textContent=questionNo<2?"Nächste Frage →":"Ergebnisse ansehen →";researchNext.classList.add("visible");researchNext.focus({preventScroll:true});
       }
-      function getRunScore(){
-        return wave*500+kills*75+buildPoints*25+player.hull*150+player.shields*35+player.weaponLevel*80+player.rocketLevel*120+player.reactorLevel*100+(player.drone?180:0);
-      }
       function endGame(){
-        gameOver=true;phase="gameover";paused=false;runScore=getRunScore();scoreSaved=false;
-        saveScoreButton.disabled=false;
-        highscoreNote.textContent="Flug beendet · "+runScore.toLocaleString("de-DE")+" Punkte. Trage deinen Pilotnamen ein.";
-        updatePhase();
-        setStatus("Dein Sternenjäger ist beschädigt. Du hast "+wave+" Staffeln überstanden und "+kills+" Droiden abgeschossen. Flugwertung: "+runScore+" Punkte.");
+        gameOver=true;phase="gameover";paused=false;updatePhase();
+        setStatus("Dein Sternenjäger ist beschädigt. Du hast "+wave+" Staffeln überstanden und "+kills+" Droiden abgeschossen.");
       }
       function resetGame(){
         clearTimeout(researchAdvanceTimer);researchAdvanceTimer=null;
-        saveScoreButton.disabled=true;highscoreNote.textContent="Nach einem Flug kannst du dein Ergebnis eintragen.";
-        wave=0;waveElapsed=0;buildPoints=4;kills=0;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.rocketLevel=0;player.reactorLevel=0;player.rocketCooldown=1.5;player.hull=6;player.maxHull=6;player.invulnerable=0;player.fireCooldown=0;
-        enemies=[];shots=[];enemyShots=[];effects=[];spawnLeft=0;spawnTimer=0;enemySerial=0;questionNo=0;researchPool=[];answerLocked=false;paused=false;gameOver=false;phase="hangar";
+        wave=0;waveElapsed=0;buildPoints=4;kills=0;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.rocketLevel=0;player.reactorLevel=0;player.rocketCooldown=1.5;player.repairKits=0;player.hull=6;player.maxHull=6;player.invulnerable=0;player.fireCooldown=0;
+        enemies=[];shots=[];enemyShots=[];effects=[];spawnLeft=0;spawnTimer=0;enemySerial=0;questionNo=0;researchPool=[];answerLocked=false;level2Obstacles=[];level2Elapsed=0;level2Passed=0;level2Spawned=0;level2SpawnTimer=0;level2TaskCount=0;level2TaskLocked=false;level2RewardIndex=0;level2CurrentTask=null;paused=false;gameOver=false;phase="hangar";
         Object.keys(player.move).forEach(k=>player.move[k]=false);
         researchPanel.classList.remove("visible");upgradeTags.innerHTML="";updatePhase();
         setStatus("Im Hangar hast du 4 Upgrade-Punkte. Starte die erste Staffel, wenn dein Jäger bereit ist.");
       }
       for(let i=0;i<260;i++)stars.push({x:Math.random()*W,y:Math.random()*H,size:Math.random()*2+1,speed:26+Math.random()*160,a:.25+Math.random()*.75,color:Math.random()<.14?"#8aeaff":"#fff"});
-      gradeFilter.value="all";refillQuestions();renderHighScores();updatePhase();lastTime=performance.now();requestAnimationFrame(frame);
+      gradeFilter.value="all";refillQuestions();updatePhase();lastTime=performance.now();requestAnimationFrame(frame);
     })();
   </script>
 </body>
