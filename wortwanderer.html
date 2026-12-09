@@ -576,7 +576,7 @@
     .leaderboard-empty{padding:12px;color:#aabed2;font-size:.82rem}
     .leaderboard-status{min-height:1.2em;margin:8px 0 0;color:#aabed2;font-size:.72rem}
     #fullscreenButton:disabled{opacity:.42;cursor:not-allowed}
-    .death-panel{position:absolute;inset:0;z-index:20;display:grid;place-items:center;overflow:auto;padding:16px;background:rgba(2,7,14,.86);color:#fff}
+    .death-panel{position:fixed;inset:0;z-index:10001;display:grid;place-items:center;overflow:auto;padding:16px;background:rgba(2,7,14,.86);color:#fff}
     .death-panel[hidden]{display:none}
     .death-card{width:min(780px,100%);max-height:100%;overflow:auto;padding:clamp(16px,2.4vw,28px);border:1px solid rgba(98,232,255,.54);border-top:5px solid #ff6477;background:rgba(9,17,29,.97);box-shadow:0 25px 90px rgba(0,0,0,.62)}
     .death-card h2{margin:0;color:#ff8290;font-size:clamp(1.35rem,3vw,2.2rem)}
@@ -591,7 +591,6 @@
     .death-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}
     .death-actions button{padding:9px 12px;border:1px solid #62e8ff;background:#143247;color:#eafaff;font:inherit;font-weight:850;cursor:pointer}
     .death-actions #changePlayerButton{border-color:#65758a;background:#202b39}
-    #gameRoot:fullscreen .death-panel{position:absolute}
     @media(max-width:760px){.start-menu-grid{grid-template-columns:1fr}.gate-card-wide{padding:18px}.avatar-choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
   </style>
 </head>
@@ -1457,9 +1456,10 @@ const questions = [
       const player={x:W/2,y:H-118,speed:370,weaponLevel:0,damage:1,shields:0,drone:false,rocketLevel:0,reactorLevel:0,rocketCooldown:1.5,hull:6,maxHull:6,invulnerable:0,fireCooldown:0,move:{left:false,right:false,up:false,down:false,fire:false}};
       let wave=0,buildPoints=4,kills=0,enemies=[],shots=[],enemyShots=[],effects=[],stars=[],quizDeck=[],quizIndex=0,questionNo=0,researchPool=[];
       let phase="hangar",paused=false,gameOver=false,spawnLeft=0,spawnTimer=0,enemySerial=0,lastTime=0,scroll=0,answerLocked=false,waveElapsed=0,researchAdvanceTimer=null;
-      let runScore=0,correctAnswers=0,scoreSavedForRun=false,playerName="",selectedAvatarId="",runStartedName="",runStartedAvatar="";
+      let runScore=0,correctAnswers=0,scoreSavedForRun=false,scoreSaving=false,playerName="",selectedAvatarId="",runStartedName="",runStartedAvatar="",runId=makeRunId();
       let touchPointer=false,gamepadFire=false,gamepadMove={left:false,right:false,up:false,down:false},sectorFlash=0;
 
+      function makeRunId(){return window.crypto?.randomUUID?.()||("run-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2));}
       const textTasks=[
         {grade:5,topic:"Satzglieder",q:"Tippe das Prädikat: „Lena liest ein Buch.“",answers:["liest"],why:"„Liest“ ist das Prädikat und sagt, was Lena tut."},
         {grade:5,topic:"Wortarten",q:"Tippe das Substantiv im Satz: „Der Hund schläft.“",answers:["hund","der hund"],why:"„Hund“ ist ein Substantiv."},
@@ -1541,6 +1541,9 @@ const questions = [
       function renderAllLeaderboards(){
         renderLeaderboard(startLeaderboardList);renderLeaderboard(deathLeaderboardList);
       }
+      function refreshLeaderboard(){
+        if(phase==="gameover"&&!scoreSavedForRun)saveRunScore();else loadLeaderboard();
+      }
       function leaderboardHeaders(extra){
         return {"apikey":SUPABASE_PUBLISHABLE_KEY,...extra};
       }
@@ -1548,28 +1551,32 @@ const questions = [
         [startLeaderboardStatus,deathLeaderboardStatus].forEach(el=>{if(el)el.textContent="Lade Bestenliste …";});
         try{
           const response=await fetch(SCORE_TABLE+"?select=player_name,avatar_id,score,waves_survived,kills,correct_answers,created_at&order=score.desc,created_at.asc&limit=10",{headers:leaderboardHeaders({})});
-          if(!response.ok)throw new Error("HTTP "+response.status);
-          leaderboardRows=await response.json();renderAllLeaderboards();
+          const body=await response.text();
+          if(!response.ok)throw new Error("HTTP "+response.status+" · "+body.slice(0,220));
+          leaderboardRows=JSON.parse(body||"[]");renderAllLeaderboards();
           const msg=leaderboardRows.length?"Die zehn höchsten Punktestände.":"Noch keine Einträge.";
           [startLeaderboardStatus,deathLeaderboardStatus].forEach(el=>{if(el)el.textContent=msg;});
         }catch(error){
-          [startLeaderboardStatus,deathLeaderboardStatus].forEach(el=>{if(el)el.textContent="Bestenliste nicht erreichbar. Führe starfighter-supabase.sql einmal im Supabase SQL Editor aus.";});
+          const msg="Bestenliste nicht erreichbar: "+String(error.message||error).slice(0,220);
+          [startLeaderboardStatus,deathLeaderboardStatus].forEach(el=>{if(el)el.textContent=msg;});
           if(!leaderboardRows.length){renderAllLeaderboards();}
         }
       }
       async function saveRunScore(){
-        if(scoreSavedForRun)return;
-        scoreSavedForRun=true;
-        const row={player_name:playerName,avatar_id:selectedAvatarId,score:runScore,waves_survived:wave,kills:kills,correct_answers:correctAnswers};
+        if(scoreSavedForRun||scoreSaving)return;
+        scoreSaving=true;
+        const row={run_id:runId,player_name:playerName,avatar_id:selectedAvatarId,score:runScore,waves_survived:wave,kills:kills,correct_answers:correctAnswers};
         [startLeaderboardStatus,deathLeaderboardStatus].forEach(el=>{if(el)el.textContent="Punktestand wird gespeichert …";});
         try{
-          const response=await fetch(SCORE_TABLE,{method:"POST",headers:leaderboardHeaders({"Content-Type":"application/json","Prefer":"return=minimal"}),body:JSON.stringify(row)});
-          if(!response.ok)throw new Error("HTTP "+response.status);
-          await loadLeaderboard();
+          const response=await fetch(SCORE_TABLE+"?on_conflict=run_id",{method:"POST",headers:leaderboardHeaders({"Content-Type":"application/json","Prefer":"resolution=ignore-duplicates,return=minimal"}),body:JSON.stringify(row)});
+          const body=await response.text();
+          if(!response.ok)throw new Error("HTTP "+response.status+" · "+body.slice(0,220));
+          scoreSavedForRun=true;await loadLeaderboard();
           [startLeaderboardStatus,deathLeaderboardStatus].forEach(el=>{if(el)el.textContent="Punktestand gespeichert.";});
         }catch(error){
-          [startLeaderboardStatus,deathLeaderboardStatus].forEach(el=>{if(el)el.textContent="Speichern fehlgeschlagen. Prüfe die Supabase-Tabelle und Verbindung.";});
-        }
+          const msg="Punktestand nicht gespeichert: "+String(error.message||error).slice(0,220);
+          [startLeaderboardStatus,deathLeaderboardStatus].forEach(el=>{if(el)el.textContent=msg;});
+        }finally{scoreSaving=false;}
       }
       function setStatus(s){statusLine.textContent=s;}
       function addRunPoints(points){runScore+=points;updateHud();}
@@ -1811,13 +1818,13 @@ const questions = [
         deathPlayer.innerHTML=avatar;const name=document.createElement("span");name.textContent=playerName||"Pilot";deathPlayer.append(name);
         deathScore.textContent=runScore.toLocaleString("de-DE");
         deathBreakdown.textContent=wave+" Wellen überstanden · "+kills+" Flugzeuge abgeschossen · "+correctAnswers+" richtige Aufgaben";
-        deathPanel.hidden=false;
+        deathPanel.hidden=false;renderLeaderboard(deathLeaderboardList);
         setStatus("Dein Sternenjäger ist beschädigt. "+playerName+" hat "+runScore.toLocaleString("de-DE")+" Punkte erreicht.");
         saveRunScore();
       }
       function resetGame(){
         clearTimeout(researchAdvanceTimer);researchAdvanceTimer=null;
-        wave=0;waveElapsed=0;buildPoints=4;kills=0;runScore=0;correctAnswers=0;scoreSavedForRun=false;deathPanel.hidden=true;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.rocketLevel=0;player.reactorLevel=0;player.rocketCooldown=1.5;player.hull=6;player.maxHull=6;player.invulnerable=0;player.fireCooldown=0;
+        wave=0;waveElapsed=0;buildPoints=4;kills=0;runScore=0;correctAnswers=0;scoreSavedForRun=false;scoreSaving=false;runId=makeRunId();deathPanel.hidden=true;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.rocketLevel=0;player.reactorLevel=0;player.rocketCooldown=1.5;player.hull=6;player.maxHull=6;player.invulnerable=0;player.fireCooldown=0;
         enemies=[];shots=[];enemyShots=[];effects=[];spawnLeft=0;spawnTimer=0;enemySerial=0;questionNo=0;researchPool=[];answerLocked=false;paused=false;gameOver=false;phase="hangar";
         Object.keys(player.move).forEach(k=>player.move[k]=false);
         researchPanel.classList.remove("visible");upgradeTags.innerHTML="";
@@ -2087,7 +2094,7 @@ const questions = [
         setStatus("Im Hangar hast du 4 Upgrade-Punkte. Starte die erste Staffel, wenn dein Jäger bereit ist.");
       }
       pilotNameInput.addEventListener("input",updateProfileReady);
-      leaderboardRefreshButtons.forEach(button=>button?.addEventListener("click",loadLeaderboard));
+      leaderboardRefreshButtons.forEach(button=>button?.addEventListener("click",refreshLeaderboard));
       restartRunButton.addEventListener("click",resetGame);
       changePlayerButton.addEventListener("click",async()=>{
         resetGame();pilotNameInput.value="";selectedAvatarId="";renderAvatarChoices();updateProfileReady();
