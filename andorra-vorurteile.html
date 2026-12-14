@@ -288,6 +288,23 @@
     /* Hoher Kontrast auf den weißen Folien: Hinweistext dunkel, Kartenbeschreibungen weiß. */
     .clean-white .clean-reminder { color:#171717; }
     .clean-white .board-schema > div { color:#fff; }
+
+    .board-slide { grid-template-columns:1fr; align-content:start; padding:2vh 2.4vw 8vh; }
+    .board-slide .board-main { width:100%; max-width:none; display:flex; flex-direction:column; gap:1vh; }
+    .board-slide h2 { margin:0; font-size:clamp(1.7rem,2.4vw,2.7rem); }
+    .board-slide .task-format { margin:0; font-size:clamp(1rem,1.25vw,1.3rem); line-height:1.35; }
+    .andorra-board-frame { display:block; width:100%; height:58vh; min-height:300px; border:0; background:#9f6544; }
+    .board-slide .clean-reminder { margin:0; font-size:clamp(.85rem,1vw,1rem); }
+    .presentation-active .board-slide { grid-template-columns:1fr; padding:1.5vh 2vw 8vh; }
+    .presentation-active .board-slide .board-main { gap:1vh; }
+    .presentation-active .board-slide h2 { font-size:clamp(2rem,2.5vw,3rem); }
+    .presentation-active .board-slide .task-format { font-size:clamp(1.05rem,1.2vw,1.3rem); }
+    .presentation-active .andorra-board-frame { height:59vh; min-height:0; }
+    @media(max-width:760px) {
+      .board-slide { padding:18px 14px 80px; }
+      .andorra-board-frame { height:56vh; min-height:240px; }
+      .presentation-active .andorra-board-frame { height:54vh; }
+    }
   </style>
 </head>
 <body>
@@ -379,14 +396,13 @@
         </div>
       </section>
 
-      <section class="clean-slide clean-yellow" data-slide aria-labelledby="slide-tafel">
-        <div class="clean-main">
-          <h2 id="slide-tafel">Beleg und Deutung gemeinsam prüfen</h2>
-          <p class="task-format">4. Übertrage einen kurzen Textbeleg und den Kernsatz deiner Deutung anonym auf die Live-Pinnwand. Prüft gemeinsam an der Tafel: Trägt der Beleg die Deutung? Welche andere Lesart ist möglich? (EA/UG. 8 Min.)</p>
-          <a class="blooket-open" href="https://herrpietzsch.github.io/Unterrichtstools/pinnwand.html?board=andorra-bild3-20261214&amp;title=Andri%20und%20die%20Urteile%20der%20anderen&amp;subtitle=Teile%20einen%20Textbeleg%20und%20deine%20Deutung%20anonym.&amp;label=Deutsch%209" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span><span>Live-Pinnwand öffnen</span></a>
-          <p class="clean-reminder">Die Beiträge erscheinen live über Apple TV. Poste keine Namen und nicht den ganzen Absatz.</p>
+      <section class="clean-slide clean-black board-slide" data-slide aria-labelledby="slide-tafel">
+        <div class="clean-main board-main">
+          <h2 id="slide-tafel">Live-Pinnwand: Beleg und Deutung</h2>
+          <p class="task-format">4. Übertrage einen kurzen Textbeleg und den Kernsatz deiner Deutung auf die Pinnwand. Prüft gemeinsam: Trägt der Beleg die Deutung? Welche andere Lesart ist möglich? (EA/UG. 8 Min.)</p>
+          <iframe class="andorra-board-frame" title="Live-Pinnwand zu Andri und den Urteilen der anderen" src="https://herrpietzsch.github.io/Unterrichtstools/pinnwand.html?board=andorra-bild3-20261214&amp;title=Andri%20und%20die%20Urteile%20der%20anderen&amp;subtitle=Teile%20einen%20Textbeleg%20und%20deine%20Deutung%20anonym.&amp;label=Deutsch%209&amp;embed=1"></iframe>
+          <p class="clean-reminder">Die Beiträge hängen live als Post-its. Gib nur Beleg und Deutung ein, keine Namen und nicht den ganzen Absatz.</p>
         </div>
-        <aside class="lesson-mark" aria-label="Textbeleg prüfen"><span>BELEG</span><b>↔</b><span>DEUTUNG</span></aside>
       </section>
       <section class="clean-slide clean-black" data-slide aria-labelledby="slide-sicherung">
         <div class="clean-main">
