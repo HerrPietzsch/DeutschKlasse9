@@ -1568,8 +1568,14 @@ const questions = [
         const row={run_id:runId,player_name:playerName,avatar_id:selectedAvatarId,score:runScore,waves_survived:wave,kills:kills,correct_answers:correctAnswers};
         [startLeaderboardStatus,deathLeaderboardStatus].forEach(el=>{if(el)el.textContent="Punktestand wird gespeichert …";});
         try{
-          const response=await fetch(SCORE_TABLE+"?on_conflict=run_id",{method:"POST",headers:leaderboardHeaders({"Content-Type":"application/json","Prefer":"resolution=ignore-duplicates,return=minimal"}),body:JSON.stringify(row)});
-          const body=await response.text();
+          const headers=leaderboardHeaders({"Content-Type":"application/json","Prefer":"resolution=ignore-duplicates,return=minimal"});
+          let response=await fetch(SCORE_TABLE+"?on_conflict=run_id",{method:"POST",headers,body:JSON.stringify(row)});
+          let body=await response.text();
+          if(!response.ok&&response.status===400&&body.includes("run_id")&&(body.includes("does not exist")||body.includes("Could not find"))){
+            const legacyRow={player_name:playerName,avatar_id:selectedAvatarId,score:runScore,waves_survived:wave,kills:kills,correct_answers:correctAnswers};
+            response=await fetch(SCORE_TABLE,{method:"POST",headers:leaderboardHeaders({"Content-Type":"application/json","Prefer":"return=minimal"}),body:JSON.stringify(legacyRow)});
+            body=await response.text();
+          }
           if(!response.ok)throw new Error("HTTP "+response.status+" · "+body.slice(0,220));
           scoreSavedForRun=true;await loadLeaderboard();
           [startLeaderboardStatus,deathLeaderboardStatus].forEach(el=>{if(el)el.textContent="Punktestand gespeichert.";});
