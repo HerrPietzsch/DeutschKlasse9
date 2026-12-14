@@ -2082,16 +2082,23 @@ const questions = [
         completeCorrectAnswer();
       }
       function endGame(){
+        if(gameOver)return;
         gameOver=true;phase="gameover";paused=false;updatePhase();
-        setStatus("Dein Sternenjäger ist beschädigt. Du hast "+wave+" Staffeln überstanden und "+kills+" Droiden abgeschossen.");
+        const avatar=portraitSvg(selectedAvatarId);
+        deathPlayer.innerHTML=avatar;const name=document.createElement("span");name.textContent=playerName||"Pilot";deathPlayer.append(name);
+        deathScore.textContent=runScore.toLocaleString("de-DE");
+        deathBreakdown.textContent=wave+" Wellen überstanden · "+kills+" Flugzeuge abgeschossen · "+correctAnswers+" richtige Aufgaben";
+        deathPanel.hidden=false;renderLeaderboard(deathLeaderboardList);
+        setStatus("Dein Sternenjäger ist beschädigt. "+playerName+" hat "+runScore.toLocaleString("de-DE")+" Punkte erreicht.");
+        saveRunScore();
       }
       function resetGame(){
         clearTimeout(researchAdvanceTimer);researchAdvanceTimer=null;
-        wave=0;waveElapsed=0;buildPoints=4;kills=0;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.rocketLevel=0;player.reactorLevel=0;player.rocketCooldown=1.5;player.hull=6;player.maxHull=6;player.invulnerable=0;player.fireCooldown=0;
+        wave=0;waveElapsed=0;buildPoints=4;kills=0;runScore=0;correctAnswers=0;scoreSavedForRun=false;scoreSaving=false;runId=makeRunId();deathPanel.hidden=true;player.x=W/2;player.y=H-118;player.speed=370;player.weaponLevel=0;player.damage=1;player.shields=0;player.drone=false;player.rocketLevel=0;player.reactorLevel=0;player.rocketCooldown=1.5;player.hull=6;player.maxHull=6;player.invulnerable=0;player.fireCooldown=0;
         enemies=[];shots=[];enemyShots=[];effects=[];spawnLeft=0;spawnTimer=0;enemySerial=0;questionNo=0;researchPool=[];answerLocked=false;paused=false;gameOver=false;phase="hangar";
         Object.keys(player.move).forEach(k=>player.move[k]=false);
-        researchPanel.classList.remove("visible");upgradeTags.innerHTML="";updatePhase();
-        setStatus("Im Hangar hast du 4 Upgrade-Punkte. Starte die erste Staffel, wenn dein Jäger bereit ist.");
+        researchPanel.classList.remove("visible");upgradeTags.innerHTML="";
+        updatePhase();setStatus("Im Hangar hast du 4 Upgrade-Punkte. Starte die erste Staffel, wenn dein Jäger bereit ist.");
       }
       pilotNameInput.addEventListener("input",updateProfileReady);
       leaderboardRefreshButtons.forEach(button=>button?.addEventListener("click",refreshLeaderboard));
