@@ -38,9 +38,10 @@
     .lesson-deck .slide-black .task-box p{color:#fff}
     .lesson-deck .slide-black .task-box .task-label{color:#ffce00}
     .lesson-deck .slide-black .slide-footer{color:#fff}
-    .scale-slide{grid-template-columns:minmax(0,1.5fr) minmax(180px,.5fr)!important;gap:22px}
+    .scale-slide{grid-template-columns:1fr!important}
+    .scale-workspace{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(180px,.5fr);gap:22px;align-items:stretch}
     .scale-frame{width:100%;height:56vh;min-height:380px;border:1px solid #111;background:#f3f3ef}
-    .scale-qr{align-self:center;display:grid;justify-items:center;gap:10px;padding:18px;background:#fff;color:#111;text-align:center}
+    .scale-qr{align-self:stretch;display:grid;align-content:center;justify-items:center;gap:10px;padding:18px;background:#fff;color:#111;text-align:center}
     .scale-qr img{display:block;width:min(100%,210px);height:auto;image-rendering:pixelated}
     .scale-qr p{margin:0;font-size:.9rem;font-weight:800;line-height:1.35}
     .scale-qr a{color:#111;font-weight:800;overflow-wrap:anywhere}
@@ -121,13 +122,14 @@
           <p class="slide-kicker">Deine erste Einschätzung · digital und anonym</p>
           <h2 id="slide-scale">Könntest du das Verbot nachvollziehen?</h2>
           <p class="scale-prompt">Eure Eltern verbieten euch den Umgang mit der Person, die ihr liebt, weil sie Ausländerin bzw. Nazi ist. Könntet ihr diese Entscheidung nachvollziehen?</p>
+          <div class="scale-workspace">
           <iframe class="scale-frame" title="Digitale anonyme Skala von 1 bis 10" src="https://herrpietzsch.github.io/Unterrichtstools/andorra-skala.html?board=andorra-parent-ban-20261216&amp;embed=1"></iframe>
-        </div>
-        <aside class="scale-qr">
+          <div class="scale-qr">
           <img alt="QR-Code zur digitalen Skala" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&amp;data=https%3A%2F%2Fherrpietzsch.github.io%2FUnterrichtstools%2Fandorra-skala.html%3Fboard%3Dandorra-parent-ban-20261216">
           <p>Öffne die Skala auf deinem iPad und trage deinen Punkt ein.</p>
           <a href="https://herrpietzsch.github.io/Unterrichtstools/andorra-skala.html?board=andorra-parent-ban-20261216" target="_blank" rel="noopener noreferrer">Skala auf dem iPad öffnen</a>
-        </aside>
+          </div>
+        </div>
         <p class="slide-footer">1 = überhaupt nicht · 10 = vollständig nachvollziehbar</p>
       </section>
 
