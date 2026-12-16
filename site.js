@@ -266,4 +266,51 @@
       window.setTimeout(() => audio.close(), 1100);
     } catch (error) {}
   }
+
+  const startButton = document.querySelector("[data-start]");
+  const previousButton = controls.querySelector("[data-prev]");
+  const nextButton = controls.querySelector("[data-next]");
+  const exitPresentationButton = controls.querySelector("[data-exit]");
+  const slideCount = controls.querySelector("[data-count]");
+  let activeSlideIndex = 0;
+  let presentationOpen = false;
+
+  const showSlide = index => {
+    activeSlideIndex = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((slide, i) => slide.classList.toggle("is-active", i === activeSlideIndex));
+    if (slideCount) slideCount.textContent = (activeSlideIndex + 1) + " / " + slides.length;
+    if (previousButton) previousButton.disabled = activeSlideIndex === 0;
+    if (nextButton) nextButton.disabled = activeSlideIndex === slides.length - 1;
+  };
+
+  const enterPresentation = () => {
+    presentationOpen = true;
+    document.body.classList.add("presentation-active");
+    controls.hidden = false;
+    showSlide(activeSlideIndex);
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  };
+
+  const leavePresentation = () => {
+    presentationOpen = false;
+    document.body.classList.remove("presentation-active");
+    controls.hidden = true;
+    slides.forEach(slide => slide.classList.remove("is-active"));
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    if (startButton) startButton.focus();
+  };
+
+  if (startButton) startButton.addEventListener("click", () => { activeSlideIndex = 0; enterPresentation(); });
+  if (previousButton) previousButton.addEventListener("click", () => showSlide(activeSlideIndex - 1));
+  if (nextButton) nextButton.addEventListener("click", () => showSlide(activeSlideIndex + 1));
+  if (exitPresentationButton) exitPresentationButton.addEventListener("click", leavePresentation);
+  document.addEventListener("keydown", event => {
+    if (!presentationOpen || event.target.closest("input, textarea, select, [contenteditable=true]")) return;
+    if (event.key === "Escape") { event.preventDefault(); leavePresentation(); }
+    else if (event.key === "ArrowRight" || event.key === " " || event.key === "PageDown") { event.preventDefault(); showSlide(activeSlideIndex + 1); }
+    else if (event.key === "ArrowLeft" || event.key === "PageUp") { event.preventDefault(); showSlide(activeSlideIndex - 1); }
+  });
+
 })();
